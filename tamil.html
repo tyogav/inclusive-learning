@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12 ஆம் வகுப்பு தமிழ் – அரையாண்டுத் தேர்வு முன் தயாரிப்பு</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --green-bg: #dcfce7;
+      --green-border: #16a34a;
+      --green-ink: #14532d;
+      --copy-bg: #fef08a;
+      --copy-ink: #713f12;
+      --new-bg: #dbeafe;
+      --new-ink: #1e3a8a;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 12px 12px 24px;
+      font-family: "Noto Sans Tamil", "Latha", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .wrap {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .top {
+      margin-bottom: 10px;
+    }
+
+    .sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .picker-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    select {
+      flex: 1;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      cursor: pointer;
+    }
+
+    .count-pill {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      white-space: nowrap;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 15px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .q-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .part-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .part-label.easy-tag {
+      color: #854d0e;
+      background: #fef9c3;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .question {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+
+    .hl-copy {
+      background: var(--copy-bg);
+      color: var(--copy-ink);
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    .hl-new {
+      background: var(--new-bg);
+      color: var(--new-ink);
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-audio-q {
+      width: 100%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+      margin-bottom: 12px;
+    }
+
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .opt {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 15px;
+    }
+
+    .opt.right {
+      background: var(--green-bg);
+      border: 2px solid var(--green-border);
+      color: var(--green-ink);
+      font-weight: 700;
+    }
+
+    .opt-say {
+      background: transparent;
+      color: var(--muted);
+      padding: 2px 6px;
+      font-size: 15px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-reveal {
+      width: 100%;
+      background: #f1f5f9;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .ans-box {
+      display: none;
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .ans-box.open {
+      display: block;
+    }
+
+    .ans-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 10px;
+    }
+
+    .ans-text ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .ans-text li {
+      margin-bottom: 4px;
+    }
+
+    .btn-audio-a {
+      width: 100%;
+      background: var(--green-bg);
+      color: var(--green-ink);
+      border: 1px solid var(--green-border);
+    }
+
+    .tip-toggle {
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 6px 0 0;
+      text-decoration: underline;
+    }
+
+    .tip-text {
+      display: none;
+      margin-top: 6px;
+      font-size: 13px;
+      color: #78350f;
+      background: #fffbeb;
+      border-radius: 8px;
+      padding: 7px 9px;
+    }
+
+    .tip-text.open {
+      display: block;
+    }
+
+    .nav {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-prev {
+      background: #f1f5f9;
+      color: var(--ink);
+      flex: 1;
+    }
+
+    .btn-next {
+      background: var(--accent);
+      color: #ffffff;
+      flex: 2;
+    }
+
+    .btn-prev:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="sub">Pre-Half Yearly Preparation</div>
+      <h1>12 ஆம் வகுப்பு தமிழ் – தேர்வு முன் தயாரிப்பு</h1>
+    </header>
+
+    <div class="picker-row">
+      <select id="qSelect" aria-label="வினாவைத் தேர்ந்தெடு"></select>
+      <div class="count-pill" id="countPill">1 / 25</div>
+    </div>
+
+    <main class="card" id="card"></main>
+  </div>
+
+  <script>
+    const groups = [
+      {
+        groupLabel: "1. ஒரு மதிப்பெண் வினாக்கள் (வினா 1 – 8)",
+        items: [
+          {
+            part: "பகுதி I (1 மதிப்பெண்)",
+            isEasy: false,
+            num: "வினா எண் 1",
+            label: "வினா 1 (1 மதிப்பெண்)",
+            qPlain: "வினா எண் 1. ச.த. சற்குணரின் உரை ஏற்படுத்திய ஆர்வத்தினால் மயிலை சீனி வேங்கடசாமி எழுதிய நூல் எது?",
+            qHtml: "ச.த. சற்குணரின் உரை ஏற்படுத்திய ஆர்வத்தினால் மயிலை சீனி வேங்கடசாமி எழுதிய நூல் எது?",
+            options: [
+              "பௌத்தமும் தமிழும்",
+              "இசுலாமும் தமிழும்",
+              "சமணமும் தமிழும்",
+              "கிறித்துவமும் தமிழும்"
+            ],
+            answer: "பௌத்தமும் தமிழும்",
+            ansHtml: "பௌத்தமும் தமிழும்",
+            ansSpoken: "விடை: பௌத்தமும் தமிழும்"
+          },
+          {
+            part: "பகுதி I (1 மதிப்பெண்)",
+            isEasy: false,
+            num: "வினா எண் 2",
+            label: "வினா 2 (1 மதிப்பெண்)",
+            qPlain: "வினா எண் 2. யார்? எது? ஆகிய வினாச் சொற்கள் பயனிலையாய் அமைந்து உணர்த்தும் திணைகள் முறையே யாவை?",
+            qHtml: "யார்? எது? ஆகிய வினாச் சொற்கள் பயனிலையாய் அமைந்து உணர்த்தும் திணைகள் முறையே யாவை?",
+            options: [
+              "அஃறிணை, உயர்திணை",
+              "உயர்திணை, அஃறிணை",
+              "விரவுத்திணை, அஃறிணை",
+              "விரவுத்திணை, உயர்திணை"
+            ],
+            answer: "உயர்திணை, அஃறிணை",
+            ansHtml: "உயர்திணை, அஃறிணை",
+            ansSpoken: "விடை: உயர்திணை, அஃறிணை"
+          },
+          {
+            part: "பகுதி I (1 மதிப்பெண்)",
+            isEasy: false,
+            num: "வினா எண் 3",
+            label: "வினா 3 (1 மதிப்பெண்)",
+            qPlain: "வினா எண் 3. நரம்புகளுக்குள் வீணை மீட்டிக் கொண்டிருக்கிறது என்று அய்யப்ப மாதவன் குறிப்பிடுவது எதை?",
+            qHtml: "நரம்புகளுக்குள் வீணை மீட்டிக் கொண்டிருக்கிறது என்று அய்யப்ப மாதவன் குறிப்பிடுவது எதை?",
+            options: [
+              "சூரிய ஒளிக்கதிர்",
+              "மழை மேகங்கள்",
+              "மழைத்துளிகள்",
+              "நீர் நிலைகள்"
+            ],
+            answer: "மழைத்துளிகள்",
+            ansHtml: "மழைத்துளிகள்",
+            ansSpoken: "விடை: மழைத்துளிகள்"
+          },
+          {
+            part: "பகுதி I (1 மதிப்பெண்)",
+            isEasy: false,
+            num: "வினா எண் 4",
+            label: "வினா 4 (1 மதிப்பெண்)",
+            qPlain: "வினா எண் 4. திருவள்ளுவர் பல்கலைக்கழகம் அமைந்துள்ள இடம் எது?",
+            qHtml: "திருவள்ளுவர் பல்கலைக்கழகம் அமைந்துள்ள இடம் எது?",
+            options: [
+              "சென்னை",
+              "கன்னியாகுமரி",
+              "தஞ்சாவூர்",
+              "வேலூர்"
+            ],
+            answer: "வேலூர்",
+            ansHtml: "வேலூர்",
+            ansSpoken: "விடை: வேலூர்"
+          },
+          {
+            part: "பகுதி I (1 மதிப்பெண்)",
+            isEasy: false,
+            num: "வினா எண் 5",
+            label: "வினா 5 (1 மதிப்பெண்)",
+            qPlain: "வினா எண் 5. இவற்றை வாயிலுக்கே சென்று இன் முகத்துடன் வரவேற்பாயாக என்று ஜலாலுத்தீன் ரூமி குறிப்பிடுவது எவற்றை?",
+            qHtml: "இவற்றை வாயிலுக்கே சென்று இன் முகத்துடன் வரவேற்பாயாக என்று ஜலாலுத்தீன் ரூமி குறிப்பிடுவது எவற்றை?",
+            options: [
+              "வக்கிரம்",
+              "அவமானம்",
+              "வஞ்சனை",
+              "இவை அனைத்தும்"
+            ],
+            answer: "இவை அனைத்தும்",
+            ansHtml: "இவை அனைத்தும்",
+            ansSpoken: "விடை: இவை அனைத்தும்"
+          },
+          {
+            part: "பகுதி I (1 மதிப்பெண்)",
+            isEasy: false,
+            num: "வினா எண் 6",
+            label: "வினா 6 (1 மதிப்பெண்)",
+            qPlain: "வினா எண் 6. குழிமாற்று என்னும் சொல்லோடு தொடர்புடைய துறை எது?",
+            qHtml: "குழிமாற்று என்னும் சொல்லோடு தொடர்புடைய துறை எது?",
+            options: [
+              "இலக்கியம்",
+              "கணிதம்",
+              "புவியியல்",
+              "வேளாண்மை"
+            ],
+            answer: "கணிதம்",
+            ansHtml: "கணிதம்",
+            ansSpoken: "விடை: கணிதம்"
+          },
+          {
+            part: "பகுதி I (1 மதிப்பெண்)",
+            isEasy: false,
+            num: "வினா எண் 7",
+            label: "வினா 7 (1 மதிப்பெண்)",
+            qPlain: "வினா எண் 7. பொருத்தித் தேர்க: காதை – சிலப்பதிகாரம், சருக்கம் – சூளாமணி, இலம்பகம் – சீவக சிந்தாமணி, படலம் – கந்தபுராணம். சரியான எண் வரிசை எது?",
+            qHtml: "பொருத்தித் தேர்க: காதை – சிலப்பதிகாரம், சருக்கம் – சூளாமணி, இலம்பகம் – சீவக சிந்தாமணி, படலம் – கந்தபுராணம். சரியான எண் வரிசை எது?",
+            options: [
+              "4, 3, 2, 1",
+              "3, 4, 1, 2",
+              "3, 4, 2, 1",
+              "4, 3, 1, 2"
+            ],
+            answer: "4, 3, 2, 1",
+            ansHtml: "4, 3, 2, 1",
+            ansSpoken: "விடை: 4, 3, 2, 1"
+          },
+          {
+            part: "பகுதி I (1 மதிப்பெண்)",
+            isEasy: false,
+            num: "வினா எண் 8",
+            label: "வினா 8 (1 மதிப்பெண்)",
+            qPlain: "வினா எண் 8. சோழ நாட்டில் இறக்குமதிப் பொருள்களுக்குச் சுங்கம் வசூலித்த செய்தியைக் கூறும் நூல் எது?",
+            qHtml: "சோழ நாட்டில் இறக்குமதிப் பொருள்களுக்குச் சுங்கம் வசூலித்த செய்தியைக் கூறும் நூல் எது?",
+            options: [
+              "பதிற்றுப்பத்து",
+              "பட்டினப்பாலை",
+              "மலைபடுகடாம்",
+              "நெடுநல்வாடை"
+            ],
+            answer: "பட்டினப்பாலை",
+            ansHtml: "பட்டினப்பாலை",
+            ansSpoken: "விடை: பட்டினப்பாலை"
+          }
+        ]
+      },
+      {
+        groupLabel: "2. எளிதாக எழுதக்கூடிய வினாக்கள் (வரிசைப்படி)",
+        items: [
+          {
+            part: "எளிய வினா • பகுதி III (2 மதிப்பெண்)",
+            isEasy: true,
+            num: "வினா எண் 14",
+            label: "வினா 14 – எளிய வினா (2 மதிப்பெண்)",
+            qPlain: "வினா எண் 14. மரபுச் சொற்களைத் தொடரில் அமைத்து எழுதுக: வழிவழியாக அல்லது ஆறஅமர",
+            qHtml: 'மரபுச் சொற்களைத் தொடரில் அமைத்து எழுதுக: வழிவழியாக அல்லது <span class="hl-copy">ஆறஅமர</span>',
+            options: [],
+            ansHtml: '<span class="hl-new">நான்</span> <span class="hl-copy">ஆறஅமர</span> <span class="hl-new">படித்தேன்.</span>',
+            ansSpoken: "விடை: நான் ஆறஅமர படித்தேன்.",
+            tip: "மஞ்சள் சொல் கேள்வியில் உள்ளது. நீலச் சொற்களை மட்டும் சேர்த்து எழுது."
+          },
+          {
+            part: "எளிய வினா • பகுதி III (2 மதிப்பெண்)",
+            isEasy: true,
+            num: "வினா எண் 17",
+            label: "வினா 17 – எளிய வினா (2 மதிப்பெண்)",
+            qPlain: "வினா எண் 17. தொடரில் இடம் பெற்றுள்ள மரபுப் பிழைகளை நீக்கி எழுதுக: ஆட்டுத் தொழுவத்தைச் சுற்றிலும் எலிகள் பொந்துகள் அமைத்திருந்தன.",
+            qHtml: 'தொடரில் இடம் பெற்றுள்ள மரபுப் பிழைகளை நீக்கி எழுதுக:<br><span class="hl-copy">ஆட்டுத் தொழுவத்தைச் சுற்றிலும் எலிகள்</span> பொந்துகள் <span class="hl-copy">அமைத்திருந்தன.</span>',
+            options: [],
+            ansHtml: '<span class="hl-copy">ஆட்டுத் தொழுவத்தைச் சுற்றிலும் எலிகள்</span> <span class="hl-new">வளைகள்</span> <span class="hl-copy">அமைத்திருந்தன.</span>',
+            ansSpoken: "விடை: ஆட்டுத் தொழுவத்தைச் சுற்றிலும் எலிகள் வளைகள் அமைத்திருந்தன.",
+            tip: "மஞ்சள் சொற்களை அப்படியே எழுதி, 'வளைகள்' என்று மட்டும் மாற்று."
+          },
+          {
+            part: "எளிய வினா • பகுதி IV (4 மதிப்பெண்)",
+            isEasy: true,
+            num: "வினா எண் 23",
+            label: "வினா 23 – எளிய வினா (4 மதிப்பெண்)",
+            qPlain: "வினா எண் 23. தாயும் தந்தையும் பணிக்குச் செல்லும் இன்றைய சூழலில் குடும்ப உறுப்பினர் என்ற முறையில் நீங்கள் குடும்பத்திற்குச் செய்யும் உதவிகள் யாவை?",
+            qHtml: '<span class="hl-copy">தாயும் தந்தையும் பணிக்குச் செல்லும் இன்றைய சூழலில் குடும்ப உறுப்பினர் என்ற முறையில்</span> நீங்கள் <span class="hl-copy">குடும்பத்திற்குச் செய்யும் உதவிகள்</span> யாவை?',
+            options: [],
+            ansHtml: '<span class="hl-copy">தாயும் தந்தையும் பணிக்குச் செல்லும் இன்றைய சூழலில் குடும்ப உறுப்பினர் என்ற முறையில்</span> <span class="hl-new">நான்</span> <span class="hl-copy">குடும்பத்திற்குச் செய்யும் உதவிகள்:</span> <span class="hl-new">கடைக்குச் செல்வேன், வீட்டைக் கூட்டுவேன், தண்ணீர் பிடிப்பேன்.</span>',
+            ansSpoken: "விடை: தாயும் தந்தையும் பணிக்குச் செல்லும் இன்றைய சூழலில் குடும்ப உறுப்பினர் என்ற முறையில் நான் குடும்பத்திற்குச் செய்யும் உதவிகள்: கடைக்குச் செல்வேன், வீட்டைக் கூட்டுவேன், தண்ணீர் பிடிப்பேன்.",
+            tip: "மஞ்சள் பகுதியைக் கேள்வியிலிருந்து பார்த்து எழுதி, 3 சிறிய உதவிகளைச் சேர்."
+          },
+          {
+            part: "எளிய வினா • பகுதி VI (2 மதிப்பெண்)",
+            isEasy: true,
+            num: "வினா எண் 25 (ஆ)",
+            label: "வினா 25 ஆ – எளிய திருக்குறள் (2 மதிப்பெண்)",
+            qPlain: "வினா எண் 25 ஆ. அடிபிறழாமல் செய்யுள் வடிவில் விடை தருக: தொடர்பு என முடியும் குறள்",
+            qHtml: 'அடிபிறழாமல் செய்யுள் வடிவில் விடை தருக: <span class="hl-copy">தொடர்பு</span> என முடியும் குறள்',
+            options: [],
+            ansHtml: '<span class="hl-new">நவில்தொறும் நூல்நயம் போலும் பயில்தொறும்<br>பண்புடையாளர்</span> <span class="hl-copy">தொடர்பு.</span>',
+            ansSpoken: "விடை: நவில்தொறும் நூல்நயம் போலும் பயில்தொறும் பண்புடையாளர் தொடர்பு.",
+            tip: "கேள்வியில் உள்ள 'தொடர்பு' என்ற சொல்லில் குறள் முடியும்."
+          }
+        ]
+      },
+      {
+        groupLabel: "3. பிற வினாக்கள் (வரிசைப்படி)",
+        items: [
+          {
+            part: "பகுதி II (2 மதிப்பெண்)",
+            isEasy: false,
+            num: "வினா எண் 9",
+            label: "வினா 9 (2 மதிப்பெண்)",
+            qPlain: "வினா எண் 9. கீழ்த்திசைச் சுவடிகள் நூலகம் குறித்து எழுதுக.",
+            qHtml: '<span class="hl-copy">கீழ்த்திசைச் சுவடிகள் நூலகம்</span> குறித்து எழுதுக.',
+            options: [],
+            ansHtml: '<ul><li><span class="hl-copy">கீழ்த்திசைச் சுவடிகள் நூலகம்</span> <span class="hl-new">சென்னையில் உள்ளது.</span></li><li><span class="hl-new">இங்கு பழமையான ஓலைச்சுவடிகள் பாதுகாக்கப்படுகின்றன.</span></li></ul>',
+            ansSpoken: "விடை: கீழ்த்திசைச் சுவடிகள் நூலகம் சென்னையில் உள்ளது. இங்கு பழமையான ஓலைச்சுவடிகள் பாதுகாக்கப்படுகின்றன.",
+            tip: "மஞ்சள் சொற்களைக் கேள்வியிலிருந்து பார்த்து எழுதி, 'சென்னையில் உள்ளது' எனச் சேர்த்து எழுது."
+          },
+          {
+            part: "பகுதி II (2 மதிப்பெண்)",
+            isEasy: false,
+            num: "வினா எண் 10",
+            label: "வினா 10 (2 மதிப்பெண்)",
+            qPlain: "வினா எண் 10. எதிர்பாராத நிகழ்வுகளை ஜலாலுத்தீன் ரூமி எவ்வாறு உருவகப்படுத்துகிறார்?",
+            qHtml: '<span class="hl-copy">எதிர்பாராத நிகழ்வுகளை ஜலாலுத்தீன் ரூமி</span> எவ்வாறு உருவகப்படுத்துகிறார்?',
+            options: [],
+            ansHtml: '<span class="hl-copy">எதிர்பாராத நிகழ்வுகளை ஜலாலுத்தீன் ரூமி</span> <span class="hl-new">விருந்தினர்களாக உருவகப்படுத்துகிறார்.</span>',
+            ansSpoken: "விடை: எதிர்பாராத நிகழ்வுகளை ஜலாலுத்தீன் ரூமி விருந்தினர்களாக உருவகப்படுத்துகிறார்.",
+            tip: "கேள்வியின் முதல் பகுதியை அப்படியே எழுதி, 'விருந்தினர்களாக உருவகப்படுத்துகிறார்' என எழுது."
+          },
+          {
+            part: "பகுதி II (2 மதிப்பெண்)",
+            isEasy: false,
+            num: "வினா எண் 11",
+            label: "வினா 11 (2 மதிப்பெண்)",
+            qPlain: "வினா எண் 11. இறைமகனாரின் இன்னல்களைக் கண்டு மக்கள் எவ்விதம் புலம்பினர்?",
+            qHtml: '<span class="hl-copy">இறைமகனாரின் இன்னல்களைக் கண்டு மக்கள்</span> எவ்விதம் <span class="hl-copy">புலம்பினர்?</span>',
+            options: [],
+            ansHtml: '<span class="hl-copy">இறைமகனாரின் இன்னல்களைக் கண்டு மக்கள்</span> <span class="hl-new">மனம் வருந்தி, கண்ணீர் விட்டு அழுது</span> <span class="hl-copy">புலம்பினர்.</span>',
+            ansSpoken: "விடை: இறைமகனாரின் இன்னல்களைக் கண்டு மக்கள் மனம் வருந்தி, கண்ணீர் விட்டு அழுது புலம்பினர்.",
+            tip: "மஞ்சள் சொற்களுக்கு நடுவில் 'மனம் வருந்தி, கண்ணீர் விட்டு அழுது' எனச் சேர்த்து எழுது."
+          },
+          {
+            part: "பகுதி II (2 மதிப்பெண்)",
+            isEasy: false,
+            num: "வினா எண் 12",
+            label: "வினா 12 (2 மதிப்பெண்)",
+            qPlain: "வினா எண் 12. பருவத்தே பயிர் செய் – நேர மேலாண்மையோடு பொருத்தி எழுதுக.",
+            qHtml: '<span class="hl-copy">பருவத்தே பயிர் செய்</span> – <span class="hl-copy">நேர மேலாண்மையோடு</span> பொருத்தி எழுதுக.',
+            options: [],
+            ansHtml: '<span class="hl-copy">பருவத்தே பயிர் செய்</span> <span class="hl-new">என்பது போல, எந்தச் செயலையும் சரியான நேரத்தில் செய்ய வேண்டும்.</span>',
+            ansSpoken: "விடை: பருவத்தே பயிர் செய் என்பது போல, எந்தச் செயலையும் சரியான நேரத்தில் செய்ய வேண்டும்.",
+            tip: "'பருவத்தே பயிர் செய்' என்பதை எழுதி, 'சரியான நேரத்தில் செய்ய வேண்டும்' என எழுது."
+          },
+          {
+            part: "பகுதி II (2 மதிப்பெண்)",
+            isEasy: false,
+            num: "வினா எண் 13",
+            label: "வினா 13 (2 மதிப்பெண்)",
+            qPlain: "வினா எண் 13. எழுத்தாணியின் வகைகள் யாவை?",
+            qHtml: '<span class="hl-copy">எழுத்தாணியின் வகைகள்</span> யாவை?',
+            options: [],
+            ansHtml: '<span class="hl-copy">எழுத்தாணியின் வகைகள்:</span> <span class="hl-new">மடக்கெழுத்தாணி, வாரெழுத்தாணி, குண்டெழுத்தாணி.</span>',
+            ansSpoken: "விடை: எழுத்தாணியின் வகைகள்: மடக்கெழுத்தாணி, வாரெழுத்தாணி, குண்டெழுத்தாணி.",
+            tip: "கேள்வியில் உள்ள 'எழுத்தாணியின் வகைகள்' என்பதை எழுதி, 3 பெயர்களை எழுது."
+          },
+          {
+            part: "பகுதி III (2 மதிப்பெண்)",
+            isEasy: false,
+            num: "வினா எண் 15",
+            label: "வினா 15 (2 மதிப்பெண்)",
+            qPlain: "வினா எண் 15. பகுபத உறுப்பிலக்கணம் தருக: பகைத்த அல்லது கலங்கி",
+            qHtml: 'பகுபத உறுப்பிலக்கணம் தருக: பகைத்த அல்லது <span class="hl-copy">கலங்கி</span>',
+            options: [],
+            ansHtml: '<span class="hl-copy">கலங்கி</span> = <span class="hl-new">கலங்கு + இ</span><br><span class="hl-new">கலங்கு – பகுதி<br>இ – வினையெச்ச விகுதி</span>',
+            ansSpoken: "விடை: கலங்கி சமம் கலங்கு கூட்டல் இ. கலங்கு பகுதி, இ வினையெச்ச விகுதி.",
+            tip: "'கலங்கி' என்பதைப் பிரித்து எழுதுவது மிகவும் எளிது."
+          },
+          {
+            part: "பகுதி III (2 மதிப்பெண்)",
+            isEasy: false,
+            num: "வினா எண் 16",
+            label: "வினா 16 (2 மதிப்பெண்)",
+            qPlain: "வினா எண் 16. புணர்ச்சி விதி தருக: புகழெனின் அல்லது ஏழையென",
+            qHtml: 'புணர்ச்சி விதி தருக: <span class="hl-copy">புகழெனின்</span> அல்லது ஏழையென',
+            options: [],
+            ansHtml: '<span class="hl-copy">புகழெனின்</span> = <span class="hl-new">புகழ் + எனின்</span><br><span class="hl-new">விதி: உடல்மேல் உயிர்வந்து ஒன்றுவது இயல்பே (ழ் + எ = ழெ).</span>',
+            ansSpoken: "விடை: புகழெனின் சமம் புகழ் கூட்டல் எனின். விதி: உடல்மேல் உயிர்வந்து ஒன்றுவது இயல்பே.",
+            tip: "'புகழ் + எனின்' எனப் பிரித்து, 'உடல்மேல் உயிர்வந்து ஒன்றுவது இயல்பே' என எழுது."
+          },
+          {
+            part: "பகுதி III (2 மதிப்பெண்)",
+            isEasy: false,
+            num: "வினா எண் 18",
+            label: "வினா 18 (2 மதிப்பெண்)",
+            qPlain: "வினா எண் 18. பேச்சு வழக்கில் தொன்மம் வெளிப்படும் இரு தொடர்களை எழுதுக.",
+            qHtml: 'பேச்சு வழக்கில் தொன்மம் வெளிப்படும் இரு தொடர்களை எழுதுக.',
+            options: [],
+            ansHtml: '<ul><li><span class="hl-new">1. அவனுக்குக் கர்ணன் போலக் கொடுக்கும் குணம்.</span></li><li><span class="hl-new">2. உன் பேச்சு அரிச்சந்திரன் வீட்டுக்கு அடுத்த வீடு.</span></li></ul>',
+            ansSpoken: "விடை: ஒன்று, அவனுக்குக் கர்ணன் போலக் கொடுக்கும் குணம். இரண்டு, உன் பேச்சு அரிச்சந்திரன் வீட்டுக்கு அடுத்த வீடு.",
+            tip: "கர்ணன், அரிச்சந்திரன் பெயர்களை வைத்து 2 சிறிய வாக்கியங்கள் எழுது."
+          },
+          {
+            part: "பகுதி III (2 மதிப்பெண்)",
+            isEasy: false,
+            num: "வினா எண் 19",
+            label: "வினா 19 (2 மதிப்பெண்)",
+            qPlain: "வினா எண் 19. பேச்சு வழக்கை எழுத்து வழக்காக மாற்றுக: ரவைக்கு சித்தப்பன காவலுக்குப் போவ சொல்.",
+            qHtml: 'பேச்சு வழக்கை எழுத்து வழக்காக மாற்றுக:<br>ரவைக்கு <span class="hl-copy">சித்தப்ப</span>ன <span class="hl-copy">காவலுக்குப்</span> போவ <span class="hl-copy">சொல்</span>',
+            options: [],
+            ansHtml: '<span class="hl-new">இரவுக்குச்</span> <span class="hl-copy">சித்தப்ப</span><span class="hl-new">னைக்</span> <span class="hl-copy">காவலுக்குப்</span> <span class="hl-new">போகச்</span> <span class="hl-copy">சொல்.</span>',
+            ansSpoken: "விடை: இரவுக்குச் சித்தப்பனைக் காவலுக்குப் போகச் சொல்.",
+            tip: "ரவைக்கு → இரவுக்குச், சித்தப்பன → சித்தப்பனைக், போவ → போகச் என மாற்றி எழுது."
+          },
+          {
+            part: "பகுதி IV (4 மதிப்பெண்)",
+            isEasy: false,
+            num: "வினா எண் 20",
+            label: "வினா 20 (4 மதிப்பெண்)",
+            qPlain: "வினா எண் 20. உண்டால் அம்ம எனத் தொடங்கும் புறநானூற்றுப் பாடல் பொதுவியல் திணைக்கு உரியது என்பதை நிறுவுக.",
+            qHtml: '<span class="hl-copy">உண்டால் அம்ம எனத் தொடங்கும் புறநானூற்றுப் பாடல் பொதுவியல் திணைக்கு உரியது</span> என்பதை நிறுவுக.',
+            options: [],
+            ansHtml: '<ul><li><span class="hl-new">இப்பாடலைக் கடலுள் மாய்ந்த இளம்பெருவழுதி பாடினார்.</span></li><li><span class="hl-new">தனக்காக வாழாமல் பிறருக்காக வாழும் சான்றோர்களால் உலகம் இயங்குகிறது.</span></li><li><span class="hl-new">அனைவருக்கும் பொதுவான அறத்தைக் கூறுவதால்,</span> <span class="hl-copy">இப்பாடல் பொதுவியல் திணைக்கு உரியது.</span></li></ul>',
+            ansSpoken: "விடை: இப்பாடலைக் கடலுள் மாய்ந்த இளம்பெருவழுதி பாடினார். தனக்காக வாழாமல் பிறருக்காக வாழும் சான்றோர்களால் உலகம் இயங்குகிறது. அனைவருக்கும் பொதுவான அறத்தைக் கூறுவதால், இப்பாடல் பொதுவியல் திணைக்கு உரியது.",
+            tip: "3 சிறிய வரிகளாக எழுதி, கடைசியில் கேள்வியிலுள்ள 'பொதுவியல் திணைக்கு உரியது' என்பதைச் சேர்."
+          },
+          {
+            part: "பகுதி IV (4 மதிப்பெண்)",
+            isEasy: false,
+            num: "வினா எண் 21",
+            label: "வினா 21 (4 மதிப்பெண்)",
+            qPlain: "வினா எண் 21. ஈசன் மகன் நின்றனர் ஓர் ஏழையென ஓர்மின் – இடம் சுட்டிப் பொருள் விளக்குக.",
+            qHtml: '<span class="hl-copy">ஈசன் மகன் நின்றனர் ஓர் ஏழையென ஓர்மின்</span> – இடம் சுட்டிப் பொருள் விளக்குக.',
+            options: [],
+            ansHtml: '<ul><li><strong>இடம்:</strong> <span class="hl-new">இரட்சணிய யாத்திரிகம் (எச்.ஏ. கிருட்டிணப்பிள்ளை).</span></li><li><strong>பொருள்:</strong> <span class="hl-copy">ஈசன் மகன்</span> <span class="hl-new">இயேசு பெருமான் பகைவர்களின் முன்</span> <span class="hl-copy">ஓர் ஏழையென</span> <span class="hl-new">அமைதியாக நின்றார்.</span></li></ul>',
+            ansSpoken: "விடை: இடம்: இரட்சணிய யாத்திரிகம். பொருள்: ஈசன் மகன் இயேசு பெருமான் பகைவர்களின் முன் ஓர் ஏழையென அமைதியாக நின்றார்.",
+            tip: "இடம், பொருள் என இரண்டு தலைப்பு போட்டுச் சுருக்கமாக எழுது."
+          },
+          {
+            part: "பகுதி IV (4 மதிப்பெண்)",
+            isEasy: false,
+            num: "வினா எண் 22",
+            label: "வினா 22 (4 மதிப்பெண்)",
+            qPlain: "வினா எண் 22. மயிலை சீனி. வேங்கடசாமியின் வரலாற்று ஆய்வுகள் பற்றி விளக்குக.",
+            qHtml: '<span class="hl-copy">மயிலை சீனி. வேங்கடசாமியின் வரலாற்று ஆய்வுகள்</span> பற்றி விளக்குக.',
+            options: [],
+            ansHtml: '<ul><li><span class="hl-copy">மயிலை சீனி. வேங்கடசாமி</span> <span class="hl-new">பழந்தமிழ் மன்னர்களின் வரலாற்றை ஆய்வு செய்தார்.</span></li><li><span class="hl-new">மகேந்திரவர்மன், நரசிம்மவர்மன் ஆகியோரின் வரலாற்றை எழுதினார்.</span></li><li><span class="hl-new">சமணம், பௌத்தம், கிறித்துவம் ஆகிய சமயங்களின் தமிழ் வளர்ச்சியை ஆராய்ந்தார்.</span></li></ul>',
+            ansSpoken: "விடை: மயிலை சீனி. வேங்கடசாமி பழந்தமிழ் மன்னர்களின் வரலாற்றை ஆய்வு செய்தார். மகேந்திரவர்மன், நரசிம்மவர்மன் ஆகியோரின் வரலாற்றை எழுதினார். சமணம், பௌத்தம், கிறித்துவம் ஆகிய சமயங்களின் தமிழ் வளர்ச்சியை ஆராய்ந்தார்.",
+            tip: "3 எளிய வரிகளாக எழுதினால் போதும்."
+          },
+          {
+            part: "பகுதி V (6 மதிப்பெண்)",
+            isEasy: false,
+            num: "வினா எண் 24",
+            label: "வினா 24 (6 மதிப்பெண்)",
+            qPlain: "வினா எண் 24. நிருவாக மேலாண்மை குறித்து வெ. இறையன்பு கூறும் கருத்துக்களைத் தொகுத்து எழுதுக. அல்லது சினத்தைக் காத்தல் வாழ்வை மேன்மைப்படுத்தும் – இக்கூற்றை முப்பால் வழி விரித்துரைக்க.",
+            qHtml: '<span class="hl-copy">நிருவாக மேலாண்மை குறித்து வெ. இறையன்பு கூறும் கருத்துக்களைத் தொகுத்து எழுதுக.</span><br>அல்லது<br>சினத்தைக் காத்தல் வாழ்வை மேன்மைப்படுத்தும் – இக்கூற்றை முப்பால் வழி விரித்துரைக்க.',
+            options: [],
+            ansHtml: '<ul><li><strong>முன்னுரை:</strong> <span class="hl-copy">நிருவாக மேலாண்மை குறித்து வெ. இறையன்பு</span> <span class="hl-new">சிறந்த கருத்துக்களைக் கூறியுள்ளார்.</span></li><li><strong>நேர மேலாண்மை:</strong> <span class="hl-new">எந்தச் செயலையும் சரியான நேரத்தில் திட்டமிட்டுச் செய்ய வேண்டும்.</span></li><li><strong>கூட்டு முயற்சி:</strong> <span class="hl-new">அனைவரையும் அரவணைத்துச் சென்றால் வெற்றி கிடைக்கும்.</span></li><li><strong>முடிவுரை:</strong> <span class="hl-new">சிறந்த நிருவாகமே உயர்வு தரும்.</span></li></ul>',
+            ansSpoken: "விடை: முன்னுரை: நிருவாக மேலாண்மை குறித்து வெ. இறையன்பு சிறந்த கருத்துக்களைக் கூறியுள்ளார். நேர மேலாண்மை: எந்தச் செயலையும் சரியான நேரத்தில் திட்டமிட்டுச் செய்ய வேண்டும். கூட்டு முயற்சி: அனைவரையும் அரவணைத்துச் சென்றால் வெற்றி கிடைக்கும். முடிவுரை: சிறந்த நிருவாகமே உயர்வு தரும்.",
+            tip: "முன்னுரை, நேர மேலாண்மை, கூட்டு முயற்சி, முடிவுரை என 4 சிறிய தலைப்புகளில் எழுது."
+          },
+          {
+            part: "பகுதி VI (4 மதிப்பெண்)",
+            isEasy: false,
+            num: "வினா எண் 25 (அ)",
+            label: "வினா 25 அ – மனப்பாடப் பாடல் (4 மதிப்பெண்)",
+            qPlain: "வினா எண் 25 அ. அடிபிறழாமல் செய்யுள் வடிவில் விடை தருக: பாதகர் எனத் தொடங்கும் இரட்சணிய யாத்திரிகப் பாடல்.",
+            qHtml: 'அடிபிறழாமல் செய்யுள் வடிவில் விடை தருக:<br>அ) <span class="hl-copy">பாதகர்</span> எனத் தொடங்கும் இரட்சணிய யாத்திரிகப் பாடல்',
+            options: [],
+            ansHtml: '<span class="hl-copy">பாதகர்</span> <span class="hl-new">குழுமிய பாவங் காண்கிலார்<br>ஏதமில் கருணையே யெழில தாகிய<br>சீதள வதனத்திற் சிந்தை யூன்றலால்<br>காதலில் குழைந்தனர் கரந்த வுள்ளத்தோர்.</span>',
+            ansSpoken: "விடை: பாதகர் குழுமிய பாவங் காண்கிலார், ஏதமில் கருணையே யெழில தாகிய, சீதள வதனத்திற் சிந்தை யூன்றலால், காதலில் குழைந்தனர் கரந்த வுள்ளத்தோர்.",
+            tip: "திருக்குறளை (வினா 25 ஆ) முடித்த பிறகு, இந்த 4 வரிகளைச் சத்தமாகக் கேட்டுப் பழகு."
+          }
+        ]
+      }
+    ];
+
+    const flatItems = [];
+    groups.forEach((g) => {
+      g.items.forEach((it) => {
+        flatItems.push({ ...it, groupLabel: g.groupLabel });
+      });
+    });
+
+    let idx = 0;
+    let ansOpen = false;
+    let tipOpen = false;
+
+    function speak(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "ta-IN";
+      u.rate = 0.86;
+      const v = window.speechSynthesis.getVoices().find((x) => x.lang && x.lang.toLowerCase().startsWith("ta"));
+      if (v) u.voice = v;
+      window.speechSynthesis.speak(u);
+    }
+
+    function buildSelect() {
+      const sel = document.getElementById("qSelect");
+      let counter = 0;
+      sel.innerHTML = groups.map((g) => {
+        const opts = g.items.map((it) => {
+          const i = counter++;
+          return `<option value="${i}">${it.label}</option>`;
+        }).join("");
+        return `<optgroup label="${g.groupLabel}">${opts}</optgroup>`;
+      }).join("");
+
+      sel.addEventListener("change", (e) => {
+        idx = Number(e.target.value);
+        ansOpen = false;
+        tipOpen = false;
+        render();
+      });
+    }
+
+    function render() {
+      const item = flatItems[idx];
+      document.getElementById("qSelect").value = String(idx);
+      document.getElementById("countPill").textContent = `${idx + 1} / ${flatItems.length}`;
+
+      const hasOpts = item.options && item.options.length > 0;
+      let optsHtml = "";
+
+      if (hasOpts) {
+        optsHtml = `<div class="opts">` + item.options.map((o) => {
+          const isRight = o === item.answer;
+          return `
+            <div class="opt ${isRight ? "right" : ""}">
+              <span>${o}</span>
+              <button type="button" class="opt-say" data-say="${o.replace(/"/g, "&quot;")}" aria-label="கேள்">🔊</button>
+            </div>
+          `;
+        }).join("") + `</div>`;
+      }
+
+      const tipSection = item.tip ? `
+        <button type="button" class="tip-toggle" id="tipBtn">${tipOpen ? "குறிப்பை மறை" : "எப்படி எழுதுவது?"}</button>
+        <div class="tip-text ${tipOpen ? "open" : ""}" id="tipBox">${item.tip}</div>
+      ` : "";
+
+      const card = document.getElementById("card");
+      card.innerHTML = `
+        <div class="q-meta">
+          <span class="q-label">${item.num}</span>
+          <span class="part-label ${item.isEasy ? "easy-tag" : ""}">${item.part}</span>
+        </div>
+        <p class="question">${item.qHtml}</p>
+
+        <button type="button" class="btn-audio-q" id="readQ">கேள்வியைக் கேள் 🔊</button>
+
+        ${optsHtml}
+
+        <button type="button" class="btn-reveal" id="revealBtn">
+          ${ansOpen ? "விடையை மறை" : "விடையைக் காட்டு"}
+        </button>
+
+        <div class="ans-box ${ansOpen ? "open" : ""}" id="ansBox">
+          <div class="ans-text">${item.ansHtml}</div>
+          <button type="button" class="btn-audio-a" id="readA">விடையைக் கேள் 🔊</button>
+          ${tipSection}
+        </div>
+
+        <div class="nav">
+          <button type="button" class="btn-prev" id="prevBtn" ${idx === 0 ? "disabled" : ""}>முந்தையது</button>
+          <button type="button" class="btn-next" id="nextBtn">${idx < flatItems.length - 1 ? "அடுத்த வினா" : "முதல் வினா"}</button>
+        </div>
+      `;
+
+      document.getElementById("readQ").addEventListener("click", () => speak(item.qPlain));
+
+      document.getElementById("revealBtn").addEventListener("click", () => {
+        ansOpen = !ansOpen;
+        document.getElementById("ansBox").classList.toggle("open", ansOpen);
+        document.getElementById("revealBtn").textContent = ansOpen ? "விடையை மறை" : "விடையைக் காட்டு";
+        if (ansOpen) speak(item.ansSpoken);
+      });
+
+      document.getElementById("readA").addEventListener("click", () => speak(item.ansSpoken));
+
+      if (item.tip) {
+        document.getElementById("tipBtn").addEventListener("click", () => {
+          tipOpen = !tipOpen;
+          document.getElementById("tipBox").classList.toggle("open", tipOpen);
+          document.getElementById("tipBtn").textContent = tipOpen ? "குறிப்பை மறை" : "எப்படி எழுதுவது?";
+        });
+      }
+
+      card.querySelectorAll("[data-say]").forEach((btn) => {
+        btn.addEventListener("click", () => speak(btn.getAttribute("data-say")));
+      });
+
+      document.getElementById("prevBtn").addEventListener("click", () => {
+        if (idx > 0) {
+          idx--;
+          ansOpen = false;
+          tipOpen = false;
+          render();
+        }
+      });
+
+      document.getElementById("nextBtn").addEventListener("click", () => {
+        idx = idx < flatItems.length - 1 ? idx + 1 : 0;
+        ansOpen = false;
+        tipOpen = false;
+        render();
+      });
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => {};
+    }
+
+    buildSelect();
+    render();
+  </script>
+</body>
+</html>
