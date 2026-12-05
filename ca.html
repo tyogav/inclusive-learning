@@ -309,6 +309,29 @@
       opacity: 0.4;
       cursor: not-allowed;
     }
+    .tap-word {
+      cursor: pointer;
+      border-radius: 4px;
+      padding: 0 2px;
+      display: inline-block;
+      -webkit-tap-highlight-color: rgba(239, 68, 68, 0.25);
+    }
+
+    .tap-word.hl-red {
+      background-color: #fee2e2 !important;
+      color: #991b1b !important;
+      outline: 1.5px solid #ef4444;
+    }
+
+    .clear-red-btn {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      font-size: 12px;
+      padding: 6px 10px;
+      margin-top: 8px;
+      width: 100%;
+    }
   </style>
 </head>
 <body>
@@ -705,14 +728,14 @@
     let ansOpen = false;
     let tipOpen = false;
 
-    function makeWordsTappable(container) {
-      const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    function makeWordsTappable(rootEl) {
+      const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null);
       const textNodes = [];
       let node;
       while ((node = walker.nextNode())) {
         if (!node.nodeValue || !node.nodeValue.trim()) continue;
         const parentTag = node.parentElement ? node.parentElement.tagName : "";
-        if (["SCRIPT", "STYLE", "BUTTON", "SELECT", "OPTION", "PRE", "CODE"].includes(parentTag)) continue;
+        if (["SCRIPT", "STYLE", "BUTTON", "SELECT", "OPTION"].includes(parentTag)) continue;
         textNodes.push(node);
       }
       textNodes.forEach((txtNode) => {
@@ -726,16 +749,22 @@
             const span = document.createElement("span");
             span.className = "tap-word";
             span.textContent = part;
-            span.addEventListener("click", (e) => {
-              e.stopPropagation();
-              span.classList.toggle("hl-red");
-            });
             frag.appendChild(span);
           }
         });
         txtNode.parentNode.replaceChild(frag, txtNode);
       });
     }
+
+    document.getElementById("card").addEventListener("click", (e) => {
+      const wordEl = e.target.closest(".tap-word");
+      if (!wordEl) return;
+      wordEl.classList.toggle("hl-red");
+      const cleanWord = wordEl.textContent.replace(/[.,;:!?()"']/g, "").trim();
+      if (cleanWord) {
+        speak(cleanWord);
+      }
+    });
 
     function speak(text) {
       if (!("speechSynthesis" in window)) return;
@@ -816,7 +845,7 @@
           ${tipSection}
         </div>
 
-        <button type="button" class="clear-red-btn" id="clearRedBtn">Clear Red Highlights</button>
+        ${!hasOpts ? '<button type="button" class="clear-red-btn" id="clearRedBtn">Clear Red Highlights</button>' : ''}
 
         <div class="nav">
           <button type="button" class="btn-prev" id="prevBtn" ${idx === 0 ? "disabled" : ""}>Previous</button>
@@ -863,11 +892,18 @@
         render();
       });
 
-      makeWordsTappable(card);
-
-      document.getElementById("clearRedBtn").addEventListener("click", () => {
-        card.querySelectorAll(".hl-red").forEach((el) => el.classList.remove("hl-red"));
-      });
+      if (!hasOpts) {
+        const qEl = card.querySelector(".question");
+        const ansEl = card.querySelector(".ans-text");
+        if (qEl) makeWordsTappable(qEl);
+        if (ansEl) makeWordsTappable(ansEl);
+        const clearBtn = document.getElementById("clearRedBtn");
+        if (clearBtn) {
+          clearBtn.addEventListener("click", () => {
+            card.querySelectorAll(".hl-red").forEach((el) => el.classList.remove("hl-red"));
+          });
+        }
+      }
     }
 
     if ("speechSynthesis" in window) {
