@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 12 Computer Application – Pre-Half Yearly Preparation</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --green-bg: #dcfce7;
+      --green-border: #16a34a;
+      --green-ink: #14532d;
+      --copy-bg: #fef08a;
+      --copy-ink: #713f12;
+      --new-bg: #dbeafe;
+      --new-ink: #1e3a8a;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 12px 12px 24px;
+      font-family: "PT Sans", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .wrap {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .top {
+      margin-bottom: 10px;
+    }
+
+    .sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .picker-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    select {
+      flex: 1;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      cursor: pointer;
+    }
+
+    .count-pill {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      white-space: nowrap;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 15px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .q-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .part-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .part-label.easy-tag {
+      color: #854d0e;
+      background: #fef9c3;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .question {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+
+    .hl-copy {
+      background: var(--copy-bg);
+      color: var(--copy-ink);
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    .hl-new {
+      background: var(--new-bg);
+      color: var(--new-ink);
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    pre.code-box {
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-family: "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      overflow-x: auto;
+      margin: 8px 0;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-audio-q {
+      width: 100%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+      margin-bottom: 12px;
+    }
+
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .opt {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 15px;
+    }
+
+    .opt.right {
+      background: var(--green-bg);
+      border: 2px solid var(--green-border);
+      color: var(--green-ink);
+      font-weight: 700;
+    }
+
+    .opt-say {
+      background: transparent;
+      color: var(--muted);
+      padding: 2px 6px;
+      font-size: 15px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-reveal {
+      width: 100%;
+      background: #f1f5f9;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .ans-box {
+      display: none;
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .ans-box.open {
+      display: block;
+    }
+
+    .ans-text {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 10px;
+    }
+
+    .ans-text ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .ans-text li {
+      margin-bottom: 4px;
+    }
+
+    .btn-audio-a {
+      width: 100%;
+      background: var(--green-bg);
+      color: var(--green-ink);
+      border: 1px solid var(--green-border);
+    }
+
+    .tip-toggle {
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 6px 0 0;
+      text-decoration: underline;
+    }
+
+    .tip-text {
+      display: none;
+      margin-top: 6px;
+      font-size: 13px;
+      color: #78350f;
+      background: #fffbeb;
+      border-radius: 8px;
+      padding: 7px 9px;
+    }
+
+    .tip-text.open {
+      display: block;
+    }
+
+    .nav {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-prev {
+      background: #f1f5f9;
+      color: var(--ink);
+      flex: 1;
+    }
+
+    .btn-next {
+      background: var(--accent);
+      color: #ffffff;
+      flex: 2;
+    }
+
+    .btn-prev:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="sub">Tiruvallur District • Pre-Half Yearly Preparation – 2026</div>
+      <h1>Class 12 Computer Application – Exam Preparation</h1>
+    </header>
+
+    <div class="picker-row">
+      <select id="qSelect" aria-label="Select question"></select>
+      <div class="count-pill" id="countPill">1 / 27</div>
+    </div>
+
+    <main class="card" id="card"></main>
+  </div>
+
+  <script>
+    const groups = [
+      {
+        groupLabel: "1. One-Mark MCQs (Questions 1 – 10)",
+        items: [
+          {
+            part: "Part I (1 Mark)",
+            isEasy: false,
+            num: "Question 1",
+            label: "Q1 (1 Mark)",
+            qPlain: "Question 1. RTF (Rich Text Format) file format was introduced by:",
+            qHtml: "RTF (Rich Text Format) file format was introduced by:",
+            options: ["TCS", "Microsoft", "Apple Inc.", "IBM"],
+            answer: "Microsoft",
+            ansHtml: "Microsoft",
+            ansSpoken: "Answer: Microsoft"
+          },
+          {
+            part: "Part I (1 Mark)",
+            isEasy: false,
+            num: "Question 2",
+            label: "Q2 (1 Mark)",
+            qPlain: "Question 2. Blank provides e-mail service.",
+            qHtml: "_______ provides e-mail service.",
+            options: ["DNS", "TCP", "FTP", "SMTP"],
+            answer: "SMTP",
+            ansHtml: "SMTP",
+            ansSpoken: "Answer: SMTP"
+          },
+          {
+            part: "Part I (1 Mark)",
+            isEasy: false,
+            num: "Question 3",
+            label: "Q3 (1 Mark)",
+            qPlain: "Question 3. What is the purpose of the increment part of a for loop?",
+            qHtml: "What is the purpose of the 'increment' part of a for loop?",
+            options: [
+              "To initialize variables",
+              "To update variables",
+              "To check the condition",
+              "To execute the code block"
+            ],
+            answer: "To update variables",
+            ansHtml: "To update variables",
+            ansSpoken: "Answer: To update variables"
+          },
+          {
+            part: "Part I (1 Mark)",
+            isEasy: false,
+            num: "Question 4",
+            label: "Q4 (1 Mark)",
+            qPlain: "Question 4. A set of computers connecting together is called as:",
+            qHtml: "A set of computers connecting together is called as:",
+            options: ["Network", "Server", "Hub", "Nodes"],
+            answer: "Network",
+            ansHtml: "Network",
+            ansSpoken: "Answer: Network"
+          },
+          {
+            part: "Part I (1 Mark)",
+            isEasy: false,
+            num: "Question 5",
+            label: "Q5 (1 Mark)",
+            qPlain: "Question 5. Which connector is used in the Ethernet cables?",
+            qHtml: "Which connector is used in the Ethernet cables?",
+            options: ["RJ11", "RJ21", "RJ61", "RJ45"],
+            answer: "RJ45",
+            ansHtml: "RJ45",
+            ansSpoken: "Answer: RJ45"
+          },
+          {
+            part: "Part I (1 Mark)",
+            isEasy: false,
+            num: "Question 6",
+            label: "Q6 (1 Mark)",
+            qPlain: "Question 6. What type of statement is the if else statement?",
+            qHtml: "What type of statement is the if...else statement?",
+            options: [
+              "Conditional statement",
+              "Looping",
+              "Input statement",
+              "Output statement"
+            ],
+            answer: "Conditional statement",
+            ansHtml: "Conditional statement",
+            ansSpoken: "Answer: Conditional statement"
+          },
+          {
+            part: "Part I (1 Mark)",
+            isEasy: false,
+            num: "Question 7",
+            label: "Q7 (1 Mark)",
+            qPlain: "Question 7. Blank is the process of converting plain text into meaningless cipher text.",
+            qHtml: "_______ is the process of converting plain text into meaningless cipher text.",
+            options: [
+              "Encryption",
+              "Decryption",
+              "Digital certificate",
+              "Digital signature"
+            ],
+            answer: "Encryption",
+            ansHtml: "Encryption",
+            ansSpoken: "Answer: Encryption"
+          },
+          {
+            part: "Part I (1 Mark)",
+            isEasy: false,
+            num: "Question 8",
+            label: "Q8 (1 Mark)",
+            qPlain: "Question 8. Who is called as the father of EDI?",
+            qHtml: "Who is called as the father of EDI?",
+            options: [
+              "Charles Babbage",
+              "Ed Guilbert",
+              "Pascal",
+              "George Boole"
+            ],
+            answer: "Ed Guilbert",
+            ansHtml: "Ed Guilbert",
+            ansSpoken: "Answer: Ed Guilbert"
+          },
+          {
+            part: "Part I (1 Mark)",
+            isEasy: false,
+            num: "Question 9",
+            label: "Q9 (1 Mark)",
+            qPlain: "Question 9. Which of the following is not a tangible good?",
+            qHtml: "Which of the following is not a tangible good?",
+            options: [
+              "Mobile phone",
+              "Mobile Apps",
+              "Medicine",
+              "Flower bouquet"
+            ],
+            answer: "Mobile Apps",
+            ansHtml: "Mobile Apps",
+            ansSpoken: "Answer: Mobile Apps"
+          },
+          {
+            part: "Part I (1 Mark)",
+            isEasy: false,
+            num: "Question 10",
+            label: "Q10 (1 Mark)",
+            qPlain: "Question 10. Which tool lets you edit text?",
+            qHtml: "Which tool lets you edit text?",
+            options: ["Text tool", "Type tool", "Crop tool", "Hand tool"],
+            answer: "Text tool",
+            ansHtml: "Text tool",
+            ansSpoken: "Answer: Text tool"
+          }
+        ]
+      },
+      {
+        groupLabel: "2. Easy Questions First (In Paper Order)",
+        items: [
+          {
+            part: "Easy Question • Part II (2 Marks)",
+            isEasy: true,
+            num: "Question 12",
+            label: "Q12 – Easy Definition (2 Marks)",
+            qPlain: "Question 12. Define EDI.",
+            qHtml: 'Define <span class="hl-copy">EDI</span>.',
+            options: [],
+            ansHtml: '<span class="hl-copy">EDI</span> <span class="hl-new">means Electronic Data Interchange. It exchanges business documents between computers.</span>',
+            ansSpoken: "Answer: EDI means Electronic Data Interchange. It exchanges business documents between computers.",
+            tip: "Copy 'EDI' and write 'means Electronic Data Interchange'."
+          },
+          {
+            part: "Easy Question • Part II (2 Marks)",
+            isEasy: true,
+            num: "Question 13",
+            label: "Q13 – Easy Definition (2 Marks)",
+            qPlain: "Question 13. What is node in computer network?",
+            qHtml: 'What is <span class="hl-copy">node in computer network</span>?',
+            options: [],
+            ansHtml: '<span class="hl-copy">Node in computer network</span> <span class="hl-new">is any device (like a computer or printer) connected to a network.</span>',
+            ansSpoken: "Answer: Node in computer network is any device like a computer or printer connected to a network.",
+            tip: "Copy 'Node in computer network' and add 'is any device connected to a network'."
+          },
+          {
+            part: "Easy Question • Part II (2 Marks)",
+            isEasy: true,
+            num: "Question 15",
+            label: "Q15 – Easy Definition & Example (2 Marks)",
+            qPlain: "Question 15. What is echo statement used for? Give an example.",
+            qHtml: 'What is <span class="hl-copy">\'echo\' statement used for</span>? Give an example.',
+            options: [],
+            ansHtml: '<span class="hl-copy">\'echo\' statement is used for</span> <span class="hl-new">printing output in PHP.</span><pre class="code-box">&lt;?php\necho "Hello";\n?&gt;</pre>',
+            ansSpoken: "Answer: echo statement is used for printing output in PHP. Example: echo Hello.",
+            tip: "Copy 'echo statement is used for' and write 'printing output in PHP'."
+          },
+          {
+            part: "Easy Question • Part II (2 Marks)",
+            isEasy: true,
+            num: "Question 17",
+            label: "Q17 – Easy Syntax (2 Marks)",
+            qPlain: "Question 17. Write the syntax for an if else statement in PHP.",
+            qHtml: 'Write the <span class="hl-copy">syntax for an if...else statement in PHP</span>.',
+            options: [],
+            ansHtml: '<pre class="code-box">if (condition)\n{\n  // true code;\n}\nelse\n{\n  // false code;\n}</pre>',
+            ansSpoken: "Answer: if condition, true code, else, false code.",
+            tip: "Just write the short if...else block."
+          },
+          {
+            part: "Easy Question • Part III (3 Marks)",
+            isEasy: true,
+            num: "Question 18",
+            label: "Q18 – Easy PHP Program (3 Marks)",
+            qPlain: "Question 18. Write a PHP code to print 1 to 10 numbers in ascending order using for loop.",
+            qHtml: 'Write a <span class="hl-copy">PHP code to print 1 to 10 numbers in ascending order using for loop</span>.',
+            options: [],
+            ansHtml: '<pre class="code-box">&lt;?php\nfor ($i = 1; $i &lt;= 10; $i++)\n{\n  echo $i;\n}\n?&gt;</pre>',
+            ansSpoken: "Answer: for dollar i equals 1 to 10, echo dollar i.",
+            tip: "Write the 1-to-10 for loop and echo $i."
+          },
+          {
+            part: "Easy Question • Part III (3 Marks)",
+            isEasy: true,
+            num: "Question 20",
+            label: "Q20 – Easy Types List (3 Marks)",
+            qPlain: "Question 20. What are the types of Fibre Optic Cables?",
+            qHtml: 'What are the <span class="hl-copy">types of Fibre Optic Cables</span>?',
+            options: [],
+            ansHtml: '<span class="hl-copy">Types of Fibre Optic Cables</span> <span class="hl-new">are:</span><ul><li><strong>1. Single-mode cable:</strong> <span class="hl-new">For long distance.</span></li><li><strong>2. Multi-mode cable:</strong> <span class="hl-new">For short distance.</span></li></ul>',
+            ansSpoken: "Answer: Types of Fibre Optic Cables are: 1. Single-mode cable for long distance. 2. Multi-mode cable for short distance.",
+            tip: "Copy 'Types of Fibre Optic Cables are:' and write Single-mode and Multi-mode."
+          }
+        ]
+      },
+      {
+        groupLabel: "3. Remaining Questions (In Paper Order)",
+        items: [
+          {
+            part: "Part II (2 Marks)",
+            isEasy: false,
+            num: "Question 11",
+            label: "Q11 (2 Marks)",
+            qPlain: "Question 11. What is threading text blocks?",
+            qHtml: 'What is <span class="hl-copy">threading text blocks</span>?',
+            options: [],
+            ansHtml: '<span class="hl-copy">Threading text blocks</span> <span class="hl-new">means linking two text blocks so text flows from one block to the next.</span>',
+            ansSpoken: "Answer: Threading text blocks means linking two text blocks so text flows from one block to the next.",
+            tip: "Copy 'Threading text blocks means' and add 'linking two text blocks'."
+          },
+          {
+            part: "Part II (2 Marks)",
+            isEasy: false,
+            num: "Question 14",
+            label: "Q14 (2 Marks)",
+            qPlain: "Question 14. What is MySQLi function?",
+            qHtml: 'What is <span class="hl-copy">MySQLi function</span>?',
+            options: [],
+            ansHtml: '<span class="hl-copy">MySQLi function</span> <span class="hl-new">is a PHP function used to connect with a MySQL database. Ex: mysqli_connect().</span>',
+            ansSpoken: "Answer: MySQLi function is a PHP function used to connect with a MySQL database. Example: mysqli_connect.",
+            tip: "Copy 'MySQLi function is a PHP function' and add 'to connect with a MySQL database'."
+          },
+          {
+            part: "Part II (2 Marks)",
+            isEasy: false,
+            num: "Question 16",
+            label: "Q16 (2 Marks)",
+            qPlain: "Question 16. Explain the concept of e-wallet.",
+            qHtml: 'Explain the concept of <span class="hl-copy">e-wallet</span>.',
+            options: [],
+            ansHtml: '<span class="hl-copy">E-wallet</span> <span class="hl-new">is a mobile app that stores money for fast online payment.</span>',
+            ansSpoken: "Answer: E-wallet is a mobile app that stores money for fast online payment.",
+            tip: "Copy 'E-wallet is a mobile app' and add 'for fast online payment'."
+          },
+          {
+            part: "Part III (3 Marks)",
+            isEasy: false,
+            num: "Question 19",
+            label: "Q19 (3 Marks)",
+            qPlain: "Question 19. What is E-commerce Security System?",
+            qHtml: 'What is <span class="hl-copy">E-commerce Security System</span>?',
+            options: [],
+            ansHtml: '<span class="hl-copy">E-commerce Security System</span> <span class="hl-new">is a set of tools that keeps online shopping safe and protects customer money and data.</span>',
+            ansSpoken: "Answer: E-commerce Security System is a set of tools that keeps online shopping safe and protects customer money and data.",
+            tip: "Copy 'E-commerce Security System is' and write 'keeps online shopping safe'."
+          },
+          {
+            part: "Part III (3 Marks)",
+            isEasy: false,
+            num: "Question 21",
+            label: "Q21 (3 Marks)",
+            qPlain: "Question 21. Explain the difference between check box and radio button in HTML forms.",
+            qHtml: 'Explain the <span class="hl-copy">difference between check box and radio button in HTML forms</span>.',
+            options: [],
+            ansHtml: '<span class="hl-copy">Difference between check box and radio button in HTML forms:</span><ul><li><strong>Check Box:</strong> <span class="hl-new">Selects many options (square box).</span></li><li><strong>Radio Button:</strong> <span class="hl-new">Selects only one option (round button).</span></li></ul>',
+            ansSpoken: "Answer: Check Box selects many options. Radio Button selects only one option.",
+            tip: "Copy the question line, then write: Check Box = many options; Radio Button = one option."
+          },
+          {
+            part: "Part III (3 Marks)",
+            isEasy: false,
+            num: "Question 22",
+            label: "Q22 (3 Marks)",
+            qPlain: "Question 22. What are the differences between Absolute URL and Relative URL?",
+            qHtml: 'What are the <span class="hl-copy">differences between Absolute URL and Relative URL</span>?',
+            options: [],
+            ansHtml: '<span class="hl-copy">Differences between Absolute URL and Relative URL:</span><ul><li><strong>Absolute URL:</strong> <span class="hl-new">Full web address (Ex: https://www.abc.com/a.html).</span></li><li><strong>Relative URL:</strong> <span class="hl-new">Short file path (Ex: /a.html).</span></li></ul>',
+            ansSpoken: "Answer: Absolute URL is the full web address. Relative URL is the short file path.",
+            tip: "Copy the question line, then write: Absolute URL = Full address; Relative URL = Short path."
+          },
+          {
+            part: "Part III (3 Marks)",
+            isEasy: false,
+            num: "Question 23",
+            label: "Q23 (3 Marks)",
+            qPlain: "Question 23. Write a short note on the third wave of E-commerce.",
+            qHtml: 'Write a short note on the <span class="hl-copy">third wave of E-commerce</span>.',
+            options: [],
+            ansHtml: '<ul><li><span class="hl-new">The</span> <span class="hl-copy">third wave of E-commerce</span> <span class="hl-new">uses smartphones and mobile apps.</span></li><li><span class="hl-new">It uses fast 4G/5G internet.</span></li><li><span class="hl-new">It uses social media and local languages.</span></li></ul>',
+            ansSpoken: "Answer: The third wave of E-commerce uses smartphones and mobile apps. It uses fast 4G and 5G internet. It uses social media and local languages.",
+            tip: "Copy 'The third wave of E-commerce' and write 3 tiny points: mobile apps, fast internet, social media."
+          },
+          {
+            part: "Part III (3 Marks)",
+            isEasy: false,
+            num: "Question 24",
+            label: "Q24 (3 Marks)",
+            qPlain: "Question 24. What are the advantages of using functions in PHP?",
+            qHtml: 'What are the <span class="hl-copy">advantages of using functions in PHP</span>?',
+            options: [],
+            ansHtml: '<span class="hl-copy">Advantages of using functions in PHP</span> <span class="hl-new">are:</span><ul><li><strong>1. Code Reuse:</strong> <span class="hl-new">Write once, use many times.</span></li><li><strong>2. Easy to Fix:</strong> <span class="hl-new">Errors are easy to find.</span></li><li><strong>3. Neat Code:</strong> <span class="hl-new">Breaks big code into small parts.</span></li></ul>',
+            ansSpoken: "Answer: Advantages of using functions in PHP are: 1. Code Reuse. 2. Easy to Fix. 3. Neat Code.",
+            tip: "Copy 'Advantages of using functions in PHP are:' and write 3 short lines."
+          },
+          {
+            part: "Part IV (5 Marks)",
+            isEasy: false,
+            num: "Question 25 (a)",
+            label: "Q25 (a) – Indexed & Associative Array (5 Marks)",
+            qPlain: "Question 25 a. Explain in detail about indexed array and associative array in PHP.",
+            qHtml: 'Explain in detail about <span class="hl-copy">indexed array and associative array in PHP</span>.',
+            options: [],
+            ansHtml: '<span class="hl-copy">Indexed array and associative array in PHP:</span><ul><li><strong>1. Indexed Array:</strong> <span class="hl-new">Uses numbers (0, 1, 2) as index.<br>Ex: $a = array("Red", "Blue");</span></li><li><strong>2. Associative Array:</strong> <span class="hl-new">Uses names as keys.<br>Ex: $b = array("Ram"=&gt;17, "Sam"=&gt;18);</span></li></ul>',
+            ansSpoken: "Answer: Indexed array uses numbers 0, 1, 2 as index. Associative array uses names as keys.",
+            tip: "Copy the question heading and write the 2 array types with 1 short example each."
+          },
+          {
+            part: "Part IV (5 Marks)",
+            isEasy: false,
+            num: "Question 26 (b)",
+            label: "Q26 (b) – Types of Attributes in DBMS (5 Marks)",
+            qPlain: "Question 26 b. Discuss in detail on various types of attributes in DBMS.",
+            qHtml: 'Discuss in detail on various <span class="hl-copy">types of attributes in DBMS</span>.',
+            options: [],
+            ansHtml: '<span class="hl-copy">Types of attributes in DBMS</span> <span class="hl-new">are:</span><ul><li><strong>1. Key Attribute:</strong> <span class="hl-new">Unique value (Ex: Roll_No).</span></li><li><strong>2. Simple Attribute:</strong> <span class="hl-new">Cannot divide (Ex: Age).</span></li><li><strong>3. Composite Attribute:</strong> <span class="hl-new">Can divide (Ex: Name).</span></li><li><strong>4. Single-valued:</strong> <span class="hl-new">One value (Ex: DOB).</span></li><li><strong>5. Multi-valued:</strong> <span class="hl-new">Many values (Ex: Phone).</span></li></ul>',
+            ansSpoken: "Answer: Types of attributes in DBMS are: 1. Key Attribute. 2. Simple Attribute. 3. Composite Attribute. 4. Single-valued. 5. Multi-valued.",
+            tip: "Copy 'Types of attributes in DBMS are:' and write the 5 names with 1-word examples."
+          },
+          {
+            part: "Part IV (5 Marks)",
+            isEasy: false,
+            num: "Question 27 (b)",
+            label: "Q27 (b) – Data Types in PHP (5 Marks)",
+            qPlain: "Question 27 b. What are the data types in PHP? Explain.",
+            qHtml: 'What are the <span class="hl-copy">data types in PHP</span>? Explain.',
+            options: [],
+            ansHtml: '<span class="hl-copy">Data types in PHP</span> <span class="hl-new">are:</span><ul><li><strong>1. String:</strong> <span class="hl-new">Text (Ex: "Hello").</span></li><li><strong>2. Integer:</strong> <span class="hl-new">Whole number (Ex: 25).</span></li><li><strong>3. Float:</strong> <span class="hl-new">Decimal number (Ex: 12.5).</span></li><li><strong>4. Boolean:</strong> <span class="hl-new">True or False.</span></li><li><strong>5. Array:</strong> <span class="hl-new">Many values in one variable.</span></li></ul>',
+            ansSpoken: "Answer: Data types in PHP are: 1. String. 2. Integer. 3. Float. 4. Boolean. 5. Array.",
+            tip: "Copy 'Data types in PHP are:' and list String, Integer, Float, Boolean, Array."
+          }
+        ]
+      }
+    ];
+
+    const flatItems = [];
+    groups.forEach((g) => {
+      g.items.forEach((it) => {
+        flatItems.push({ ...it, groupLabel: g.groupLabel });
+      });
+    });
+
+    let idx = 0;
+    let ansOpen = false;
+    let tipOpen = false;
+
+    function speak(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-IN";
+      u.rate = 0.86;
+      const voices = window.speechSynthesis.getVoices();
+      const en = voices.find((x) => x.lang && x.lang.toLowerCase().startsWith("en-in"))
+              || voices.find((x) => x.lang && x.lang.toLowerCase().startsWith("en"));
+      if (en) u.voice = en;
+      window.speechSynthesis.speak(u);
+    }
+
+    function buildSelect() {
+      const sel = document.getElementById("qSelect");
+      let counter = 0;
+      sel.innerHTML = groups.map((g) => {
+        const opts = g.items.map((it) => {
+          const i = counter++;
+          return `<option value="${i}">${it.label}</option>`;
+        }).join("");
+        return `<optgroup label="${g.groupLabel}">${opts}</optgroup>`;
+      }).join("");
+
+      sel.addEventListener("change", (e) => {
+        idx = Number(e.target.value);
+        ansOpen = false;
+        tipOpen = false;
+        render();
+      });
+    }
+
+    function render() {
+      const item = flatItems[idx];
+      document.getElementById("qSelect").value = String(idx);
+      document.getElementById("countPill").textContent = `${idx + 1} / ${flatItems.length}`;
+
+      const hasOpts = item.options && item.options.length > 0;
+      let optsHtml = "";
+
+      if (hasOpts) {
+        optsHtml = `<div class="opts">` + item.options.map((o) => {
+          const isRight = o === item.answer;
+          return `
+            <div class="opt ${isRight ? "right" : ""}">
+              <span>${o}</span>
+              <button type="button" class="opt-say" data-say="${o.replace(/"/g, "&quot;")}" aria-label="Listen">🔊</button>
+            </div>
+          `;
+        }).join("") + `</div>`;
+      }
+
+      const tipSection = item.tip ? `
+        <button type="button" class="tip-toggle" id="tipBtn">${tipOpen ? "Hide Tip" : "How to write?"}</button>
+        <div class="tip-text ${tipOpen ? "open" : ""}" id="tipBox">${item.tip}</div>
+      ` : "";
+
+      const card = document.getElementById("card");
+      card.innerHTML = `
+        <div class="q-meta">
+          <span class="q-label">${item.num}</span>
+          <span class="part-label ${item.isEasy ? "easy-tag" : ""}">${item.part}</span>
+        </div>
+        <p class="question">${item.qHtml}</p>
+
+        <button type="button" class="btn-audio-q" id="readQ">Read Question Aloud 🔊</button>
+
+        ${optsHtml}
+
+        <button type="button" class="btn-reveal" id="revealBtn">
+          ${ansOpen ? "Hide Answer" : "Show Answer"}
+        </button>
+
+        <div class="ans-box ${ansOpen ? "open" : ""}" id="ansBox">
+          <div class="ans-text">${item.ansHtml}</div>
+          <button type="button" class="btn-audio-a" id="readA">Read Answer Aloud 🔊</button>
+          ${tipSection}
+        </div>
+
+        <div class="nav">
+          <button type="button" class="btn-prev" id="prevBtn" ${idx === 0 ? "disabled" : ""}>Previous</button>
+          <button type="button" class="btn-next" id="nextBtn">${idx < flatItems.length - 1 ? "Next Question" : "Back to Q1"}</button>
+        </div>
+      `;
+
+      document.getElementById("readQ").addEventListener("click", () => speak(item.qPlain));
+
+      document.getElementById("revealBtn").addEventListener("click", () => {
+        ansOpen = !ansOpen;
+        document.getElementById("ansBox").classList.toggle("open", ansOpen);
+        document.getElementById("revealBtn").textContent = ansOpen ? "Hide Answer" : "Show Answer";
+        if (ansOpen) speak(item.ansSpoken);
+      });
+
+      document.getElementById("readA").addEventListener("click", () => speak(item.ansSpoken));
+
+      if (item.tip) {
+        document.getElementById("tipBtn").addEventListener("click", () => {
+          tipOpen = !tipOpen;
+          document.getElementById("tipBox").classList.toggle("open", tipOpen);
+          document.getElementById("tipBtn").textContent = tipOpen ? "Hide Tip" : "How to write?";
+        });
+      }
+
+      card.querySelectorAll("[data-say]").forEach((btn) => {
+        btn.addEventListener("click", () => speak(btn.getAttribute("data-say")));
+      });
+
+      document.getElementById("prevBtn").addEventListener("click", () => {
+        if (idx > 0) {
+          idx--;
+          ansOpen = false;
+          tipOpen = false;
+          render();
+        }
+      });
+
+      document.getElementById("nextBtn").addEventListener("click", () => {
+        idx = idx < flatItems.length - 1 ? idx + 1 : 0;
+        ansOpen = false;
+        tipOpen = false;
+        render();
+      });
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => {};
+    }
+
+    buildSelect();
+    render();
+  </script>
+</body>
+</html>
