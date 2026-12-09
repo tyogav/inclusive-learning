@@ -77,7 +77,7 @@
     background-color: var(--bg-header);
     color: var(--text-on-header);
     border-bottom: 3px solid var(--border-color);
-    padding: 10px 12px;
+    padding: 8px 10px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
   }
 
@@ -86,7 +86,7 @@
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
   }
 
   .bar-row {
@@ -94,7 +94,7 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 6px;
   }
 
   .control-group {
@@ -104,71 +104,15 @@
     gap: 6px;
   }
 
-  .ctrl-btn {
-    min-height: 48px;
-    min-width: 48px;
-    padding: 8px 14px;
-    font-family: inherit;
-    font-size: 0.9rem;
-    font-weight: 700;
-    border-radius: 10px;
-    border: 2px solid var(--btn-border);
-    background-color: var(--btn-bg);
-    color: var(--btn-text);
-    cursor: pointer;
-    display: inline-flex;
+  .mobile-settings-toggle {
+    display: none;
+  }
+
+  .secondary-controls {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
     gap: 6px;
-    touch-action: manipulation;
-    transition: transform 0.08s ease, background-color 0.15s ease;
-  }
-
-  .ctrl-btn:active {
-    transform: scale(0.97);
-  }
-
-  .ctrl-btn.primary-play {
-    background-color: #fde047;
-    color: #0f172a;
-    border-color: #0f172a;
-  }
-
-  html.high-contrast .ctrl-btn.primary-play {
-    background-color: #ffff00;
-    color: #000000;
-    border-color: #ffffff;
-  }
-
-  .ctrl-btn.stop-btn {
-    background-color: var(--danger-bg);
-    color: #ffffff;
-    border-color: #ffffff;
-  }
-
-  .ctrl-btn.active-toggle {
-    background-color: #0284c7;
-    color: #ffffff;
-    border-color: #ffffff;
-  }
-
-  html.high-contrast .ctrl-btn.active-toggle {
-    background-color: #00ffff;
-    color: #000000;
-    border-color: #ffffff;
-  }
-
-  .speed-select {
-    min-height: 48px;
-    padding: 6px 10px;
-    font-family: inherit;
-    font-size: 0.9rem;
-    font-weight: 700;
-    border-radius: 10px;
-    border: 2px solid var(--btn-border);
-    background-color: var(--btn-bg);
-    color: var(--btn-text);
-    cursor: pointer;
   }
 
   .status-strip {
@@ -178,88 +122,212 @@
     justify-content: space-between;
     gap: 8px;
     font-size: 0.85rem;
-    background: rgba(0, 0, 0, 0.2);
-    padding: 5px 10px;
-    border-radius: 8px;
   }
 
   .progress-wrap {
     display: flex;
     align-items: center;
     gap: 8px;
-    flex: 1;
-    min-width: 180px;
+    min-width: 190px;
   }
 
   .progress-track {
     flex: 1;
-    height: 12px;
-    background: rgba(255, 255, 255, 0.3);
+    height: 8px;
+    background: rgba(255, 255, 255, 0.28);
     border-radius: 999px;
     overflow: hidden;
-    border: 1px solid var(--border-color);
   }
 
   .progress-fill {
     height: 100%;
     width: 0%;
-    background-color: #4ade80;
-    transition: width 0.3s ease;
+    background: #fde047;
+    transition: width 0.25s ease;
   }
 
-  html.high-contrast .progress-fill {
-    background-color: #00ff66;
+  @media (max-width: 720px) {
+    .assistive-bar {
+      padding: 4px 6px;
+      border-bottom-width: 2px;
+    }
+    .bar-inner {
+      gap: 4px;
+    }
+    .primary-controls {
+      width: 100%;
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .primary-controls .ctrl-btn {
+      flex: 1 1 0;
+      min-height: 38px;
+      padding: 4px 6px;
+      font-size: 0.76rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mobile-settings-toggle {
+      display: inline-flex;
+      flex: 0 0 auto !important;
+      padding: 4px 8px !important;
+    }
+    .secondary-controls {
+      display: none;
+      width: 100%;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.28);
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+    .secondary-controls.open {
+      display: flex;
+    }
+    .secondary-controls .ctrl-btn,
+    .secondary-controls .speed-select {
+      min-height: 38px;
+      padding: 5px 8px;
+      font-size: 0.8rem;
+      flex: 1 1 46%;
+    }
+    .status-strip {
+      display: none;
+    }
+    .assistive-bar.drawer-open .status-strip {
+      display: flex;
+      padding-top: 4px;
+      font-size: 0.76rem;
+      gap: 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    #ttsStatusText {
+      flex: 1 1 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .progress-wrap {
+      min-width: 100%;
+    }
   }
 
-  /* Main Container */
+  /* Buttons & Selects */
+  .ctrl-btn, .speed-select {
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 8px;
+    border: 2px solid var(--btn-border);
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    cursor: pointer;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: transform 0.1s, background-color 0.15s;
+  }
+
+  .ctrl-btn:hover:not(:disabled), .speed-select:hover {
+    transform: translateY(-1px);
+  }
+
+  .ctrl-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .ctrl-btn.primary-play {
+    background-color: #fde047;
+    color: #0f172a;
+    border-color: #ca8a04;
+  }
+
+  .ctrl-btn.stop-btn {
+    background-color: var(--danger-bg);
+    color: #ffffff;
+    border-color: #991b1b;
+  }
+
+  .ctrl-btn.active-toggle {
+    background-color: #0284c7;
+    color: #ffffff;
+    border-color: #0369a1;
+  }
+
+  /* Main Layout */
   .container {
-    max-width: 920px;
+    max-width: 860px;
     margin: 16px auto;
-    padding: 0 12px;
+    padding: 0 14px;
   }
 
   .helper-banner {
-    background-color: var(--bg-card);
+    background-color: var(--bg-sub);
     border: 2px dashed var(--accent);
     border-radius: 12px;
-    padding: 12px 16px;
-    margin-bottom: 16px;
-    font-size: 0.95rem;
+    padding: 10px 14px;
+    margin-bottom: 14px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    font-size: 0.92rem;
   }
 
   .lesson-title-card {
     background-color: var(--bg-card);
-    border: 2px solid var(--border-color);
+    border: 2px solid var(--accent);
     border-left: 8px solid var(--accent);
     border-radius: 12px;
-    padding: 16px 20px;
-    margin-bottom: 18px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
   }
 
   .lesson-title-card h1 {
-    margin: 0 0 6px 0;
+    margin: 0 0 4px 0;
     font-size: 1.45rem;
     color: var(--accent-dark);
-    line-height: 1.4;
   }
 
-  /* Study Sections */
+  /* Focus Mode Navigation */
+  .focus-nav {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--bg-card);
+    border: 2px solid var(--accent);
+    border-radius: 12px;
+    padding: 8px 14px;
+    margin-bottom: 14px;
+  }
+
+  body.focus-mode .focus-nav {
+    display: flex;
+  }
+
+  body.focus-mode .study-card {
+    display: none;
+  }
+
+  body.focus-mode .study-card.focus-active {
+    display: block;
+  }
+
+  /* Study Cards */
   .study-card {
     background-color: var(--bg-card);
     border: 2px solid var(--border-color);
     border-radius: 14px;
-    padding: 18px;
-    margin-bottom: 18px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-  }
-
-  .study-card.completed-card {
-    border-color: var(--success-bg);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
   }
 
   .card-header {
@@ -270,15 +338,13 @@
     gap: 10px;
     border-bottom: 2px solid var(--border-color);
     padding-bottom: 10px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
   .card-header h2 {
     margin: 0;
     font-size: 1.2rem;
     color: var(--accent-dark);
-    flex: 1;
-    min-width: 200px;
   }
 
   .card-actions {
@@ -289,147 +355,65 @@
   }
 
   .listen-sec-btn {
-    min-height: 48px;
-    padding: 8px 14px;
-    border-radius: 10px;
-    border: 2px solid var(--accent-dark);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 2px solid var(--accent);
     background-color: var(--bg-sub);
     color: var(--text-main);
-    font-family: inherit;
-    font-size: 0.9rem;
-    font-weight: 700;
     cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .listen-sec-btn.playing-now {
-    background-color: var(--highlight-bg);
-    color: var(--highlight-text);
-    border-color: var(--highlight-border);
+    min-height: 38px;
   }
 
   .check-label {
-    min-height: 48px;
-    padding: 8px 14px;
-    border-radius: 10px;
-    border: 2px solid var(--border-color);
-    background-color: var(--bg-card);
-    color: var(--text-main);
-    font-size: 0.9rem;
-    font-weight: 700;
-    cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    user-select: none;
-  }
-
-  .check-label input[type="checkbox"] {
-    width: 22px;
-    height: 22px;
-    accent-color: var(--success-bg);
-    cursor: pointer;
-  }
-
-  .check-label.is-checked {
-    background-color: #dcfce7;
-    border-color: #15803d;
-    color: #14532d;
-  }
-
-  html.high-contrast .check-label.is-checked {
-    background-color: #00ff66;
-    color: #000000;
-    border-color: #ffffff;
-  }
-
-  /* Word Tokens for TTS Highlight & Tap */
-  .word-token {
-    display: inline-block;
-    padding: 1px 4px;
-    margin: 1px 0;
-    border-radius: 6px;
-    cursor: pointer;
-    border: 2px solid transparent;
-    transition: background-color 0.1s ease, color 0.1s ease;
-  }
-
-  .word-token:hover {
-    background-color: rgba(13, 148, 136, 0.16);
-    border-bottom: 2px dashed var(--accent);
-  }
-
-  html.high-contrast .word-token:hover {
-    background-color: #333333;
-    border-bottom: 2px dashed #ffff00;
-  }
-
-  .word-token.speaking-active {
-    background-color: var(--highlight-bg) !important;
-    color: var(--highlight-text) !important;
-    border: 2px solid var(--highlight-border) !important;
+    gap: 6px;
+    font-size: 0.88rem;
     font-weight: 700;
-    transform: scale(1.04);
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background-color: var(--bg-page);
+    border: 1px solid var(--border-color);
+    min-height: 38px;
   }
 
-  .word-token.tapped-word {
-    background-color: var(--tapped-bg);
-    color: #000000;
-    border: 2px solid var(--accent-dark);
+  .check-label input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--success-bg);
   }
 
-  /* Lists & Tables */
   .clean-list {
     margin: 0;
     padding-left: 22px;
   }
 
   .clean-list li {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
 
   .step-box {
     background-color: var(--bg-sub);
-    border: 1.5px solid var(--border-color);
-    border-radius: 10px;
+    border-left: 5px solid var(--accent);
     padding: 10px 14px;
+    border-radius: 8px;
     margin-bottom: 10px;
   }
 
-  .parts-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 12px;
-  }
-
-  .part-item {
-    background-color: var(--bg-sub);
-    border: 2px solid var(--border-color);
-    border-radius: 12px;
-    padding: 12px 14px;
-  }
-
-  .part-title {
-    font-weight: 700;
-    color: var(--accent-dark);
-    font-size: 1.05rem;
-    margin-bottom: 4px;
-  }
-
-  /* Accessible Study Table matching PDF */
+  /* Table */
   .study-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 1rem;
-    background-color: var(--bg-card);
+    font-size: 0.98rem;
   }
 
-  .study-table th,
-  .study-table td {
+  .study-table th, .study-table td {
     border: 2px solid var(--border-color);
-    padding: 10px 12px;
+    padding: 9px 12px;
     text-align: left;
     vertical-align: top;
   }
@@ -440,145 +424,125 @@
     font-weight: 700;
   }
 
-  /* Interactive SVG Diagram Containers */
+  /* Diagram & Interactive SVG Hotspots */
   .diagram-wrap {
+    margin-top: 12px;
     background-color: #ffffff;
     border: 2px solid var(--border-color);
     border-radius: 12px;
-    padding: 12px;
-    margin: 12px 0;
+    padding: 10px;
     text-align: center;
   }
 
   .diagram-wrap svg {
     width: 100%;
     height: auto;
-    max-width: 720px;
     display: block;
-    margin: 0 auto;
+  }
+
+  .diagram-hint {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #0f766e;
+    margin-bottom: 6px;
+  }
+
+  .diagram-caption {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #334155;
+    margin-top: 6px;
   }
 
   .port-hotspot {
     cursor: pointer;
-    transition: opacity 0.15s ease;
+    outline: none;
   }
 
-  .port-hotspot:hover text,
-  .port-hotspot:focus text {
-    fill: #b91c1c;
-    text-decoration: underline;
+  .port-hotspot:hover .port-hl-box,
+  .port-hotspot:focus .port-hl-box,
+  .port-hotspot.active-port .port-hl-box {
+    opacity: 0.88;
   }
 
-  .port-hotspot.port-active text {
-    fill: #0f172a;
-    font-weight: 900;
+  /* Word Tokens & Highlighting */
+  .word-token {
+    display: inline-block;
+    padding: 1px 4px;
+    margin: 0 1px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.12s, color 0.12s;
   }
 
-  .port-hotspot.port-active .port-hl-box {
-    opacity: 1 !important;
+  .word-token:hover {
+    background-color: var(--tapped-bg);
   }
 
-  .port-hotspot.port-active line {
-    stroke: #0284c7;
-    stroke-width: 3.5;
-  }
-
-  .diagram-caption {
-    margin-top: 8px;
-    font-size: 0.92rem;
-    font-weight: 700;
-    color: #0f172a;
-  }
-
-  .diagram-hint {
-    margin-top: 4px;
-    font-size: 0.85rem;
-    color: #0f766e;
+  .word-token.reading-now {
+    background-color: var(--highlight-bg) !important;
+    color: var(--highlight-text) !important;
+    outline: 2px solid var(--highlight-border);
     font-weight: 700;
   }
 
-  .diagram-wrap svg {
-    width: 100%;
-    height: auto;
-    max-width: 720px;
-    display: block;
-    margin: 0 auto;
+  .word-token.tapped-now {
+    background-color: var(--tapped-bg);
+    outline: 2px solid var(--accent);
   }
 
-  .diagram-caption {
-    margin-top: 8px;
-    font-size: 0.92rem;
-    font-weight: 700;
-    color: #0f172a;
-  }
-
-  /* Focus Mode Navigation */
-  .focus-nav {
-    display: none;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin: 16px 0;
-    background-color: var(--bg-card);
-    padding: 12px;
-    border-radius: 12px;
-    border: 2px solid var(--border-color);
-  }
-
-  body.focus-mode-on .focus-nav {
-    display: flex;
-  }
-
-  body.focus-mode-on .study-card {
-    display: none;
-  }
-
-  body.focus-mode-on .study-card.focus-visible {
-    display: block;
-  }
-
-  /* Floating Word Breakdown Pill */
+  /* Floating Bottom Word Pill */
   .word-pill {
     position: fixed;
     bottom: 14px;
     left: 50%;
-    transform: translateX(-50%);
-    z-index: 1100;
-    width: calc(100% - 24px);
-    max-width: 680px;
-    background-color: #0f172a;
-    color: #ffffff;
-    border: 3px solid #fde047;
-    border-radius: 16px;
-    padding: 12px 16px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    display: none;
+    transform: translateX(-50%) translateY(140%);
+    width: min(94vw, 680px);
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 3px solid var(--accent);
+    border-radius: 14px;
+    padding: 10px 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    z-index: 1200;
+    transition: transform 0.22s ease;
   }
 
   .word-pill.visible {
-    display: flex;
-  }
-
-  .pill-info {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+    transform: translateX(-50%) translateY(0);
   }
 
   .pill-word {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: #fde047;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--accent-dark);
   }
 
   .pill-syllables {
-    font-size: 0.98rem;
-    color: #e2e8f0;
-    letter-spacing: 0.5px;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin-top: 2px;
+  }
+
+  .syl-chip {
+    background-color: var(--bg-sub);
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--text-main);
   }
 
   .pill-actions {
@@ -588,57 +552,40 @@
   }
 
   .pill-btn {
-    min-height: 48px;
-    padding: 8px 14px;
-    border-radius: 10px;
-    border: 2px solid #fde047;
-    background-color: #1e293b;
-    color: #fde047;
     font-family: inherit;
-    font-size: 0.9rem;
     font-weight: 700;
+    font-size: 0.9rem;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 2px solid var(--accent);
+    background-color: var(--accent);
+    color: #ffffff;
     cursor: pointer;
   }
 
   .pill-close {
-    min-height: 48px;
-    min-width: 48px;
-    border-radius: 10px;
-    border: 2px solid #94a3b8;
-    background: transparent;
-    color: #ffffff;
-    font-size: 1.1rem;
     font-weight: 700;
+    font-size: 1rem;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-page);
+    color: var(--text-main);
     cursor: pointer;
   }
 
-  /* Print Styles */
   @media print {
-    .assistive-bar,
-    .helper-banner,
-    .listen-sec-btn,
-    .check-label,
-    .focus-nav,
-    .word-pill {
+    .assistive-bar, .helper-banner, .focus-nav, .card-actions, .word-pill, .diagram-hint {
       display: none !important;
     }
     body {
-      background: #ffffff !important;
-      color: #000000 !important;
-      padding: 0 !important;
-      font-size: 12pt !important;
-    }
-    body.focus-mode-on .study-card {
-      display: block !important;
+      padding: 0;
+      background: #ffffff;
     }
     .study-card {
       break-inside: avoid;
-      border: 1px solid #999999 !important;
-      box-shadow: none !important;
-    }
-    .word-token {
-      padding: 0 !important;
-      border: none !important;
+      border: 1px solid #cbd5e1;
+      box-shadow: none;
     }
   }
 </style>
@@ -649,7 +596,7 @@
   <header class="assistive-bar" role="region" aria-label="ஒலி மற்றும் படிப்புக் கட்டுப்பாடுகள்">
     <div class="bar-inner">
       <div class="bar-row">
-        <div class="control-group" role="group" aria-label="வாசிப்புக் கட்டுப்பாடுகள்">
+        <div class="control-group primary-controls" role="group" aria-label="வாசிப்புக் கட்டுப்பாடுகள்">
           <button type="button" id="btnStart" class="ctrl-btn primary-play" aria-label="முழுப் பாடத்தையும் வாசிக்கத் தொடங்கு">
             ▶ தொடங்கு
           </button>
@@ -659,6 +606,12 @@
           <button type="button" id="btnStop" class="ctrl-btn stop-btn" aria-label="வாசிப்பை நிறுத்து" disabled>
             ⏹ நிறுத்து
           </button>
+          <button type="button" id="btnToggleSettings" class="ctrl-btn mobile-settings-toggle" aria-expanded="false" aria-controls="secondaryControls" aria-label="கூடுதல் அமைப்புகளைத் திற அல்லது மூடு">
+            ⚙️ அமைப்புகள்
+          </button>
+        </div>
+
+        <div id="secondaryControls" class="secondary-controls" role="group" aria-label="குரல், வேகம் மற்றும் எழுத்து அமைப்புகள்">
           <label for="rateSelect" style="position:absolute;width:1px;height:1px;overflow:hidden;">வாசிப்பு வேகம்</label>
           <select id="rateSelect" class="speed-select" aria-label="வாசிப்பு வேகம்">
             <option value="0.6">வேகம்: 0.6x மெதுவாக</option>
@@ -671,9 +624,6 @@
             <option value="ta-IN">🗣️ குரல்: தமிழ் (ta-IN)</option>
             <option value="en-IN">🗣️ குரல்: English (en-IN)</option>
           </select>
-        </div>
-
-        <div class="control-group" role="group" aria-label="பார்வை மற்றும் எழுத்து அளவு">
           <button type="button" id="btnReadMode" class="ctrl-btn active-toggle" aria-pressed="true" title="வாசிக்கும்போது சொல் வாரியாக ஒளிரும்">
             🔦 சொல் வாரியாக
           </button>
@@ -1030,87 +980,81 @@
   'use strict';
 
   /* =========================================================
-     1. TOKENIZE READABLE TEXT INTO CLICKABLE WORD SPANS
+     1. WRAP WORDS IN .readable-text INTO TAPPABLE .word-token
      ========================================================= */
-  let globalWordIndex = 0;
-
-  function wrapWordsInElement(el) {
-    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
-    const textNodes = [];
-    let node;
-    while ((node = walker.nextNode())) {
-      if (node.nodeValue && node.nodeValue.trim().length > 0) {
-        textNodes.push(node);
-      }
-    }
-
-    textNodes.forEach((textNode) => {
-      const text = textNode.nodeValue;
-      // Split preserving whitespace so spacing stays natural
-      const parts = text.split(/(\s+)/);
-      const frag = document.createDocumentFragment();
-
-      parts.forEach((part) => {
-        if (!part) return;
-        if (/^\s+$/.test(part)) {
-          frag.appendChild(document.createTextNode(part));
-        } else {
-          const span = document.createElement('span');
-          span.className = 'word-token';
-          span.dataset.idx = String(globalWordIndex++);
-          span.textContent = part;
-          span.setAttribute('role', 'button');
-          span.setAttribute('tabindex', '0');
-          frag.appendChild(span);
+  function wrapReadableWords() {
+    document.querySelectorAll('.readable-text').forEach((container) => {
+      const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      const textNodes = [];
+      let n;
+      while ((n = walker.nextNode())) {
+        if (n.nodeValue && n.nodeValue.trim().length > 0) {
+          textNodes.push(n);
         }
+      }
+      textNodes.forEach((textNode) => {
+        const parts = textNode.nodeValue.split(/(\s+)/);
+        const frag = document.createDocumentFragment();
+        parts.forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            frag.appendChild(document.createTextNode(part));
+          } else {
+            const span = document.createElement('span');
+            span.className = 'word-token';
+            span.setAttribute('tabindex', '0');
+            span.setAttribute('role', 'button');
+            span.textContent = part;
+            frag.appendChild(span);
+          }
+        });
+        textNode.parentNode.replaceChild(frag, textNode);
       });
-
-      textNode.parentNode.replaceChild(frag, textNode);
     });
   }
-
-  document.querySelectorAll('.readable-text').forEach(wrapWordsInElement);
+  wrapReadableWords();
 
   /* =========================================================
-     2. TAMIL GRAPHEME / AKSHAR SYLLABIFICATION
+     2. TAMIL GRAPHEME / AKSHAR SYLLABIFICATION & PHONETIC MAP
      ========================================================= */
-  function splitTamilAkshars(rawWord) {
-    // Strip leading/trailing punctuation for clean display
-    const cleaned = rawWord.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
-    if (!cleaned) return rawWord;
+  const PULLI_PHONETIC = {
+    'க்': 'இக்', 'ங்': 'இங்', 'ச்': 'இச்', 'ஞ்': 'இஞ்',
+    'ட்': 'இட்', 'ண்': 'இண்', 'த்': 'இத்', 'ந்': 'இந்',
+    'ப்': 'இப்', 'ம்': 'இம்', 'ய்': 'இய்', 'ர்': 'இர்',
+    'ல்': 'இல்', 'வ்': 'இவ்', 'ழ்': 'இழ்', 'ள்': 'இள்',
+    'ற்': 'இற்', 'ன்': 'இன்'
+  };
 
-    if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
-      try {
-        const segmenter = new Intl.Segmenter('ta', { granularity: 'grapheme' });
-        const graphemes = Array.from(segmenter.segment(cleaned), (s) => s.segment);
-        if (graphemes.length > 0) {
-          return graphemes.join(' - ');
-        }
-      } catch (e) {
-        // Fallback below
-      }
+  function splitTamilAkshars(word) {
+    const clean = word.replace(/[.,:;!?()"'“”]/g, '').trim();
+    if (!clean) return [];
+    // Group Tamil base character + vowel signs / pulli
+    const matches = clean.match(/[\u0B80-\u0BFF][\u0BBE-\u0BCD\u0BD7]*|[A-Za-z0-9/+-]+/g);
+    return matches || [clean];
+  }
+
+  function toNaturalTamilSpeech(text) {
+    const trimmed = text.trim();
+    if (PULLI_PHONETIC[trimmed]) {
+      return PULLI_PHONETIC[trimmed];
     }
-
-    // Unicode fallback keeping Tamil base letters + vowel signs / pulli together
-    const regex = /[\u0B80-\u0BFF][\u0B82\u0BBE-\u0BCD\u0BD7]*|[A-Za-z0-9]/g;
-    const matches = cleaned.match(regex);
-    return matches && matches.length > 0 ? matches.join(' - ') : cleaned;
+    // Add ZWNJ after word-final Tamil pulli consonants so TTS stops crisply without adding "அ"
+    return trimmed.replace(/([\u0B95-\u0BB9]\u0BCD)(?=$|[\s.,:;!?()"'])/g, '$1\u200C');
   }
 
   /* =========================================================
-     3. WEB SPEECH API (TTS) WITH TA-IN & EN-IN VOICES
+     3. BILINGUAL SPEECH ENGINE (ta-IN + en-IN)
      ========================================================= */
-  const synth = window.speechSynthesis || null;
-  let tamilVoice = null;
-  let englishInVoice = null;
-  let isReadingSequence = false;
+  const synth = window.speechSynthesis;
+  let availableVoices = [];
+  let isReadingAll = false;
   let isPaused = false;
-  let wordModeHighlight = true;
-  let activeSpans = [];
-  let currentSpanPointer = 0;
+  let readQueue = [];
+  let queueIndex = 0;
   let fallbackTimer = null;
-  let activeSectionBtn = null;
-  let lastTappedWord = '';
+  let activeSpan = null;
+  let wordByWordMode = true;
+  let lastTappedText = '';
 
   const btnStart = document.getElementById('btnStart');
   const btnPauseResume = document.getElementById('btnPauseResume');
@@ -1118,260 +1062,202 @@
   const rateSelect = document.getElementById('rateSelect');
   const voiceModeSelect = document.getElementById('voiceModeSelect');
   const btnReadMode = document.getElementById('btnReadMode');
-  const statusText = document.getElementById('ttsStatusText');
+  const btnFocusMode = document.getElementById('btnFocusMode');
+  const btnFontDec = document.getElementById('btnFontDec');
+  const btnFontReset = document.getElementById('btnFontReset');
+  const btnFontInc = document.getElementById('btnFontInc');
+  const btnContrast = document.getElementById('btnContrast');
+  const ttsStatusText = document.getElementById('ttsStatusText');
 
-  function pickBestVoices() {
+  function loadVoices() {
     if (!synth) return;
-    const voices = synth.getVoices();
-    if (!voices || !voices.length) return;
-
-    tamilVoice =
-      voices.find((v) => v.lang && v.lang.toLowerCase() === 'ta-in') ||
-      voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('ta')) ||
-      null;
-
-    englishInVoice =
-      voices.find((v) => v.lang && v.lang.toLowerCase() === 'en-in') ||
-      voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en')) ||
-      voices[0] ||
-      null;
+    availableVoices = synth.getVoices();
+  }
+  loadVoices();
+  if (synth && synth.onvoiceschanged !== undefined) {
+    synth.onvoiceschanged = loadVoices;
   }
 
-  function hasTamilChars(str) {
-    return /[\u0B80-\u0BFF]/.test(str);
+  function pickVoice(targetLang) {
+    if (!availableVoices.length) loadVoices();
+    const exact = availableVoices.find(v => v.lang && v.lang.toLowerCase() === targetLang.toLowerCase());
+    if (exact) return exact;
+    const prefix = targetLang.split('-')[0].toLowerCase();
+    return availableVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix)) || null;
   }
 
-  function hasEnglishLetters(str) {
-    return /[A-Za-z]/.test(str);
+  function detectLangForToken(token) {
+    const mode = voiceModeSelect.value;
+    if (mode === 'ta-IN' || mode === 'en-IN') return mode;
+    const hasTamil = /[\u0B80-\u0BFF]/.test(token);
+    const hasLatin = /[A-Za-z]/.test(token);
+    if (hasLatin && !hasTamil) return 'en-IN';
+    return 'ta-IN';
   }
 
-  // Split mixed words like "CPU-வில்" or "CPU-க்கு" into [{ text: "CPU", lang: "en-IN" }, { text: "வில்", lang: "ta-IN" }]
-  function splitMixedTokenParts(rawWord, mode) {
-    const subParts = rawWord
-      .split(/[-–—/]+/)
-      .map((s) => s.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '').trim())
-      .filter(Boolean);
-
-    if (!subParts.length) return [];
-
-    return subParts.map((part) => {
-      let lang;
-      if (mode === 'en-IN') {
-        lang = 'en-IN';
-      } else if (mode === 'ta-IN') {
-        lang = 'ta-IN';
+  // Split mixed hyphenated tokens like "CPU-வில்" into [{text:'CPU', lang:'en-IN'}, {text:'வில்', lang:'ta-IN'}]
+  function segmentBilingualParts(rawText) {
+    const cleaned = rawText.replace(/[()]/g, ' ').trim();
+    if (!cleaned) return [];
+    const tokens = cleaned.split(/\s+/);
+    const segments = [];
+    tokens.forEach(tok => {
+      if (tok.includes('-') && /[A-Za-z]/.test(tok) && /[\u0B80-\u0BFF]/.test(tok)) {
+        tok.split('-').forEach(sub => {
+          if (!sub) return;
+          const lang = detectLangForToken(sub);
+          segments.push({
+            text: lang === 'ta-IN' ? toNaturalTamilSpeech(sub) : sub,
+            lang
+          });
+        });
       } else {
-        lang = !hasTamilChars(part) && hasEnglishLetters(part) ? 'en-IN' : 'ta-IN';
+        const lang = detectLangForToken(tok);
+        segments.push({
+          text: lang === 'ta-IN' ? toNaturalTamilSpeech(tok) : tok,
+          lang
+        });
       }
-      return { text: part, lang };
     });
+    return segments;
   }
 
-  function resolveVoiceAndLang(text) {
-    const mode = voiceModeSelect ? voiceModeSelect.value : 'auto';
-    if (mode === 'en-IN') {
-      return { voice: englishInVoice || tamilVoice, lang: 'en-IN' };
+  function clearHighlight() {
+    if (activeSpan) {
+      activeSpan.classList.remove('reading-now');
+      activeSpan = null;
     }
-    if (mode === 'ta-IN') {
-      return { voice: tamilVoice || englishInVoice, lang: 'ta-IN' };
-    }
-    // Auto mode: use en-IN for English technical words/acronyms, ta-IN for Tamil
-    if (!hasTamilChars(text) && hasEnglishLetters(text)) {
-      return { voice: englishInVoice || tamilVoice, lang: 'en-IN' };
-    }
-    return { voice: tamilVoice || englishInVoice, lang: 'ta-IN' };
-  }
-
-  if (synth) {
-    pickBestVoices();
-    if (typeof synth.onvoiceschanged !== 'undefined') {
-      synth.onvoiceschanged = pickBestVoices;
-    }
-  }
-
-  function clearAllHighlights() {
-    document.querySelectorAll('.word-token.speaking-active').forEach((el) => {
-      el.classList.remove('speaking-active');
-    });
-    document.querySelectorAll('.port-hotspot.port-active').forEach((el) => {
-      el.classList.remove('port-active');
-    });
-    if (activeSectionBtn) {
-      activeSectionBtn.classList.remove('playing-now');
-      activeSectionBtn.textContent = '🔊 இந்தப் பகுதியைக் கேள்';
-      activeSectionBtn = null;
-    }
-  }
-
-  function clearFallbackTimer() {
     if (fallbackTimer) {
-      clearInterval(fallbackTimer);
+      clearTimeout(fallbackTimer);
       fallbackTimer = null;
     }
   }
 
-  function highlightSpanAt(index) {
-    if (!wordModeHighlight) return;
-    document.querySelectorAll('.word-token.speaking-active').forEach((el) => {
-      el.classList.remove('speaking-active');
-    });
-    const span = activeSpans[index];
-    if (span) {
-      span.classList.add('speaking-active');
-      span.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-  }
-
-  function updateControlsState() {
-    btnPauseResume.disabled = !isReadingSequence;
-    btnStop.disabled = !isReadingSequence;
+  function updateControlButtons() {
+    btnStart.disabled = isReadingAll && !isPaused;
+    btnPauseResume.disabled = !isReadingAll;
+    btnStop.disabled = !isReadingAll;
     btnPauseResume.textContent = isPaused ? '▶ தொடர்' : '⏸ இடைநிறுத்து';
   }
 
-  function stopReading() {
-    isReadingSequence = false;
+  function stopAllSpeech() {
+    if (synth) synth.cancel();
+    isReadingAll = false;
     isPaused = false;
-    clearFallbackTimer();
-    if (synth) {
-      try {
-        synth.cancel();
-      } catch (e) {}
-    }
-    clearAllHighlights();
-    updateControlsState();
-    statusText.textContent = '⏹ வாசிப்பு நிறுத்தப்பட்டது.';
+    readQueue = [];
+    queueIndex = 0;
+    clearHighlight();
+    updateControlButtons();
+    ttsStatusText.textContent = '⏹ வாசிப்பு நிறுத்தப்பட்டது.';
   }
 
-  function startReadingSpans(spanList, sectionBtn) {
-    if (!synth) {
-      statusText.textContent = '⚠️ இந்த உலாவியில் ஒலி வாசிப்பு (TTS) ஆதரவு இல்லை.';
+  function speakSegmentsSequentially(segments, onDone) {
+    if (!synth || !segments.length) {
+      if (onDone) onDone();
+      return;
+    }
+    let idx = 0;
+    const rate = parseFloat(rateSelect.value) || 0.75;
+
+    function nextSeg() {
+      if (idx >= segments.length) {
+        if (onDone) onDone();
+        return;
+      }
+      const seg = segments[idx++];
+      const utter = new SpeechSynthesisUtterance(seg.text);
+      utter.lang = seg.lang;
+      const v = pickVoice(seg.lang);
+      if (v) utter.voice = v;
+      utter.rate = rate;
+      utter.onend = nextSeg;
+      utter.onerror = nextSeg;
+      synth.speak(utter);
+    }
+    nextSeg();
+  }
+
+  function buildQueueFromContainer(container) {
+    const spans = Array.from(container.querySelectorAll('.word-token'));
+    return spans.map(span => ({
+      span,
+      segments: segmentBilingualParts(span.textContent)
+    })).filter(item => item.segments.length > 0);
+  }
+
+  function playNextInQueue() {
+    if (!isReadingAll || isPaused) return;
+    if (queueIndex >= readQueue.length) {
+      stopAllSpeech();
+      ttsStatusText.textContent = '✅ வாசிப்பு முடிந்தது.';
       return;
     }
 
-    stopReading();
-
-    activeSpans = Array.from(spanList);
-    if (!activeSpans.length) return;
-
-    isReadingSequence = true;
-    isPaused = false;
-    currentSpanPointer = 0;
-
-    if (sectionBtn) {
-      activeSectionBtn = sectionBtn;
-      activeSectionBtn.classList.add('playing-now');
-      activeSectionBtn.textContent = '🔊 வாசிக்கிறது...';
+    const item = readQueue[queueIndex];
+    clearHighlight();
+    if (wordByWordMode && item.span) {
+      item.span.classList.add('reading-now');
+      activeSpan = item.span;
+      item.span.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    updateControlsState();
-    statusText.textContent = '🔊 வாசிக்கிறது... நிறுத்த ⏹ பொத்தானை அழுத்தவும்.';
-
-    const rate = parseFloat(rateSelect.value) || 0.75;
-    const mode = voiceModeSelect ? voiceModeSelect.value : 'auto';
-
-    // Group sub-parts by language (ta-IN vs en-IN), splitting mixed words like "CPU-வில்" properly
-    const chunks = [];
-    activeSpans.forEach((sp, i) => {
-      const rawWord = sp.textContent.trim();
-      const parts = splitMixedTokenParts(rawWord, mode);
-      if (!parts.length) return;
-
-      parts.forEach((p) => {
-        const lastChunk = chunks[chunks.length - 1];
-        if (lastChunk && lastChunk.lang === p.lang) {
-          lastChunk.items.push({ word: p.text, idx: i });
-        } else {
-          chunks.push({ lang: p.lang, items: [{ word: p.text, idx: i }] });
-        }
-      });
+    const myIndex = queueIndex;
+    speakSegmentsSequentially(item.segments, () => {
+      if (!isReadingAll || isPaused || queueIndex !== myIndex) return;
+      queueIndex++;
+      playNextInQueue();
     });
-
-    let chunkIdx = 0;
-
-    function speakNextChunk() {
-      if (!isReadingSequence) return;
-      if (chunkIdx >= chunks.length) {
-        stopReading();
-        statusText.textContent = '✅ வாசிப்பு முடிந்தது.';
-        return;
-      }
-
-      const chunk = chunks[chunkIdx];
-      const charOffsets = [];
-      let fullText = '';
-      chunk.items.forEach((item) => {
-        charOffsets.push({ start: fullText.length, end: fullText.length + item.word.length, idx: item.idx });
-        fullText += item.word + ' ';
-      });
-
-      const utterance = new SpeechSynthesisUtterance(fullText.trim());
-      if (chunk.lang === 'en-IN') {
-        if (englishInVoice) utterance.voice = englishInVoice;
-        utterance.lang = 'en-IN';
-      } else {
-        if (tamilVoice) utterance.voice = tamilVoice;
-        utterance.lang = 'ta-IN';
-      }
-      utterance.rate = rate;
-
-      let localPointer = 0;
-      let boundaryFired = false;
-      currentSpanPointer = chunk.items[0].idx;
-      highlightSpanAt(currentSpanPointer);
-
-      clearFallbackTimer();
-      const avgMsPerWord = Math.round(520 / rate);
-      fallbackTimer = setInterval(() => {
-        if (!isReadingSequence || isPaused || boundaryFired) return;
-        localPointer++;
-        if (localPointer < chunk.items.length) {
-          currentSpanPointer = chunk.items[localPointer].idx;
-          highlightSpanAt(currentSpanPointer);
-        } else {
-          clearFallbackTimer();
-        }
-      }, avgMsPerWord);
-
-      utterance.onboundary = function (event) {
-        if (!isReadingSequence || isPaused) return;
-        if (typeof event.charIndex === 'number') {
-          boundaryFired = true;
-          clearFallbackTimer();
-          const found = charOffsets.find(
-            (item) => event.charIndex >= item.start && event.charIndex <= item.end + 1
-          );
-          if (found) {
-            currentSpanPointer = found.idx;
-            highlightSpanAt(currentSpanPointer);
-          }
-        }
-      };
-
-      utterance.onend = function () {
-        clearFallbackTimer();
-        if (!isReadingSequence) return;
-        chunkIdx++;
-        speakNextChunk();
-      };
-
-      utterance.onerror = function () {
-        clearFallbackTimer();
-        stopReading();
-        statusText.textContent = '⚠️ ஒலி வாசிப்பில் சிறிய பிழை. மீண்டும் முயற்சிக்கவும்.';
-      };
-
-      try {
-        synth.speak(utterance);
-      } catch (e) {
-        stopReading();
-      }
-    }
-
-    speakNextChunk();
   }
 
+  function startReadingContainer(container, label) {
+    stopAllSpeech();
+    readQueue = buildQueueFromContainer(container);
+    if (!readQueue.length) return;
+    isReadingAll = true;
+    isPaused = false;
+    queueIndex = 0;
+    updateControlButtons();
+    ttsStatusText.textContent = `🔊 வாசிக்கிறது: ${label}`;
+    playNextInQueue();
+  }
+
+  btnStart.addEventListener('click', () => {
+    const target = document.body.classList.contains('focus-mode')
+      ? document.querySelector('.study-card.focus-active') || document.getElementById('mainContent')
+      : document.getElementById('mainContent');
+    startReadingContainer(target, 'பாடப் பகுதி');
+  });
+
+  btnPauseResume.addEventListener('click', () => {
+    if (!isReadingAll) return;
+    if (!isPaused) {
+      isPaused = true;
+      if (synth) synth.cancel();
+      updateControlButtons();
+      ttsStatusText.textContent = '⏸ இடைநிறுத்தப்பட்டுள்ளது.';
+    } else {
+      isPaused = false;
+      updateControlButtons();
+      ttsStatusText.textContent = '🔊 தொடர்ந்து வாசிக்கிறது...';
+      playNextInQueue();
+    }
+  });
+
+  btnStop.addEventListener('click', stopAllSpeech);
+
+  document.querySelectorAll('.listen-sec-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const secId = btn.getAttribute('data-target');
+      const card = document.querySelector(`.study-card[data-sec-id="${secId}"]`);
+      if (card) {
+        const heading = card.querySelector('h2')?.textContent || 'பகுதி';
+        startReadingContainer(card, heading);
+      }
+    });
+  });
+
   /* =========================================================
-     4. TAP-ANY-WORD PRONUNCIATION & FLOATING PILL
+     4. TAP ANY WORD + SYLLABLES + DIAGRAM HOTSPOTS
      ========================================================= */
   const wordPill = document.getElementById('wordPill');
   const pillWordText = document.getElementById('pillWordText');
@@ -1379,312 +1265,182 @@
   const pillRepeatBtn = document.getElementById('pillRepeatBtn');
   const pillCloseBtn = document.getElementById('pillCloseBtn');
 
-  function speakMixedPhrase(phraseText, rate) {
-    if (!synth || !phraseText) return;
-    const mode = voiceModeSelect ? voiceModeSelect.value : 'auto';
-    if (mode === 'ta-IN' || mode === 'en-IN') {
-      const { voice, lang } = resolveVoiceAndLang(phraseText);
-      const cleanPhrase = phraseText.replace(/[-–—/]+/g, ' ').trim();
-      const u = new SpeechSynthesisUtterance(cleanPhrase);
-      if (voice) u.voice = voice;
-      u.lang = lang;
-      u.rate = rate;
-      try { synth.speak(u); } catch (e) {}
-      return;
-    }
-
-    // Split phrase and hyphenated mixed words (like "CPU-வில்") into native en-IN and ta-IN segments
-    const tokens = phraseText.split(/\s+/).filter(Boolean);
-    const segments = [];
-    tokens.forEach((tok) => {
-      const parts = splitMixedTokenParts(tok, mode);
-      parts.forEach((p) => {
-        const last = segments[segments.length - 1];
-        if (last && last.lang === p.lang) {
-          last.text += ' ' + p.text;
-        } else {
-          segments.push({ lang: p.lang, text: p.text });
-        }
-      });
-    });
-
-    segments.forEach((seg) => {
-      const u = new SpeechSynthesisUtterance(seg.text);
-      if (seg.lang === 'en-IN') {
-        if (englishInVoice) u.voice = englishInVoice;
-        u.lang = 'en-IN';
-      } else {
-        if (tamilVoice) u.voice = tamilVoice;
-        u.lang = 'ta-IN';
-      }
-      u.rate = rate;
-      try { synth.speak(u); } catch (e) {}
-    });
+  function speakSingleWord(rawWord) {
+    if (synth) synth.cancel();
+    isReadingAll = false;
+    isPaused = false;
+    updateControlButtons();
+    const segments = segmentBilingualParts(rawWord);
+    speakSegmentsSequentially(segments);
   }
 
-  function speakSingleWord(wordStr, spanEl) {
-    if (!wordStr) return;
-    lastTappedWord = wordStr;
+  function showWordPill(rawWord, spanEl) {
+    document.querySelectorAll('.word-token.tapped-now').forEach(el => el.classList.remove('tapped-now'));
+    if (spanEl) spanEl.classList.add('tapped-now');
 
-    document.querySelectorAll('.word-token.tapped-word').forEach((el) => {
-      el.classList.remove('tapped-word');
+    const displayWord = rawWord.replace(/[.,:;!?()"'“”]/g, '').trim() || rawWord.trim();
+    lastTappedText = displayWord;
+    pillWordText.textContent = displayWord;
+
+    const akshars = splitTamilAkshars(displayWord);
+    pillSyllableText.innerHTML = '<span>எழுத்துப் பிரிப்பு:</span>';
+    akshars.forEach(ak => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'syl-chip';
+      chip.textContent = ak;
+      chip.setAttribute('aria-label', `${ak} ஒலி`);
+      chip.addEventListener('click', () => speakSingleWord(ak));
+      pillSyllableText.appendChild(chip);
     });
-    if (spanEl) {
-      spanEl.classList.add('tapped-word');
-    }
 
-    const cleanDisplay = wordStr.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '') || wordStr;
-    const isEnglishOnly = !hasTamilChars(cleanDisplay) && hasEnglishLetters(cleanDisplay);
-    pillWordText.textContent = cleanDisplay;
-    pillSyllableText.textContent = isEnglishOnly
-      ? 'English (en-IN): ' + cleanDisplay.split('').join(' - ')
-      : 'எழுத்துப் பிரிப்பு: ' + splitTamilAkshars(cleanDisplay);
     wordPill.classList.add('visible');
-
-    if (!synth) return;
-    stopReading();
-
-    const rate = Math.min(parseFloat(rateSelect.value) || 0.75, 0.85);
-    speakMixedPhrase(cleanDisplay, rate);
+    ttsStatusText.textContent = `👆 வார்த்தை: ${displayWord}`;
+    speakSingleWord(displayWord);
   }
 
-  document.getElementById('mainContent').addEventListener('click', (e) => {
-    const token = e.target.closest('.word-token');
-    if (token) {
-      speakSingleWord(token.textContent, token);
-      return;
-    }
-    const hotspot = e.target.closest('.port-hotspot');
-    if (hotspot) {
-      activatePortHotspot(hotspot);
-    }
-  });
-
-  document.getElementById('mainContent').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      const token = e.target.closest('.word-token');
-      if (token) {
+  document.querySelectorAll('.word-token').forEach(span => {
+    span.addEventListener('click', () => showWordPill(span.textContent, span));
+    span.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        speakSingleWord(token.textContent, token);
-        return;
+        showWordPill(span.textContent, span);
       }
-      const hotspot = e.target.closest('.port-hotspot');
-      if (hotspot) {
-        e.preventDefault();
-        activatePortHotspot(hotspot);
-      }
-    }
+    });
   });
-
-  function activatePortHotspot(hotspotEl) {
-    const labelText = hotspotEl.getAttribute('aria-label') || hotspotEl.dataset.speak || '';
-    const speakText = hotspotEl.dataset.speak || labelText;
-    if (!speakText) return;
-
-    stopReading();
-    hotspotEl.classList.add('port-active');
-
-    lastTappedWord = speakText;
-    pillWordText.textContent = labelText;
-    pillSyllableText.textContent = 'CPU போர்ட்: ' + splitTamilAkshars(labelText.split('(')[0].trim());
-    wordPill.classList.add('visible');
-    statusText.textContent = '🔊 ' + labelText;
-
-    if (!synth) return;
-    const rate = Math.min(parseFloat(rateSelect.value) || 0.75, 0.85);
-    speakMixedPhrase(speakText, rate);
-  }
 
   pillRepeatBtn.addEventListener('click', () => {
-    if (lastTappedWord) {
-      speakSingleWord(lastTappedWord, null);
-    }
+    if (lastTappedText) speakSingleWord(lastTappedText);
   });
 
   pillCloseBtn.addEventListener('click', () => {
     wordPill.classList.remove('visible');
-    document.querySelectorAll('.word-token.tapped-word').forEach((el) => {
-      el.classList.remove('tapped-word');
-    });
-    document.querySelectorAll('.port-hotspot.port-active').forEach((el) => {
-      el.classList.remove('port-active');
+    document.querySelectorAll('.word-token.tapped-now').forEach(el => el.classList.remove('tapped-now'));
+  });
+
+  // Interactive SVG Port Hotspots
+  function activatePortHotspot(groupEl) {
+    document.querySelectorAll('.port-hotspot').forEach(g => g.classList.remove('active-port'));
+    groupEl.classList.add('active-port');
+    const speakText = groupEl.getAttribute('data-speak') || groupEl.getAttribute('aria-label') || '';
+    const label = groupEl.getAttribute('aria-label') || speakText;
+    lastTappedText = speakText;
+    pillWordText.textContent = label;
+    pillSyllableText.innerHTML = '<span>CPU போர்ட் பகுதி</span>';
+    wordPill.classList.add('visible');
+    ttsStatusText.textContent = `🔌 போர்ட்: ${label}`;
+    speakSingleWord(speakText);
+  }
+
+  document.querySelectorAll('.port-hotspot').forEach(g => {
+    g.addEventListener('click', () => activatePortHotspot(g));
+    g.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        activatePortHotspot(g);
+      }
     });
   });
 
   /* =========================================================
-     5. TOP CONTROL BAR & SECTION LISTEN BUTTONS
+     5. SETTINGS DRAWER, FOCUS MODE, FONT SIZE & PROGRESS
      ========================================================= */
-  btnStart.addEventListener('click', () => {
-    const scope = document.body.classList.contains('focus-mode-on')
-      ? document.querySelector('.study-card.focus-visible') || document.getElementById('mainContent')
-      : document.getElementById('mainContent');
-    const spans = scope.querySelectorAll('.word-token');
-    startReadingSpans(spans, null);
-  });
+  const btnToggleSettings = document.getElementById('btnToggleSettings');
+  const secondaryControls = document.getElementById('secondaryControls');
+  const assistiveBar = document.querySelector('.assistive-bar');
 
-  btnPauseResume.addEventListener('click', () => {
-    if (!synth || !isReadingSequence) return;
-    if (!isPaused) {
-      try {
-        synth.pause();
-        isPaused = true;
-        updateControlsState();
-        statusText.textContent = '⏸ வாசிப்பு இடைநிறுத்தப்பட்டுள்ளது.';
-      } catch (e) {}
-    } else {
-      try {
-        synth.resume();
-        isPaused = false;
-        updateControlsState();
-        statusText.textContent = '🔊 வாசிப்பு தொடர்கிறது...';
-      } catch (e) {}
-    }
-  });
-
-  btnStop.addEventListener('click', stopReading);
+  if (btnToggleSettings && secondaryControls) {
+    btnToggleSettings.addEventListener('click', () => {
+      const isOpen = secondaryControls.classList.toggle('open');
+      assistiveBar.classList.toggle('drawer-open', isOpen);
+      btnToggleSettings.setAttribute('aria-expanded', String(isOpen));
+      btnToggleSettings.textContent = isOpen ? '✕ மூடு' : '⚙️ அமைப்புகள்';
+    });
+  }
 
   btnReadMode.addEventListener('click', () => {
-    wordModeHighlight = !wordModeHighlight;
-    btnReadMode.classList.toggle('active-toggle', wordModeHighlight);
-    btnReadMode.setAttribute('aria-pressed', String(wordModeHighlight));
-    btnReadMode.textContent = wordModeHighlight ? '🔦 சொல் வாரியாக' : '📄 சாதாரண வாசிப்பு';
-    if (!wordModeHighlight) {
-      document.querySelectorAll('.word-token.speaking-active').forEach((el) => {
-        el.classList.remove('speaking-active');
-      });
-    }
+    wordByWordMode = !wordByWordMode;
+    btnReadMode.classList.toggle('active-toggle', wordByWordMode);
+    btnReadMode.setAttribute('aria-pressed', String(wordByWordMode));
+    if (!wordByWordMode) clearHighlight();
   });
 
-  document.querySelectorAll('.listen-sec-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const targetId = btn.dataset.target;
-      const section = document.querySelector(`.study-card[data-sec-id="${targetId}"]`);
-      if (!section) return;
-      const spans = section.querySelectorAll('.word-token');
-      startReadingSpans(spans, btn);
-    });
-  });
-
-  /* =========================================================
-     6. FOCUS MODE, FONT SCALING & HIGH CONTRAST
-     ========================================================= */
-  const studyCards = Array.from(document.querySelectorAll('.study-card'));
-  const btnFocusMode = document.getElementById('btnFocusMode');
+  // Focus Mode
+  const cards = Array.from(document.querySelectorAll('.study-card'));
   const btnPrevSec = document.getElementById('btnPrevSec');
   const btnNextSec = document.getElementById('btnNextSec');
   const focusIndicator = document.getElementById('focusIndicator');
-  let focusIndex = 0;
+  let currentFocusIndex = 0;
 
   function updateFocusCard() {
-    studyCards.forEach((card, idx) => {
-      card.classList.toggle('focus-visible', idx === focusIndex);
-    });
-    focusIndicator.textContent = `பகுதி ${focusIndex + 1} / ${studyCards.length}`;
-    btnPrevSec.disabled = focusIndex === 0;
-    btnNextSec.disabled = focusIndex === studyCards.length - 1;
+    cards.forEach((c, i) => c.classList.toggle('focus-active', i === currentFocusIndex));
+    focusIndicator.textContent = `பகுதி ${currentFocusIndex + 1} / ${cards.length}`;
+    btnPrevSec.disabled = currentFocusIndex === 0;
+    btnNextSec.disabled = currentFocusIndex === cards.length - 1;
   }
 
   btnFocusMode.addEventListener('click', () => {
-    stopReading();
-    const isOn = document.body.classList.toggle('focus-mode-on');
-    btnFocusMode.classList.toggle('active-toggle', isOn);
-    btnFocusMode.setAttribute('aria-pressed', String(isOn));
-    if (isOn) {
-      focusIndex = 0;
-      updateFocusCard();
-    }
+    const enabled = document.body.classList.toggle('focus-mode');
+    btnFocusMode.classList.toggle('active-toggle', enabled);
+    btnFocusMode.setAttribute('aria-pressed', String(enabled));
+    if (enabled) updateFocusCard();
   });
 
   btnPrevSec.addEventListener('click', () => {
-    if (focusIndex > 0) {
-      stopReading();
-      focusIndex--;
+    if (currentFocusIndex > 0) {
+      currentFocusIndex--;
       updateFocusCard();
     }
   });
 
   btnNextSec.addEventListener('click', () => {
-    if (focusIndex < studyCards.length - 1) {
-      stopReading();
-      focusIndex++;
+    if (currentFocusIndex < cards.length - 1) {
+      currentFocusIndex++;
       updateFocusCard();
     }
   });
 
-  let currentFontSize = 18;
-  function applyFontSize(size) {
-    currentFontSize = Math.max(14, Math.min(28, size));
-    document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
+  // Font Size Controls
+  let fontSizePx = 18;
+  function applyFontSize() {
+    document.documentElement.style.setProperty('--base-font-size', `${fontSizePx}px`);
   }
-
-  document.getElementById('btnFontDec').addEventListener('click', () => applyFontSize(currentFontSize - 2));
-  document.getElementById('btnFontReset').addEventListener('click', () => applyFontSize(18));
-  document.getElementById('btnFontInc').addEventListener('click', () => applyFontSize(currentFontSize + 2));
-
-  const btnContrast = document.getElementById('btnContrast');
-  btnContrast.addEventListener('click', () => {
-    const isHC = document.documentElement.classList.toggle('high-contrast');
-    btnContrast.classList.toggle('active-toggle', isHC);
-    btnContrast.setAttribute('aria-pressed', String(isHC));
+  btnFontDec.addEventListener('click', () => {
+    fontSizePx = Math.max(14, fontSizePx - 2);
+    applyFontSize();
+  });
+  btnFontReset.addEventListener('click', () => {
+    fontSizePx = 18;
+    applyFontSize();
+  });
+  btnFontInc.addEventListener('click', () => {
+    fontSizePx = Math.min(28, fontSizePx + 2);
+    applyFontSize();
   });
 
-  /* =========================================================
-     7. PROGRESS TRACKER (CHECKBOXES + LOCALSTORAGE)
-     ========================================================= */
-  const STORAGE_KEY = 'tamil_comp_conn_progress_v2';
+  // High Contrast Toggle
+  btnContrast.addEventListener('click', () => {
+    const hc = document.documentElement.classList.toggle('high-contrast');
+    btnContrast.classList.toggle('active-toggle', hc);
+    btnContrast.setAttribute('aria-pressed', String(hc));
+  });
+
+  // Progress Tracker
   const checkboxes = Array.from(document.querySelectorAll('.sec-check'));
   const progressLabel = document.getElementById('progressLabel');
   const progressFill = document.getElementById('progressFill');
 
   function updateProgressUI() {
+    const done = checkboxes.filter(cb => cb.checked).length;
     const total = checkboxes.length;
-    let done = 0;
-    const savedState = {};
-
-    checkboxes.forEach((cb) => {
-      const secId = cb.dataset.sec;
-      const card = document.querySelector(`.study-card[data-sec-id="${secId}"]`);
-      const label = cb.closest('.check-label');
-      savedState[secId] = cb.checked;
-
-      if (cb.checked) {
-        done++;
-        if (card) card.classList.add('completed-card');
-        if (label) label.classList.add('is-checked');
-      } else {
-        if (card) card.classList.remove('completed-card');
-        if (label) label.classList.remove('is-checked');
-      }
-    });
-
     progressLabel.textContent = `முன்னேற்றம்: ${done}/${total}`;
-    progressFill.style.width = total > 0 ? Math.round((done / total) * 100) + '%' : '0%';
-
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState));
-    } catch (e) {}
+    progressFill.style.width = `${Math.round((done / total) * 100)}%`;
   }
 
-  function loadProgress() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        checkboxes.forEach((cb) => {
-          if (parsed && typeof parsed[cb.dataset.sec] === 'boolean') {
-            cb.checked = parsed[cb.dataset.sec];
-          }
-        });
-      }
-    } catch (e) {}
-    updateProgressUI();
-  }
-
-  checkboxes.forEach((cb) => {
+  checkboxes.forEach(cb => {
     cb.addEventListener('change', updateProgressUI);
   });
-
-  loadProgress();
+  updateProgressUI();
 })();
 </script>
 </body>
