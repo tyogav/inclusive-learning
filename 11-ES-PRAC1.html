@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>கணினி பாகங்கள் மற்றும் இணைப்புகள் - ஒலி வழிப் படிப்புத் தாள்</title>
+<style>
+  :root {
+    --bg-page: #f4f7f9;
+    --bg-card: #ffffff;
+    --bg-sub: #f0fdfa;
+    --bg-header: #0f766e;
+    --text-main: #0f172a;
+    --text-muted: #334155;
+    --text-on-header: #ffffff;
+    --border-color: #cbd5e1;
+    --accent: #0d9488;
+    --accent-dark: #0f766e;
+    --highlight-bg: #ffe600;
+    --highlight-text: #000000;
+    --highlight-border: #1e3a8a;
+    --tapped-bg: #bae6fd;
+    --btn-bg: #ffffff;
+    --btn-text: #0f172a;
+    --btn-border: #64748b;
+    --danger-bg: #dc2626;
+    --success-bg: #15803d;
+    --base-font-size: 18px;
+  }
+
+  html.high-contrast {
+    --bg-page: #000000;
+    --bg-card: #0a0a0a;
+    --bg-sub: #171717;
+    --bg-header: #000000;
+    --text-main: #ffff00;
+    --text-muted: #ffffff;
+    --text-on-header: #ffff00;
+    --border-color: #ffff00;
+    --accent: #ffff00;
+    --accent-dark: #ffff00;
+    --highlight-bg: #00ffff;
+    --highlight-text: #000000;
+    --highlight-border: #ffffff;
+    --tapped-bg: #ff00ff;
+    --btn-bg: #000000;
+    --btn-text: #ffff00;
+    --btn-border: #ffff00;
+    --danger-bg: #ff3333;
+    --success-bg: #00ff66;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: var(--base-font-size);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    padding: 0 0 110px 0;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    font-family: 'Noto Sans Tamil', 'Latha', 'Vijaya', system-ui, -apple-system, sans-serif;
+    line-height: 1.75;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  /* Sticky Assistive Control Bar */
+  .assistive-bar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--bg-header);
+    color: var(--text-on-header);
+    border-bottom: 3px solid var(--border-color);
+    padding: 10px 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  }
+
+  .bar-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .bar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .control-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .ctrl-btn {
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    border-radius: 10px;
+    border: 2px solid var(--btn-border);
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    touch-action: manipulation;
+    transition: transform 0.08s ease, background-color 0.15s ease;
+  }
+
+  .ctrl-btn:active {
+    transform: scale(0.97);
+  }
+
+  .ctrl-btn.primary-play {
+    background-color: #fde047;
+    color: #0f172a;
+    border-color: #0f172a;
+  }
+
+  html.high-contrast .ctrl-btn.primary-play {
+    background-color: #ffff00;
+    color: #000000;
+    border-color: #ffffff;
+  }
+
+  .ctrl-btn.stop-btn {
+    background-color: var(--danger-bg);
+    color: #ffffff;
+    border-color: #ffffff;
+  }
+
+  .ctrl-btn.active-toggle {
+    background-color: #0284c7;
+    color: #ffffff;
+    border-color: #ffffff;
+  }
+
+  html.high-contrast .ctrl-btn.active-toggle {
+    background-color: #00ffff;
+    color: #000000;
+    border-color: #ffffff;
+  }
+
+  .speed-select {
+    min-height: 48px;
+    padding: 6px 10px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    border-radius: 10px;
+    border: 2px solid var(--btn-border);
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    cursor: pointer;
+  }
+
+  .status-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.85rem;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 5px 10px;
+    border-radius: 8px;
+  }
+
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 180px;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background-color: #4ade80;
+    transition: width 0.3s ease;
+  }
+
+  html.high-contrast .progress-fill {
+    background-color: #00ff66;
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 920px;
+    margin: 16px auto;
+    padding: 0 12px;
+  }
+
+  .helper-banner {
+    background-color: var(--bg-card);
+    border: 2px dashed var(--accent);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .lesson-title-card {
+    background-color: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-left: 8px solid var(--accent);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+  }
+
+  .lesson-title-card h1 {
+    margin: 0 0 6px 0;
+    font-size: 1.45rem;
+    color: var(--accent-dark);
+    line-height: 1.4;
+  }
+
+  /* Study Sections */
+  .study-card {
+    background-color: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  }
+
+  .study-card.completed-card {
+    border-color: var(--success-bg);
+  }
+
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+
+  .card-header h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--accent-dark);
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .listen-sec-btn {
+    min-height: 48px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 2px solid var(--accent-dark);
+    background-color: var(--bg-sub);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .listen-sec-btn.playing-now {
+    background-color: var(--highlight-bg);
+    color: var(--highlight-text);
+    border-color: var(--highlight-border);
+  }
+
+  .check-label {
+    min-height: 48px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 2px solid var(--border-color);
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    user-select: none;
+  }
+
+  .check-label input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    accent-color: var(--success-bg);
+    cursor: pointer;
+  }
+
+  .check-label.is-checked {
+    background-color: #dcfce7;
+    border-color: #15803d;
+    color: #14532d;
+  }
+
+  html.high-contrast .check-label.is-checked {
+    background-color: #00ff66;
+    color: #000000;
+    border-color: #ffffff;
+  }
+
+  /* Word Tokens for TTS Highlight & Tap */
+  .word-token {
+    display: inline-block;
+    padding: 1px 4px;
+    margin: 1px 0;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: background-color 0.1s ease, color 0.1s ease;
+  }
+
+  .word-token:hover {
+    background-color: rgba(13, 148, 136, 0.16);
+    border-bottom: 2px dashed var(--accent);
+  }
+
+  html.high-contrast .word-token:hover {
+    background-color: #333333;
+    border-bottom: 2px dashed #ffff00;
+  }
+
+  .word-token.speaking-active {
+    background-color: var(--highlight-bg) !important;
+    color: var(--highlight-text) !important;
+    border: 2px solid var(--highlight-border) !important;
+    font-weight: 700;
+    transform: scale(1.04);
+  }
+
+  .word-token.tapped-word {
+    background-color: var(--tapped-bg);
+    color: #000000;
+    border: 2px solid var(--accent-dark);
+  }
+
+  /* Lists & Tables */
+  .clean-list {
+    margin: 0;
+    padding-left: 22px;
+  }
+
+  .clean-list li {
+    margin-bottom: 10px;
+  }
+
+  .step-box {
+    background-color: var(--bg-sub);
+    border: 1.5px solid var(--border-color);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+  }
+
+  .parts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+  }
+
+  .part-item {
+    background-color: var(--bg-sub);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+
+  .part-title {
+    font-weight: 700;
+    color: var(--accent-dark);
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+  }
+
+  /* Accessible Study Table matching PDF */
+  .study-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+    background-color: var(--bg-card);
+  }
+
+  .study-table th,
+  .study-table td {
+    border: 2px solid var(--border-color);
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .study-table th {
+    background-color: var(--bg-sub);
+    color: var(--accent-dark);
+    font-weight: 700;
+  }
+
+  /* Interactive SVG Diagram Containers */
+  .diagram-wrap {
+    background-color: #ffffff;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0;
+    text-align: center;
+  }
+
+  .diagram-wrap svg {
+    width: 100%;
+    height: auto;
+    max-width: 720px;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .port-hotspot {
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+
+  .port-hotspot:hover text,
+  .port-hotspot:focus text {
+    fill: #b91c1c;
+    text-decoration: underline;
+  }
+
+  .port-hotspot.port-active text {
+    fill: #0f172a;
+    font-weight: 900;
+  }
+
+  .port-hotspot.port-active .port-hl-box {
+    opacity: 1 !important;
+  }
+
+  .port-hotspot.port-active line {
+    stroke: #0284c7;
+    stroke-width: 3.5;
+  }
+
+  .diagram-caption {
+    margin-top: 8px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .diagram-hint {
+    margin-top: 4px;
+    font-size: 0.85rem;
+    color: #0f766e;
+    font-weight: 700;
+  }
+
+  .diagram-wrap svg {
+    width: 100%;
+    height: auto;
+    max-width: 720px;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .diagram-caption {
+    margin-top: 8px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  /* Focus Mode Navigation */
+  .focus-nav {
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 16px 0;
+    background-color: var(--bg-card);
+    padding: 12px;
+    border-radius: 12px;
+    border: 2px solid var(--border-color);
+  }
+
+  body.focus-mode-on .focus-nav {
+    display: flex;
+  }
+
+  body.focus-mode-on .study-card {
+    display: none;
+  }
+
+  body.focus-mode-on .study-card.focus-visible {
+    display: block;
+  }
+
+  /* Floating Word Breakdown Pill */
+  .word-pill {
+    position: fixed;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1100;
+    width: calc(100% - 24px);
+    max-width: 680px;
+    background-color: #0f172a;
+    color: #ffffff;
+    border: 3px solid #fde047;
+    border-radius: 16px;
+    padding: 12px 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .word-pill.visible {
+    display: flex;
+  }
+
+  .pill-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .pill-word {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fde047;
+  }
+
+  .pill-syllables {
+    font-size: 0.98rem;
+    color: #e2e8f0;
+    letter-spacing: 0.5px;
+  }
+
+  .pill-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pill-btn {
+    min-height: 48px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 2px solid #fde047;
+    background-color: #1e293b;
+    color: #fde047;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .pill-close {
+    min-height: 48px;
+    min-width: 48px;
+    border-radius: 10px;
+    border: 2px solid #94a3b8;
+    background: transparent;
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Print Styles */
+  @media print {
+    .assistive-bar,
+    .helper-banner,
+    .listen-sec-btn,
+    .check-label,
+    .focus-nav,
+    .word-pill {
+      display: none !important;
+    }
+    body {
+      background: #ffffff !important;
+      color: #000000 !important;
+      padding: 0 !important;
+      font-size: 12pt !important;
+    }
+    body.focus-mode-on .study-card {
+      display: block !important;
+    }
+    .study-card {
+      break-inside: avoid;
+      border: 1px solid #999999 !important;
+      box-shadow: none !important;
+    }
+    .word-token {
+      padding: 0 !important;
+      border: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Sticky Top Assistive Control Bar -->
+  <header class="assistive-bar" role="region" aria-label="ஒலி மற்றும் படிப்புக் கட்டுப்பாடுகள்">
+    <div class="bar-inner">
+      <div class="bar-row">
+        <div class="control-group" role="group" aria-label="வாசிப்புக் கட்டுப்பாடுகள்">
+          <button type="button" id="btnStart" class="ctrl-btn primary-play" aria-label="முழுப் பாடத்தையும் வாசிக்கத் தொடங்கு">
+            ▶ தொடங்கு
+          </button>
+          <button type="button" id="btnPauseResume" class="ctrl-btn" aria-label="இடைநிறுத்து அல்லது தொடர்" disabled>
+            ⏸ இடைநிறுத்து
+          </button>
+          <button type="button" id="btnStop" class="ctrl-btn stop-btn" aria-label="வாசிப்பை நிறுத்து" disabled>
+            ⏹ நிறுத்து
+          </button>
+          <label for="rateSelect" style="position:absolute;width:1px;height:1px;overflow:hidden;">வாசிப்பு வேகம்</label>
+          <select id="rateSelect" class="speed-select" aria-label="வாசிப்பு வேகம்">
+            <option value="0.6">வேகம்: 0.6x மெதுவாக</option>
+            <option value="0.75" selected>வேகம்: 0.75x இயல்பு</option>
+            <option value="1.0">வேகம்: 1.0x சாதாரணம்</option>
+          </select>
+          <label for="voiceModeSelect" style="position:absolute;width:1px;height:1px;overflow:hidden;">குரல் தேர்வு</label>
+          <select id="voiceModeSelect" class="speed-select" aria-label="குரல் தேர்வு (தமிழ் மற்றும் ஆங்கிலம்)">
+            <option value="auto" selected>🗣️ குரல்: தமிழ் + English (Auto)</option>
+            <option value="ta-IN">🗣️ குரல்: தமிழ் (ta-IN)</option>
+            <option value="en-IN">🗣️ குரல்: English (en-IN)</option>
+          </select>
+        </div>
+
+        <div class="control-group" role="group" aria-label="பார்வை மற்றும் எழுத்து அளவு">
+          <button type="button" id="btnReadMode" class="ctrl-btn active-toggle" aria-pressed="true" title="வாசிக்கும்போது சொல் வாரியாக ஒளிரும்">
+            🔦 சொல் வாரியாக
+          </button>
+          <button type="button" id="btnFocusMode" class="ctrl-btn" aria-pressed="false" title="ஒரு நேரத்தில் ஒரு பகுதியை மட்டும் பார்க்க">
+            📖 ஒரு பகுதி மட்டும்
+          </button>
+          <button type="button" id="btnFontDec" class="ctrl-btn" aria-label="எழுத்து அளவைக் குறை">A-</button>
+          <button type="button" id="btnFontReset" class="ctrl-btn" aria-label="இயல்பு எழுத்து அளவு">A</button>
+          <button type="button" id="btnFontInc" class="ctrl-btn" aria-label="எழுத்து அளவைப் பெரிதாக்கு">A+</button>
+          <button type="button" id="btnContrast" class="ctrl-btn" aria-pressed="false" aria-label="அதிக மாறுபாடு வண்ணம்">
+            ◐ வண்ணம்
+          </button>
+        </div>
+      </div>
+
+      <div class="status-strip">
+        <span id="ttsStatusText" aria-live="polite">👆 எந்த வார்த்தையையும் தொட்டால் அதன் உச்சரிப்பைக் கேட்கலாம்.</span>
+        <div class="progress-wrap" aria-label="படிப்பு முன்னேற்றம்">
+          <span id="progressLabel" style="font-weight:700;">முன்னேற்றம்: 0/7</span>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="mainContent">
+
+    <div class="helper-banner">
+      <span>💡 <strong>உதவிக்குறிப்பு:</strong> வார்த்தையைத் தொட்டால் ஒலிக்கும் + எழுத்துப் பிரிப்பு காட்டும். ஒவ்வொரு பகுதியிலும் <strong>“🔊 இந்தப் பகுதியைக் கேள்”</strong> பொத்தான் உள்ளது.</span>
+      <button type="button" class="ctrl-btn" onclick="window.print()" aria-label="பக்கத்தை அச்சிடு">🖨️ அச்சிடு (Print)</button>
+    </div>
+
+    <div class="lesson-title-card">
+      <h1 class="readable-text">கணினி பாகங்கள் மற்றும் இணைப்புகள்</h1>
+      <p class="readable-text" style="margin:0; font-weight:700; color:var(--accent-dark);">மாணவர் குறிப்பு</p>
+    </div>
+
+    <!-- Focus Mode Top Navigation -->
+    <nav class="focus-nav" aria-label="பகுதி வழிசெலுத்தல்">
+      <button type="button" id="btnPrevSec" class="ctrl-btn">⬅ முந்தையது</button>
+      <span id="focusIndicator" style="font-weight:700;">பகுதி 1 / 7</span>
+      <button type="button" id="btnNextSec" class="ctrl-btn">அடுத்தது ➡</button>
+    </nav>
+
+    <!-- Section 1: நோக்கம் -->
+    <section class="study-card" data-sec-id="sec-aim">
+      <div class="card-header">
+        <h2 class="readable-text">நோக்கம்</h2>
+        <div class="card-actions">
+          <button type="button" class="listen-sec-btn" data-target="sec-aim">🔊 இந்தப் பகுதியைக் கேள்</button>
+          <label class="check-label">
+            <input type="checkbox" class="sec-check" data-sec="sec-aim"> படித்துவிட்டேன் ✓
+          </label>
+        </div>
+      </div>
+      <div class="sec-body">
+        <p class="readable-text" style="font-size:1.1rem; margin:0;">
+          கணினி பாகங்களை இணைத்தல் மற்றும் துண்டித்தல்.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 2: செயல்முறைக்குக் கீழ் உள்ள செயல்பாடுகள் -->
+    <section class="study-card" data-sec-id="sec-activities">
+      <div class="card-header">
+        <h2 class="readable-text">செயல்முறைக்குக் கீழ் உள்ள செயல்பாடுகள்</h2>
+        <div class="card-actions">
+          <button type="button" class="listen-sec-btn" data-target="sec-activities">🔊 இந்தப் பகுதியைக் கேள்</button>
+          <label class="check-label">
+            <input type="checkbox" class="sec-check" data-sec="sec-activities"> படித்துவிட்டேன் ✓
+          </label>
+        </div>
+      </div>
+      <div class="sec-body">
+        <ol class="clean-list" style="list-style:none; padding-left:0;">
+          <li class="readable-text"><strong>1. பாகங்களை அறிதல்</strong></li>
+          <li class="readable-text"><strong>2. போர்ட்களை அறிதல்</strong></li>
+          <li class="readable-text"><strong>3. சாதனங்களை இணைத்தல்</strong></li>
+        </ol>
+
+        <div class="diagram-wrap" role="img" aria-label="செயல்முறைக்குக் கீழ் உள்ள செயல்பாடுகள்: 1. பாகங்களை அறிதல், 2. போர்ட்களை அறிதல், 3. சாதனங்களை இணைத்தல்">
+          <svg viewBox="0 0 680 86">
+            <!-- Step 1 -->
+            <rect x="8" y="8" width="185" height="68" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"></rect>
+            <text x="100" y="37" font-size="14.5" font-weight="bold" fill="#0f766e" text-anchor="middle">1. பாகங்களை</text>
+            <text x="100" y="59" font-size="14.5" font-weight="bold" fill="#0f766e" text-anchor="middle">அறிதல்</text>
+
+            <!-- Arrow 1 -->
+            <line x1="198" y1="42" x2="232" y2="42" stroke="#0d9488" stroke-width="3"></line>
+            <polygon points="232,35 244,42 232,49" fill="#0d9488"></polygon>
+
+            <!-- Step 2 -->
+            <rect x="247" y="8" width="186" height="68" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"></rect>
+            <text x="340" y="37" font-size="14.5" font-weight="bold" fill="#0f766e" text-anchor="middle">2. போர்ட்களை</text>
+            <text x="340" y="59" font-size="14.5" font-weight="bold" fill="#0f766e" text-anchor="middle">அறிதல்</text>
+
+            <!-- Arrow 2 -->
+            <line x1="438" y1="42" x2="472" y2="42" stroke="#0d9488" stroke-width="3"></line>
+            <polygon points="472,35 484,42 472,49" fill="#0d9488"></polygon>
+
+            <!-- Step 3 -->
+            <rect x="487" y="8" width="185" height="68" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"></rect>
+            <text x="580" y="37" font-size="14.5" font-weight="bold" fill="#0f766e" text-anchor="middle">3. சாதனங்களை</text>
+            <text x="580" y="59" font-size="14.5" font-weight="bold" fill="#0f766e" text-anchor="middle">இணைத்தல்</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: பாதுகாப்பு நடவடிக்கைகள் -->
+    <section class="study-card" data-sec-id="sec-safety">
+      <div class="card-header">
+        <h2 class="readable-text">பாதுகாப்பு நடவடிக்கைகள்</h2>
+        <div class="card-actions">
+          <button type="button" class="listen-sec-btn" data-target="sec-safety">🔊 இந்தப் பகுதியைக் கேள்</button>
+          <label class="check-label">
+            <input type="checkbox" class="sec-check" data-sec="sec-safety"> படித்துவிட்டேன் ✓
+          </label>
+        </div>
+      </div>
+      <div class="sec-body">
+        <ul class="clean-list">
+          <li class="readable-text">மின் சாக்கெட் அருகே கணினியை வைக்கவும்.</li>
+          <li class="readable-text">CPU-க்கு நல்ல காற்றோட்டம் இருக்க வேண்டும்.</li>
+          <li class="readable-text">பழுது பார்க்கும்போது மின்சாரத்தை நிறுத்தவும்.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 4: பிரிவு 1: முக்கிய பாகங்கள் -->
+    <section class="study-card" data-sec-id="sec-part1">
+      <div class="card-header">
+        <h2 class="readable-text">பிரிவு 1: முக்கிய பாகங்கள்</h2>
+        <div class="card-actions">
+          <button type="button" class="listen-sec-btn" data-target="sec-part1">🔊 இந்தப் பகுதியைக் கேள்</button>
+          <label class="check-label">
+            <input type="checkbox" class="sec-check" data-sec="sec-part1"> படித்துவிட்டேன் ✓
+          </label>
+        </div>
+      </div>
+      <div class="sec-body">
+        <table class="study-table">
+          <thead>
+            <tr>
+              <th scope="col" style="width:45%;" class="readable-text">பாகம்</th>
+              <th scope="col" style="width:55%;" class="readable-text">பயன்</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="readable-text"><strong>CPU (மைய செயலகம்)</strong></td>
+              <td class="readable-text">கணினியின் மூளை.</td>
+            </tr>
+            <tr>
+              <td class="readable-text"><strong>மானிட்டர் (திரையகம்)</strong></td>
+              <td class="readable-text">படம், எழுத்துகளைக் காட்டும்.</td>
+            </tr>
+            <tr>
+              <td class="readable-text"><strong>கீபோர்டு &amp; மவுஸ்</strong></td>
+              <td class="readable-text">எழுத்துகளை உள்ளிடவும் சுட்டிக்காட்டவும்.</td>
+            </tr>
+            <tr>
+              <td class="readable-text"><strong>பிரிண்டர் (அச்சுப்பொறி)</strong></td>
+              <td class="readable-text">ஆவணங்களை அச்சிட.</td>
+            </tr>
+            <tr>
+              <td class="readable-text"><strong>கேபிள்கள் (VGA / HDMI / USB / Power)</strong></td>
+              <td class="readable-text">பாகங்களை இணைக்க &amp; மின்சாரம் தர.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 5: பிரிவு 2: CPU போர்ட்கள் (PORT) -->
+    <section class="study-card" data-sec-id="sec-part2">
+      <div class="card-header">
+        <h2 class="readable-text">பிரிவு 2: CPU போர்ட்கள் (PORT)</h2>
+        <div class="card-actions">
+          <button type="button" class="listen-sec-btn" data-target="sec-part2">🔊 இந்தப் பகுதியைக் கேள்</button>
+          <label class="check-label">
+            <input type="checkbox" class="sec-check" data-sec="sec-part2"> படித்துவிட்டேன் ✓
+          </label>
+        </div>
+      </div>
+      <div class="sec-body">
+        <div class="diagram-wrap" aria-label="படம் 1.1: CPU போர்ட்களை அடையாளம் காணுதல்">
+          <div class="diagram-hint">👆 படத்தில் உள்ள எந்தப் பெயர் அல்லது போர்ட்டையும் தொட்டால் ஒலிக்கும்!</div>
+          <svg viewBox="0 0 680 212" role="group" aria-label="படம் 1.1 CPU போர்ட்கள் வரைபடம்">
+            <title>படம் 1.1 CPU போர்ட்கள்</title>
+            <!-- CPU Chassis Outline -->
+            <rect x="250" y="10" width="180" height="190" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="2.2"></rect>
+
+            <!-- SMPS Section -->
+            <rect x="260" y="17" width="160" height="45" fill="#e2e8f0" stroke="#64748b" stroke-width="1.3"></rect>
+            <!-- Power Socket -->
+            <rect x="270" y="28" width="30" height="20" fill="#1e293b"></rect>
+            <line x1="277" y1="34" x2="277" y2="41" stroke="#ffffff" stroke-width="2"></line>
+            <line x1="285" y1="31" x2="285" y2="38" stroke="#ffffff" stroke-width="2"></line>
+            <line x1="293" y1="34" x2="293" y2="41" stroke="#ffffff" stroke-width="2"></line>
+            <!-- Power Switch -->
+            <rect x="309" y="31" width="13" height="16" fill="#334155"></rect>
+            <!-- SMPS Cooling Fan -->
+            <circle cx="382" cy="39" r="18" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"></circle>
+            <circle cx="382" cy="39" r="5" fill="#475569"></circle>
+
+            <!-- Motherboard I/O Shield -->
+            <rect x="268" y="70" width="36" height="76" fill="#e2e8f0" stroke="#64748b" stroke-width="1.3"></rect>
+            <!-- PS/2 Ports -->
+            <circle cx="278" cy="79" r="4.2" fill="#16a34a" stroke="#1e293b" stroke-width="0.9"></circle>
+            <circle cx="292" cy="79" r="4.2" fill="#9333ea" stroke="#1e293b" stroke-width="0.9"></circle>
+            <!-- USB -->
+            <rect x="273" y="89" width="10" height="12" fill="#334155"></rect>
+            <!-- VGA Port -->
+            <rect x="287" y="101" width="11" height="14" fill="#2563eb"></rect>
+            <!-- Bottom USB & Ethernet -->
+            <rect x="273" y="111" width="10" height="13" fill="#334155"></rect>
+            <!-- Audio Jacks -->
+            <circle cx="277" cy="134" r="3.2" fill="#22c55e"></circle>
+            <circle cx="286" cy="134" r="3.2" fill="#3b82f6"></circle>
+            <circle cx="295" cy="134" r="3.2" fill="#ec4899"></circle>
+
+            <!-- CPU Exhaust Grid -->
+            <rect x="322" y="73" width="90" height="56" fill="none" stroke="#94a3b8" stroke-dasharray="3,3" stroke-width="1.3"></rect>
+            <circle cx="367" cy="100" r="20" fill="none" stroke="#64748b" stroke-width="1.3"></circle>
+
+            <!-- Expansion Slots -->
+            <rect x="268" y="154" width="145" height="9" fill="#cbd5e1" stroke="#64748b" stroke-width="1"></rect>
+            <rect x="268" y="168" width="145" height="9" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"></rect>
+            <rect x="268" y="181" width="145" height="9" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"></rect>
+
+            <!-- LEFT INTERACTIVE HOTSPOTS -->
+            <g class="port-hotspot" role="button" tabindex="0" data-speak="மின் இணைப்பு Power" aria-label="மின் இணைப்பு (Power)">
+              <rect class="port-hl-box" x="18" y="20" width="216" height="24" rx="5" fill="#ffe600" stroke="#1e3a8a" stroke-width="1.5" opacity="0"></rect>
+              <text x="230" y="37" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="end">மின் இணைப்பு (Power)</text>
+              <line x1="235" y1="34" x2="270" y2="37" stroke="#dc2626" stroke-width="1.8"></line>
+              <rect x="266" y="24" width="38" height="28" fill="transparent"></rect>
+            </g>
+
+            <g class="port-hotspot" role="button" tabindex="0" data-speak="PS 2 போர்ட் கீபோர்டு மற்றும் மவுஸ்" aria-label="PS/2 போர்ட் (கீபோர்டு/மவுஸ்)">
+              <rect class="port-hl-box" x="6" y="62" width="228" height="24" rx="5" fill="#ffe600" stroke="#1e3a8a" stroke-width="1.5" opacity="0"></rect>
+              <text x="230" y="79" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="end">PS/2 போர்ட் (கீபோர்டு/மவுஸ்)</text>
+              <line x1="235" y1="76" x2="274" y2="79" stroke="#dc2626" stroke-width="1.8"></line>
+              <rect x="270" y="71" width="28" height="16" fill="transparent"></rect>
+            </g>
+
+            <g class="port-hotspot" role="button" tabindex="0" data-speak="VGA போர்ட் மானிட்டர்" aria-label="VGA போர்ட் (மானிட்டர்)">
+              <rect class="port-hl-box" x="18" y="92" width="216" height="24" rx="5" fill="#ffe600" stroke="#1e3a8a" stroke-width="1.5" opacity="0"></rect>
+              <text x="230" y="108" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="end">VGA போர்ட் (மானிட்டர்)</text>
+              <line x1="235" y1="105" x2="287" y2="108" stroke="#dc2626" stroke-width="1.8"></line>
+              <rect x="284" y="98" width="18" height="20" fill="transparent"></rect>
+            </g>
+
+            <g class="port-hotspot" role="button" tabindex="0" data-speak="ஆடியோ ஜாக் ஸ்பீக்கர்" aria-label="ஆடியோ ஜாக் (ஸ்பீக்கர்)">
+              <rect class="port-hl-box" x="18" y="121" width="216" height="24" rx="5" fill="#ffe600" stroke="#1e3a8a" stroke-width="1.5" opacity="0"></rect>
+              <text x="230" y="137" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="end">ஆடியோ ஜாக் (ஸ்பீக்கர்)</text>
+              <line x1="235" y1="134" x2="274" y2="134" stroke="#dc2626" stroke-width="1.8"></line>
+              <rect x="271" y="127" width="30" height="14" fill="transparent"></rect>
+            </g>
+
+            <!-- RIGHT INTERACTIVE HOTSPOTS -->
+            <g class="port-hotspot" role="button" tabindex="0" data-speak="குளிர்விக்கும் விசிறி Fan" aria-label="குளிர்விக்கும் விசிறி (Fan)">
+              <rect class="port-hl-box" x="446" y="23" width="224" height="24" rx="5" fill="#ffe600" stroke="#1e3a8a" stroke-width="1.5" opacity="0"></rect>
+              <text x="450" y="40" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="start">குளிர்விக்கும் விசிறி (Fan)</text>
+              <line x1="400" y1="39" x2="445" y2="37" stroke="#dc2626" stroke-width="1.8"></line>
+              <circle cx="382" cy="39" r="20" fill="transparent"></circle>
+            </g>
+
+            <g class="port-hotspot" role="button" tabindex="0" data-speak="USB போர்ட்" aria-label="USB போர்ட்">
+              <rect class="port-hl-box" x="446" y="75" width="140" height="24" rx="5" fill="#ffe600" stroke="#1e3a8a" stroke-width="1.5" opacity="0"></rect>
+              <text x="450" y="92" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="start">USB போர்ட்</text>
+              <line x1="283" y1="94" x2="445" y2="89" stroke="#dc2626" stroke-width="1.8"></line>
+              <rect x="270" y="86" width="16" height="18" fill="transparent"></rect>
+            </g>
+
+            <g class="port-hotspot" role="button" tabindex="0" data-speak="ஈதர்நெட் போர்ட் இணையம்" aria-label="ஈதர்நெட் போர்ட் (இணையம்)">
+              <rect class="port-hl-box" x="446" y="106" width="224" height="24" rx="5" fill="#ffe600" stroke="#1e3a8a" stroke-width="1.5" opacity="0"></rect>
+              <text x="450" y="123" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="start">ஈதர்நெட் போர்ட் (இணையம்)</text>
+              <line x1="283" y1="118" x2="445" y2="120" stroke="#dc2626" stroke-width="1.8"></line>
+              <rect x="270" y="109" width="16" height="18" fill="transparent"></rect>
+            </g>
+
+            <g class="port-hotspot" role="button" tabindex="0" data-speak="விரிவாக்க இடங்கள் Slots" aria-label="விரிவாக்க இடங்கள் (Slots)">
+              <rect class="port-hl-box" x="446" y="155" width="224" height="24" rx="5" fill="#ffe600" stroke="#1e3a8a" stroke-width="1.5" opacity="0"></rect>
+              <text x="450" y="172" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="start">விரிவாக்க இடங்கள் (Slots)</text>
+              <line x1="413" y1="172" x2="445" y2="169" stroke="#dc2626" stroke-width="1.8"></line>
+              <rect x="266" y="152" width="150" height="40" fill="transparent"></rect>
+            </g>
+          </svg>
+          <div class="diagram-caption readable-text">படம் 1.1: CPU போர்ட்களை அடையாளம் காணுதல்</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: பிரிவு 3: சாதனங்களை இணைத்தல் -->
+    <section class="study-card" data-sec-id="sec-part3">
+      <div class="card-header">
+        <h2 class="readable-text">பிரிவு 3: சாதனங்களை இணைத்தல்</h2>
+        <div class="card-actions">
+          <button type="button" class="listen-sec-btn" data-target="sec-part3">🔊 இந்தப் பகுதியைக் கேள்</button>
+          <label class="check-label">
+            <input type="checkbox" class="sec-check" data-sec="sec-part3"> படித்துவிட்டேன் ✓
+          </label>
+        </div>
+      </div>
+      <div class="sec-body">
+        <div class="step-box readable-text">
+          <strong>1.</strong> மானிட்டர், கீபோர்டு, மவுஸ், பிரிண்டர் கேபிள்களை CPU-வில் இணைக்கவும்.
+        </div>
+        <div class="step-box readable-text" style="margin-bottom:0;">
+          <strong>2.</strong> பவர் கேபிளை இணைத்து, சுவிட்ச் ஆன் செய்து, CPU பட்டனை அழுத்தவும்.
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: முடிவுரை -->
+    <section class="study-card" data-sec-id="sec-conclusion">
+      <div class="card-header">
+        <h2 class="readable-text">முடிவுரை</h2>
+        <div class="card-actions">
+          <button type="button" class="listen-sec-btn" data-target="sec-conclusion">🔊 இந்தப் பகுதியைக் கேள்</button>
+          <label class="check-label">
+            <input type="checkbox" class="sec-check" data-sec="sec-conclusion"> படித்துவிட்டேன் ✓
+          </label>
+        </div>
+      </div>
+      <div class="sec-body">
+        <p class="readable-text" style="font-size:1.1rem; margin:0;">
+          கணினி சாதனங்களை இணைக்கும் மற்றும் துண்டிக்கும் முறை கற்றுக்கொள்ளப்பட்டது.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Bottom Pill for Tap-Any-Word Pronunciation & Tamil Syllable Breakdown -->
+  <aside id="wordPill" class="word-pill" role="region" aria-live="polite" aria-label="தேர்ந்தெடுக்கப்பட்ட வார்த்தை விவரம்">
+    <div class="pill-info">
+      <div class="pill-word" id="pillWordText">கணினி</div>
+      <div class="pill-syllables" id="pillSyllableText">எழுத்துப் பிரிப்பு: க - ணி - னி</div>
+    </div>
+    <div class="pill-actions">
+      <button type="button" id="pillRepeatBtn" class="pill-btn" aria-label="இந்த வார்த்தையை மீண்டும் கேள்">
+        🔊 மீண்டும் கேள்
+      </button>
+      <button type="button" id="pillCloseBtn" class="pill-close" aria-label="மூடு">✕</button>
+    </div>
+  </aside>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     1. TOKENIZE READABLE TEXT INTO CLICKABLE WORD SPANS
+     ========================================================= */
+  let globalWordIndex = 0;
+
+  function wrapWordsInElement(el) {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    const textNodes = [];
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue && node.nodeValue.trim().length > 0) {
+        textNodes.push(node);
+      }
+    }
+
+    textNodes.forEach((textNode) => {
+      const text = textNode.nodeValue;
+      // Split preserving whitespace so spacing stays natural
+      const parts = text.split(/(\s+)/);
+      const frag = document.createDocumentFragment();
+
+      parts.forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) {
+          frag.appendChild(document.createTextNode(part));
+        } else {
+          const span = document.createElement('span');
+          span.className = 'word-token';
+          span.dataset.idx = String(globalWordIndex++);
+          span.textContent = part;
+          span.setAttribute('role', 'button');
+          span.setAttribute('tabindex', '0');
+          frag.appendChild(span);
+        }
+      });
+
+      textNode.parentNode.replaceChild(frag, textNode);
+    });
+  }
+
+  document.querySelectorAll('.readable-text').forEach(wrapWordsInElement);
+
+  /* =========================================================
+     2. TAMIL GRAPHEME / AKSHAR SYLLABIFICATION
+     ========================================================= */
+  function splitTamilAkshars(rawWord) {
+    // Strip leading/trailing punctuation for clean display
+    const cleaned = rawWord.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+    if (!cleaned) return rawWord;
+
+    if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+      try {
+        const segmenter = new Intl.Segmenter('ta', { granularity: 'grapheme' });
+        const graphemes = Array.from(segmenter.segment(cleaned), (s) => s.segment);
+        if (graphemes.length > 0) {
+          return graphemes.join(' - ');
+        }
+      } catch (e) {
+        // Fallback below
+      }
+    }
+
+    // Unicode fallback keeping Tamil base letters + vowel signs / pulli together
+    const regex = /[\u0B80-\u0BFF][\u0B82\u0BBE-\u0BCD\u0BD7]*|[A-Za-z0-9]/g;
+    const matches = cleaned.match(regex);
+    return matches && matches.length > 0 ? matches.join(' - ') : cleaned;
+  }
+
+  /* =========================================================
+     3. WEB SPEECH API (TTS) WITH TA-IN & EN-IN VOICES
+     ========================================================= */
+  const synth = window.speechSynthesis || null;
+  let tamilVoice = null;
+  let englishInVoice = null;
+  let isReadingSequence = false;
+  let isPaused = false;
+  let wordModeHighlight = true;
+  let activeSpans = [];
+  let currentSpanPointer = 0;
+  let fallbackTimer = null;
+  let activeSectionBtn = null;
+  let lastTappedWord = '';
+
+  const btnStart = document.getElementById('btnStart');
+  const btnPauseResume = document.getElementById('btnPauseResume');
+  const btnStop = document.getElementById('btnStop');
+  const rateSelect = document.getElementById('rateSelect');
+  const voiceModeSelect = document.getElementById('voiceModeSelect');
+  const btnReadMode = document.getElementById('btnReadMode');
+  const statusText = document.getElementById('ttsStatusText');
+
+  function pickBestVoices() {
+    if (!synth) return;
+    const voices = synth.getVoices();
+    if (!voices || !voices.length) return;
+
+    tamilVoice =
+      voices.find((v) => v.lang && v.lang.toLowerCase() === 'ta-in') ||
+      voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('ta')) ||
+      null;
+
+    englishInVoice =
+      voices.find((v) => v.lang && v.lang.toLowerCase() === 'en-in') ||
+      voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en')) ||
+      voices[0] ||
+      null;
+  }
+
+  function hasTamilChars(str) {
+    return /[\u0B80-\u0BFF]/.test(str);
+  }
+
+  function hasEnglishLetters(str) {
+    return /[A-Za-z]/.test(str);
+  }
+
+  // Split mixed words like "CPU-வில்" or "CPU-க்கு" into [{ text: "CPU", lang: "en-IN" }, { text: "வில்", lang: "ta-IN" }]
+  function splitMixedTokenParts(rawWord, mode) {
+    const subParts = rawWord
+      .split(/[-–—/]+/)
+      .map((s) => s.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '').trim())
+      .filter(Boolean);
+
+    if (!subParts.length) return [];
+
+    return subParts.map((part) => {
+      let lang;
+      if (mode === 'en-IN') {
+        lang = 'en-IN';
+      } else if (mode === 'ta-IN') {
+        lang = 'ta-IN';
+      } else {
+        lang = !hasTamilChars(part) && hasEnglishLetters(part) ? 'en-IN' : 'ta-IN';
+      }
+      return { text: part, lang };
+    });
+  }
+
+  function resolveVoiceAndLang(text) {
+    const mode = voiceModeSelect ? voiceModeSelect.value : 'auto';
+    if (mode === 'en-IN') {
+      return { voice: englishInVoice || tamilVoice, lang: 'en-IN' };
+    }
+    if (mode === 'ta-IN') {
+      return { voice: tamilVoice || englishInVoice, lang: 'ta-IN' };
+    }
+    // Auto mode: use en-IN for English technical words/acronyms, ta-IN for Tamil
+    if (!hasTamilChars(text) && hasEnglishLetters(text)) {
+      return { voice: englishInVoice || tamilVoice, lang: 'en-IN' };
+    }
+    return { voice: tamilVoice || englishInVoice, lang: 'ta-IN' };
+  }
+
+  if (synth) {
+    pickBestVoices();
+    if (typeof synth.onvoiceschanged !== 'undefined') {
+      synth.onvoiceschanged = pickBestVoices;
+    }
+  }
+
+  function clearAllHighlights() {
+    document.querySelectorAll('.word-token.speaking-active').forEach((el) => {
+      el.classList.remove('speaking-active');
+    });
+    document.querySelectorAll('.port-hotspot.port-active').forEach((el) => {
+      el.classList.remove('port-active');
+    });
+    if (activeSectionBtn) {
+      activeSectionBtn.classList.remove('playing-now');
+      activeSectionBtn.textContent = '🔊 இந்தப் பகுதியைக் கேள்';
+      activeSectionBtn = null;
+    }
+  }
+
+  function clearFallbackTimer() {
+    if (fallbackTimer) {
+      clearInterval(fallbackTimer);
+      fallbackTimer = null;
+    }
+  }
+
+  function highlightSpanAt(index) {
+    if (!wordModeHighlight) return;
+    document.querySelectorAll('.word-token.speaking-active').forEach((el) => {
+      el.classList.remove('speaking-active');
+    });
+    const span = activeSpans[index];
+    if (span) {
+      span.classList.add('speaking-active');
+      span.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  function updateControlsState() {
+    btnPauseResume.disabled = !isReadingSequence;
+    btnStop.disabled = !isReadingSequence;
+    btnPauseResume.textContent = isPaused ? '▶ தொடர்' : '⏸ இடைநிறுத்து';
+  }
+
+  function stopReading() {
+    isReadingSequence = false;
+    isPaused = false;
+    clearFallbackTimer();
+    if (synth) {
+      try {
+        synth.cancel();
+      } catch (e) {}
+    }
+    clearAllHighlights();
+    updateControlsState();
+    statusText.textContent = '⏹ வாசிப்பு நிறுத்தப்பட்டது.';
+  }
+
+  function startReadingSpans(spanList, sectionBtn) {
+    if (!synth) {
+      statusText.textContent = '⚠️ இந்த உலாவியில் ஒலி வாசிப்பு (TTS) ஆதரவு இல்லை.';
+      return;
+    }
+
+    stopReading();
+
+    activeSpans = Array.from(spanList);
+    if (!activeSpans.length) return;
+
+    isReadingSequence = true;
+    isPaused = false;
+    currentSpanPointer = 0;
+
+    if (sectionBtn) {
+      activeSectionBtn = sectionBtn;
+      activeSectionBtn.classList.add('playing-now');
+      activeSectionBtn.textContent = '🔊 வாசிக்கிறது...';
+    }
+
+    updateControlsState();
+    statusText.textContent = '🔊 வாசிக்கிறது... நிறுத்த ⏹ பொத்தானை அழுத்தவும்.';
+
+    const rate = parseFloat(rateSelect.value) || 0.75;
+    const mode = voiceModeSelect ? voiceModeSelect.value : 'auto';
+
+    // Group sub-parts by language (ta-IN vs en-IN), splitting mixed words like "CPU-வில்" properly
+    const chunks = [];
+    activeSpans.forEach((sp, i) => {
+      const rawWord = sp.textContent.trim();
+      const parts = splitMixedTokenParts(rawWord, mode);
+      if (!parts.length) return;
+
+      parts.forEach((p) => {
+        const lastChunk = chunks[chunks.length - 1];
+        if (lastChunk && lastChunk.lang === p.lang) {
+          lastChunk.items.push({ word: p.text, idx: i });
+        } else {
+          chunks.push({ lang: p.lang, items: [{ word: p.text, idx: i }] });
+        }
+      });
+    });
+
+    let chunkIdx = 0;
+
+    function speakNextChunk() {
+      if (!isReadingSequence) return;
+      if (chunkIdx >= chunks.length) {
+        stopReading();
+        statusText.textContent = '✅ வாசிப்பு முடிந்தது.';
+        return;
+      }
+
+      const chunk = chunks[chunkIdx];
+      const charOffsets = [];
+      let fullText = '';
+      chunk.items.forEach((item) => {
+        charOffsets.push({ start: fullText.length, end: fullText.length + item.word.length, idx: item.idx });
+        fullText += item.word + ' ';
+      });
+
+      const utterance = new SpeechSynthesisUtterance(fullText.trim());
+      if (chunk.lang === 'en-IN') {
+        if (englishInVoice) utterance.voice = englishInVoice;
+        utterance.lang = 'en-IN';
+      } else {
+        if (tamilVoice) utterance.voice = tamilVoice;
+        utterance.lang = 'ta-IN';
+      }
+      utterance.rate = rate;
+
+      let localPointer = 0;
+      let boundaryFired = false;
+      currentSpanPointer = chunk.items[0].idx;
+      highlightSpanAt(currentSpanPointer);
+
+      clearFallbackTimer();
+      const avgMsPerWord = Math.round(520 / rate);
+      fallbackTimer = setInterval(() => {
+        if (!isReadingSequence || isPaused || boundaryFired) return;
+        localPointer++;
+        if (localPointer < chunk.items.length) {
+          currentSpanPointer = chunk.items[localPointer].idx;
+          highlightSpanAt(currentSpanPointer);
+        } else {
+          clearFallbackTimer();
+        }
+      }, avgMsPerWord);
+
+      utterance.onboundary = function (event) {
+        if (!isReadingSequence || isPaused) return;
+        if (typeof event.charIndex === 'number') {
+          boundaryFired = true;
+          clearFallbackTimer();
+          const found = charOffsets.find(
+            (item) => event.charIndex >= item.start && event.charIndex <= item.end + 1
+          );
+          if (found) {
+            currentSpanPointer = found.idx;
+            highlightSpanAt(currentSpanPointer);
+          }
+        }
+      };
+
+      utterance.onend = function () {
+        clearFallbackTimer();
+        if (!isReadingSequence) return;
+        chunkIdx++;
+        speakNextChunk();
+      };
+
+      utterance.onerror = function () {
+        clearFallbackTimer();
+        stopReading();
+        statusText.textContent = '⚠️ ஒலி வாசிப்பில் சிறிய பிழை. மீண்டும் முயற்சிக்கவும்.';
+      };
+
+      try {
+        synth.speak(utterance);
+      } catch (e) {
+        stopReading();
+      }
+    }
+
+    speakNextChunk();
+  }
+
+  /* =========================================================
+     4. TAP-ANY-WORD PRONUNCIATION & FLOATING PILL
+     ========================================================= */
+  const wordPill = document.getElementById('wordPill');
+  const pillWordText = document.getElementById('pillWordText');
+  const pillSyllableText = document.getElementById('pillSyllableText');
+  const pillRepeatBtn = document.getElementById('pillRepeatBtn');
+  const pillCloseBtn = document.getElementById('pillCloseBtn');
+
+  function speakMixedPhrase(phraseText, rate) {
+    if (!synth || !phraseText) return;
+    const mode = voiceModeSelect ? voiceModeSelect.value : 'auto';
+    if (mode === 'ta-IN' || mode === 'en-IN') {
+      const { voice, lang } = resolveVoiceAndLang(phraseText);
+      const cleanPhrase = phraseText.replace(/[-–—/]+/g, ' ').trim();
+      const u = new SpeechSynthesisUtterance(cleanPhrase);
+      if (voice) u.voice = voice;
+      u.lang = lang;
+      u.rate = rate;
+      try { synth.speak(u); } catch (e) {}
+      return;
+    }
+
+    // Split phrase and hyphenated mixed words (like "CPU-வில்") into native en-IN and ta-IN segments
+    const tokens = phraseText.split(/\s+/).filter(Boolean);
+    const segments = [];
+    tokens.forEach((tok) => {
+      const parts = splitMixedTokenParts(tok, mode);
+      parts.forEach((p) => {
+        const last = segments[segments.length - 1];
+        if (last && last.lang === p.lang) {
+          last.text += ' ' + p.text;
+        } else {
+          segments.push({ lang: p.lang, text: p.text });
+        }
+      });
+    });
+
+    segments.forEach((seg) => {
+      const u = new SpeechSynthesisUtterance(seg.text);
+      if (seg.lang === 'en-IN') {
+        if (englishInVoice) u.voice = englishInVoice;
+        u.lang = 'en-IN';
+      } else {
+        if (tamilVoice) u.voice = tamilVoice;
+        u.lang = 'ta-IN';
+      }
+      u.rate = rate;
+      try { synth.speak(u); } catch (e) {}
+    });
+  }
+
+  function speakSingleWord(wordStr, spanEl) {
+    if (!wordStr) return;
+    lastTappedWord = wordStr;
+
+    document.querySelectorAll('.word-token.tapped-word').forEach((el) => {
+      el.classList.remove('tapped-word');
+    });
+    if (spanEl) {
+      spanEl.classList.add('tapped-word');
+    }
+
+    const cleanDisplay = wordStr.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '') || wordStr;
+    const isEnglishOnly = !hasTamilChars(cleanDisplay) && hasEnglishLetters(cleanDisplay);
+    pillWordText.textContent = cleanDisplay;
+    pillSyllableText.textContent = isEnglishOnly
+      ? 'English (en-IN): ' + cleanDisplay.split('').join(' - ')
+      : 'எழுத்துப் பிரிப்பு: ' + splitTamilAkshars(cleanDisplay);
+    wordPill.classList.add('visible');
+
+    if (!synth) return;
+    stopReading();
+
+    const rate = Math.min(parseFloat(rateSelect.value) || 0.75, 0.85);
+    speakMixedPhrase(cleanDisplay, rate);
+  }
+
+  document.getElementById('mainContent').addEventListener('click', (e) => {
+    const token = e.target.closest('.word-token');
+    if (token) {
+      speakSingleWord(token.textContent, token);
+      return;
+    }
+    const hotspot = e.target.closest('.port-hotspot');
+    if (hotspot) {
+      activatePortHotspot(hotspot);
+    }
+  });
+
+  document.getElementById('mainContent').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      const token = e.target.closest('.word-token');
+      if (token) {
+        e.preventDefault();
+        speakSingleWord(token.textContent, token);
+        return;
+      }
+      const hotspot = e.target.closest('.port-hotspot');
+      if (hotspot) {
+        e.preventDefault();
+        activatePortHotspot(hotspot);
+      }
+    }
+  });
+
+  function activatePortHotspot(hotspotEl) {
+    const labelText = hotspotEl.getAttribute('aria-label') || hotspotEl.dataset.speak || '';
+    const speakText = hotspotEl.dataset.speak || labelText;
+    if (!speakText) return;
+
+    stopReading();
+    hotspotEl.classList.add('port-active');
+
+    lastTappedWord = speakText;
+    pillWordText.textContent = labelText;
+    pillSyllableText.textContent = 'CPU போர்ட்: ' + splitTamilAkshars(labelText.split('(')[0].trim());
+    wordPill.classList.add('visible');
+    statusText.textContent = '🔊 ' + labelText;
+
+    if (!synth) return;
+    const rate = Math.min(parseFloat(rateSelect.value) || 0.75, 0.85);
+    speakMixedPhrase(speakText, rate);
+  }
+
+  pillRepeatBtn.addEventListener('click', () => {
+    if (lastTappedWord) {
+      speakSingleWord(lastTappedWord, null);
+    }
+  });
+
+  pillCloseBtn.addEventListener('click', () => {
+    wordPill.classList.remove('visible');
+    document.querySelectorAll('.word-token.tapped-word').forEach((el) => {
+      el.classList.remove('tapped-word');
+    });
+    document.querySelectorAll('.port-hotspot.port-active').forEach((el) => {
+      el.classList.remove('port-active');
+    });
+  });
+
+  /* =========================================================
+     5. TOP CONTROL BAR & SECTION LISTEN BUTTONS
+     ========================================================= */
+  btnStart.addEventListener('click', () => {
+    const scope = document.body.classList.contains('focus-mode-on')
+      ? document.querySelector('.study-card.focus-visible') || document.getElementById('mainContent')
+      : document.getElementById('mainContent');
+    const spans = scope.querySelectorAll('.word-token');
+    startReadingSpans(spans, null);
+  });
+
+  btnPauseResume.addEventListener('click', () => {
+    if (!synth || !isReadingSequence) return;
+    if (!isPaused) {
+      try {
+        synth.pause();
+        isPaused = true;
+        updateControlsState();
+        statusText.textContent = '⏸ வாசிப்பு இடைநிறுத்தப்பட்டுள்ளது.';
+      } catch (e) {}
+    } else {
+      try {
+        synth.resume();
+        isPaused = false;
+        updateControlsState();
+        statusText.textContent = '🔊 வாசிப்பு தொடர்கிறது...';
+      } catch (e) {}
+    }
+  });
+
+  btnStop.addEventListener('click', stopReading);
+
+  btnReadMode.addEventListener('click', () => {
+    wordModeHighlight = !wordModeHighlight;
+    btnReadMode.classList.toggle('active-toggle', wordModeHighlight);
+    btnReadMode.setAttribute('aria-pressed', String(wordModeHighlight));
+    btnReadMode.textContent = wordModeHighlight ? '🔦 சொல் வாரியாக' : '📄 சாதாரண வாசிப்பு';
+    if (!wordModeHighlight) {
+      document.querySelectorAll('.word-token.speaking-active').forEach((el) => {
+        el.classList.remove('speaking-active');
+      });
+    }
+  });
+
+  document.querySelectorAll('.listen-sec-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.target;
+      const section = document.querySelector(`.study-card[data-sec-id="${targetId}"]`);
+      if (!section) return;
+      const spans = section.querySelectorAll('.word-token');
+      startReadingSpans(spans, btn);
+    });
+  });
+
+  /* =========================================================
+     6. FOCUS MODE, FONT SCALING & HIGH CONTRAST
+     ========================================================= */
+  const studyCards = Array.from(document.querySelectorAll('.study-card'));
+  const btnFocusMode = document.getElementById('btnFocusMode');
+  const btnPrevSec = document.getElementById('btnPrevSec');
+  const btnNextSec = document.getElementById('btnNextSec');
+  const focusIndicator = document.getElementById('focusIndicator');
+  let focusIndex = 0;
+
+  function updateFocusCard() {
+    studyCards.forEach((card, idx) => {
+      card.classList.toggle('focus-visible', idx === focusIndex);
+    });
+    focusIndicator.textContent = `பகுதி ${focusIndex + 1} / ${studyCards.length}`;
+    btnPrevSec.disabled = focusIndex === 0;
+    btnNextSec.disabled = focusIndex === studyCards.length - 1;
+  }
+
+  btnFocusMode.addEventListener('click', () => {
+    stopReading();
+    const isOn = document.body.classList.toggle('focus-mode-on');
+    btnFocusMode.classList.toggle('active-toggle', isOn);
+    btnFocusMode.setAttribute('aria-pressed', String(isOn));
+    if (isOn) {
+      focusIndex = 0;
+      updateFocusCard();
+    }
+  });
+
+  btnPrevSec.addEventListener('click', () => {
+    if (focusIndex > 0) {
+      stopReading();
+      focusIndex--;
+      updateFocusCard();
+    }
+  });
+
+  btnNextSec.addEventListener('click', () => {
+    if (focusIndex < studyCards.length - 1) {
+      stopReading();
+      focusIndex++;
+      updateFocusCard();
+    }
+  });
+
+  let currentFontSize = 18;
+  function applyFontSize(size) {
+    currentFontSize = Math.max(14, Math.min(28, size));
+    document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
+  }
+
+  document.getElementById('btnFontDec').addEventListener('click', () => applyFontSize(currentFontSize - 2));
+  document.getElementById('btnFontReset').addEventListener('click', () => applyFontSize(18));
+  document.getElementById('btnFontInc').addEventListener('click', () => applyFontSize(currentFontSize + 2));
+
+  const btnContrast = document.getElementById('btnContrast');
+  btnContrast.addEventListener('click', () => {
+    const isHC = document.documentElement.classList.toggle('high-contrast');
+    btnContrast.classList.toggle('active-toggle', isHC);
+    btnContrast.setAttribute('aria-pressed', String(isHC));
+  });
+
+  /* =========================================================
+     7. PROGRESS TRACKER (CHECKBOXES + LOCALSTORAGE)
+     ========================================================= */
+  const STORAGE_KEY = 'tamil_comp_conn_progress_v2';
+  const checkboxes = Array.from(document.querySelectorAll('.sec-check'));
+  const progressLabel = document.getElementById('progressLabel');
+  const progressFill = document.getElementById('progressFill');
+
+  function updateProgressUI() {
+    const total = checkboxes.length;
+    let done = 0;
+    const savedState = {};
+
+    checkboxes.forEach((cb) => {
+      const secId = cb.dataset.sec;
+      const card = document.querySelector(`.study-card[data-sec-id="${secId}"]`);
+      const label = cb.closest('.check-label');
+      savedState[secId] = cb.checked;
+
+      if (cb.checked) {
+        done++;
+        if (card) card.classList.add('completed-card');
+        if (label) label.classList.add('is-checked');
+      } else {
+        if (card) card.classList.remove('completed-card');
+        if (label) label.classList.remove('is-checked');
+      }
+    });
+
+    progressLabel.textContent = `முன்னேற்றம்: ${done}/${total}`;
+    progressFill.style.width = total > 0 ? Math.round((done / total) * 100) + '%' : '0%';
+
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState));
+    } catch (e) {}
+  }
+
+  function loadProgress() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        checkboxes.forEach((cb) => {
+          if (parsed && typeof parsed[cb.dataset.sec] === 'boolean') {
+            cb.checked = parsed[cb.dataset.sec];
+          }
+        });
+      }
+    } catch (e) {}
+    updateProgressUI();
+  }
+
+  checkboxes.forEach((cb) => {
+    cb.addEventListener('change', updateProgressUI);
+  });
+
+  loadProgress();
+})();
+</script>
+</body>
+</html>
