@@ -360,11 +360,7 @@
         </div>
       </section>
 
-      <!-- VIEW 2: SUBJECT UNITS DRILL-DOWN VIEW -->
-      
-        <div id="subject-units-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
-      </section>
-
+  
       <!-- VIEW 3: DEDICATED ATTEMPT HISTORY & PROGRESS CHART VIEW -->
       <section id="history-view" class="hidden space-y-4">
         <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
@@ -3372,7 +3368,6 @@
       const mobileThumbBar = document.getElementById('mobile-bottom-bar');
 
       const dashEl = document.getElementById('dashboard-view');
-      const subjUnitsEl = document.getElementById('subject-units-view');
       const histEl = document.getElementById('history-view');
       const profEl = document.getElementById('profile-view');
       const pracEl = document.getElementById('practice-view');
@@ -3680,8 +3675,7 @@
         renderAll();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
-
-      const handleUnitCardClick = e => {
+const handleUnitCardClick = e => {
         const startBtn = e.target.closest('[data-dash-start]');
         if (startBtn) {
           openPracticeForLesson(startBtn.getAttribute('data-dash-start'));
@@ -3702,10 +3696,9 @@
         }
       };
       document.getElementById('subject-courses-grid').addEventListener('click', handleUnitCardClick);
-      document.getElementById('subject-units-grid').addEventListener('click', handleUnitCardClick);
       document.getElementById('search-results-grid').addEventListener('click', handleUnitCardClick);
-
-      document.getElementById('dashboard-multi-btn').addEventListener('click', openMultiLessonModal);
+      
+        document.getElementById('dashboard-multi-btn').addEventListener('click', openMultiLessonModal);
 
       document.getElementById('ql-recent-btn').addEventListener('click', () => {
         const lid = state.selectedLessonIds[0] || LESSONS_CATALOG[0].id;
