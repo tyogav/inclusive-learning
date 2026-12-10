@@ -2886,6 +2886,10 @@
             ? matches.map(renderLessonCardHtml).join('')
             : `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs text-slate-500">பொருந்தும் அலகுகள் இல்லை. வேறு சொல்லைத் தேடவும்.</div>`;
         return;
+        const gridEl = document.getElementById('subject-courses-grid');
+if (gridEl) {
+  gridEl.innerHTML = LESSONS_CATALOG.map(renderLessonCardHtml).join('');
+}
       }
 
       clearBtn.classList.add('hidden');
