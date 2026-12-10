@@ -163,7 +163,6 @@
       #mobile-bottom-bar,
       #study-toolbar-actions,
       #dashboard-view,
-      #subject-units-view,
       #history-view,
       #profile-view,
       #practice-view,
@@ -360,7 +359,6 @@
         </div>
       </section>
 
-  
       <!-- VIEW 3: DEDICATED ATTEMPT HISTORY & PROGRESS CHART VIEW -->
       <section id="history-view" class="hidden space-y-4">
         <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
@@ -380,7 +378,6 @@
       </section>
 
       <!-- VIEW 4: PROFILE & SETTINGS VIEW -->
-   <!-- VIEW 4: PROFILE & SETTINGS VIEW -->
       <section id="profile-view" class="hidden max-w-xl mx-auto space-y-4">
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
           <h2 class="text-base font-bold text-slate-900">⚙️ மாணவர் விவரம் & அமைப்புகள்</h2>
@@ -645,12 +642,11 @@
 
   <script>
     /**
-     * Class 11 Accountancy (Tamil Medium) Question Bank
-     * Derived from "11th-Accountancy-TM-One-Mark-Question-Paper-Tamil-Medium-PDF-Download.pdf"
-     * 14 Units | 120 One-Mark Questions
+- Class 11 Accountancy (Tamil Medium) Question Bank
+- Derived from "11th-Accountancy-TM-One-Mark-Question-Paper-Tamil-Medium-PDF-Download.pdf"
+- 14 Units | 116 One-Mark Questions
      */
     const LESSONS_CATALOG = [
-      // ===================== அலகு 1: கணக்கியல் அறிமுகம் (5 வினாக்கள்) =====================
       {
         id: 'c11-acc-1',
         subject: 'அடிப்படைக் கணக்கியல்',
@@ -719,8 +715,6 @@
           }
         ]
       },
-
-      // ===================== அலகு 2: கணக்கியலின் கருத்துக் கட்டமைப்பு (5 வினாக்கள்) =====================
       {
         id: 'c11-acc-2',
         subject: 'அடிப்படைக் கணக்கியல்',
@@ -794,8 +788,6 @@
           }
         ]
       },
-
-      // ===================== அலகு 3: முதன்மைப் பதிவேடுகள் (10 வினாக்கள்) =====================
       {
         id: 'c11-acc-3',
         subject: 'அடிப்படைக் கணக்கியல்',
@@ -934,8 +926,6 @@
           }
         ]
       },
-
-      // ===================== அலகு 4: பேரேடு (6 வினாக்கள்) =====================
       {
         id: 'c11-acc-4',
         subject: 'பேரேடு & இருப்பாய்வு',
@@ -1015,8 +1005,6 @@
           }
         ]
       },
-
-      // ===================== அலகு 5: இருப்பாய்வு (10 வினாக்கள்) =====================
       {
         id: 'c11-acc-5',
         subject: 'பேரேடு & இருப்பாய்வு',
@@ -1150,8 +1138,6 @@
           }
         ]
       },
-
-      // ===================== அலகு 6: துணை ஏடுகள் – I (10 வினாக்கள்) =====================
       {
         id: 'c11-acc-6',
         subject: 'துணை ஏடுகள் & வங்கிச் சரிகட்டல்',
@@ -1300,8 +1286,6 @@
           }
         ]
       },
-
-      // ===================== அலகு 7: துணை ஏடுகள் – II (10 வினாக்கள்) =====================
       {
         id: 'c11-acc-7',
         subject: 'துணை ஏடுகள் & வங்கிச் சரிகட்டல்',
@@ -1440,8 +1424,6 @@
           }
         ]
       },
-
-      // ===================== அலகு 8: வங்கிச் சரிகட்டும் பட்டியல் (10 வினாக்கள்) =====================
       {
         id: 'c11-acc-8',
         subject: 'துணை ஏடுகள் & வங்கிச் சரிகட்டல்',
@@ -1595,8 +1577,6 @@
           }
         ]
       },
-
-      // ===================== அலகு 9: பிழைத் திருத்தம் (10 வினாக்கள்) =====================
       {
         id: 'c11-acc-9',
         subject: 'பிழை திருத்தம் & தேய்மானம்',
@@ -1730,8 +1710,6 @@
           }
         ]
       },
-
-      // ===================== அலகு 10: தேய்மானக் கணக்கியல் (10 வினாக்கள்) =====================
       {
         id: 'c11-acc-10',
         subject: 'பிழை திருத்தம் & தேய்மானம்',
@@ -1865,8 +1843,6 @@
           }
         ]
       },
-
-      // ===================== அலகு 11: முதலின மற்றும் வருவாயின நடவடிக்கைகள் (6 வினாக்கள்) =====================
       {
         id: 'c11-acc-11',
         subject: 'இறுதிக் கணக்குகள் & கணினி கணக்கியல்',
@@ -1946,8 +1922,6 @@
           }
         ]
       },
-
-      // ===================== அலகு 12: தனிவணிகரின் இறுதிக்கணக்குகள் – I (10 வினாக்கள்) =====================
       {
         id: 'c11-acc-12',
         subject: 'இறுதிக் கணக்குகள் & கணினி கணக்கியல்',
@@ -2076,8 +2050,6 @@
           }
         ]
       },
-
-      // ===================== அலகு 13: தனியாள் வணிகரின் இறுதிக்கணக்குகள் – II (5 வினாக்கள்) =====================
       {
         id: 'c11-acc-13',
         subject: 'இறுதிக் கணக்குகள் & கணினி கணக்கியல்',
@@ -2166,8 +2138,6 @@
           }
         ]
       },
-
-      // ===================== அலகு 14: கணினிமயக் கணக்கியல் (9 வினாக்கள்) =====================
       {
         id: 'c11-acc-14',
         subject: 'இறுதிக் கணக்குகள் & கணினி கணக்கியல்',
@@ -2412,7 +2382,7 @@
       return `${selected.length} அலகுகள் (அலகு ${selected.map(l => l.unitNumber).join(', ')})`;
     }
 
-   let cachedTamilVoice = null;
+    let cachedTamilVoice = null;
     function resolveTamilVoice() {
       if (!('speechSynthesis' in window)) return null;
       const voices = window.speechSynthesis.getVoices() || [];
@@ -2545,7 +2515,6 @@
       return pool;
     }
 
-    // Fixed option order, same as the Class 10 app
     function getShuffledMcqOptions(q) {
       return q.options.map((text, origIdx) => ({ text, isCorrect: origIdx === q.answerIndex }));
     }
@@ -2720,7 +2689,7 @@
       }).join('');
     }
 
-  function populateSectionSelect() {
+    function populateSectionSelect() {
       const selectEl = document.getElementById('section-select');
       const selectedLessons = getSelectedLessons();
       const allQs = selectedLessons.flatMap(l => l.questions);
@@ -2886,10 +2855,6 @@
             ? matches.map(renderLessonCardHtml).join('')
             : `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs text-slate-500">பொருந்தும் அலகுகள் இல்லை. வேறு சொல்லைத் தேடவும்.</div>`;
         return;
-        const gridEl = document.getElementById('subject-courses-grid');
-if (gridEl) {
-  gridEl.innerHTML = LESSONS_CATALOG.map(renderLessonCardHtml).join('');
-}
       }
 
       clearBtn.classList.add('hidden');
@@ -2897,11 +2862,9 @@ if (gridEl) {
       homeCols.classList.remove('hidden');
 
       const gridEl = document.getElementById('subject-courses-grid');
-      gridEl.innerHTML = LESSONS_CATALOG.map(renderLessonCardHtml).join('');
-    }
-
-    function renderSubjectUnitsView() {
-      document.getElementById('subject-units-grid').innerHTML = LESSONS_CATALOG.map(renderLessonCardHtml).join('');
+      if (gridEl) {
+        gridEl.innerHTML = LESSONS_CATALOG.map(renderLessonCardHtml).join('');
+      }
     }
 
     function getShuffledRightItems(q) {
@@ -3089,7 +3052,7 @@ if (gridEl) {
       } else if (q.type === 'fill') {
         const currentTyped = ansState ? ansState.typedValue : '';
         const locked = Boolean(ansState);
-       if (!state.shuffledOptionsCache[q.id]) {
+        if (!state.shuffledOptionsCache[q.id]) {
           state.shuffledOptionsCache[q.id] = shuffleArray(q.wordBank || []);
         }
         const bankChips = state.shuffledOptionsCache[q.id];
@@ -3377,11 +3340,12 @@ if (gridEl) {
       const pracEl = document.getElementById('practice-view');
       const studyEl = document.getElementById('study-sheet-view');
 
-      [dashEl, subjUnitsEl, histEl, profEl, pracEl, studyEl].forEach(el => el.classList.add('hidden'));
+      [dashEl, histEl, profEl, pracEl, studyEl].forEach(el => {
+        if (el) el.classList.add('hidden');
+      });
 
       const titleMap = {
         courses: '11-ஆம் வகுப்பு கணக்குப் பதிவியல்',
-        'subject-units': '11-ஆம் வகுப்பு கணக்குப் பதிவியல் • அனைத்து அலகுகள்',
         history: 'முயற்சிப் பதிவு (History)',
         profile: 'மாணவர் அமைப்புகள்',
         practice: 'பயிற்சித் தேர்வு (Practice)',
@@ -3399,8 +3363,6 @@ if (gridEl) {
       if (state.viewMode === 'courses') {
         dashEl.classList.remove('hidden');
         document.getElementById('top-progress-bar').style.width = '0%';
-      } else if (state.viewMode === 'subject-units') {
-        subjUnitsEl.classList.remove('hidden');
       } else if (state.viewMode === 'history') {
         histEl.classList.remove('hidden');
       } else if (state.viewMode === 'profile') {
@@ -3411,8 +3373,7 @@ if (gridEl) {
         studyEl.classList.remove('hidden');
       }
 
-      const activeNavTab =
-        state.viewMode === 'subject-units' ? 'courses' : state.viewMode === 'practice' ? 'courses' : state.viewMode;
+      const activeNavTab = state.viewMode === 'practice' ? 'courses' : state.viewMode;
 
       document.querySelectorAll('.lms-nav-item').forEach(btn => {
         const isAct = btn.getAttribute('data-lms-nav') === activeNavTab;
@@ -3445,8 +3406,6 @@ if (gridEl) {
 
       if (state.viewMode === 'courses') {
         renderCoursesDashboard();
-      } else if (state.viewMode === 'subject-units') {
-        renderSubjectUnitsView();
       } else if (state.viewMode === 'history') {
         renderProgressChartAndLog();
       } else if (state.viewMode === 'practice') {
@@ -3668,18 +3627,7 @@ if (gridEl) {
         renderAll();
       });
 
-      document.getElementById('back-to-courses-btn').addEventListener('click', () => {
-        state.viewMode = 'courses';
-        renderAll();
-      });
-
-      document.getElementById('subject-study-all-btn').addEventListener('click', () => {
-        state.selectedLessonIds = LESSONS_CATALOG.map(u => u.id);
-        state.viewMode = 'study';
-        renderAll();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-const handleUnitCardClick = e => {
+      const handleUnitCardClick = e => {
         const startBtn = e.target.closest('[data-dash-start]');
         if (startBtn) {
           openPracticeForLesson(startBtn.getAttribute('data-dash-start'));
@@ -3701,8 +3649,8 @@ const handleUnitCardClick = e => {
       };
       document.getElementById('subject-courses-grid').addEventListener('click', handleUnitCardClick);
       document.getElementById('search-results-grid').addEventListener('click', handleUnitCardClick);
-      
-        document.getElementById('dashboard-multi-btn').addEventListener('click', openMultiLessonModal);
+
+      document.getElementById('dashboard-multi-btn').addEventListener('click', openMultiLessonModal);
 
       document.getElementById('ql-recent-btn').addEventListener('click', () => {
         const lid = state.selectedLessonIds[0] || LESSONS_CATALOG[0].id;
@@ -4212,7 +4160,6 @@ const handleUnitCardClick = e => {
       });
     }
 
-    // Export hooks for automated Jest & E2E testing
     window.__APP_TEST_API__ = {
       LESSONS_CATALOG,
       state,
