@@ -74,6 +74,21 @@
       border-color: #059669 !important;
       color: #d1fae5 !important;
     }
+    html.dark .hover\:bg-slate-50:hover,
+    html.dark .hover\:bg-slate-100:hover,
+    html.dark .hover\:bg-slate-200:hover {
+      background-color: #334155 !important;
+      color: #f8fafc !important;
+    }
+    html.dark .hover\:bg-teal-50:hover,
+    html.dark .hover\:bg-teal-50\/40:hover {
+      background-color: rgba(19, 78, 74, 0.55) !important;
+    }
+    html.dark .ta-word:hover,
+    html.dark .ta-word.active-word {
+      background-color: #115e59;
+      color: #ccfbf1;
+    }
     html.dark .bg-rose-50 {
       background-color: rgba(136, 19, 55, 0.35) !important;
       border-color: #e11d48 !important;
@@ -346,23 +361,7 @@
       </section>
 
       <!-- VIEW 2: SUBJECT UNITS DRILL-DOWN VIEW -->
-      <section id="subject-units-view" class="hidden space-y-4">
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <button id="back-to-courses-btn" type="button" class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition">
-              ← பின்செல்க
-            </button>
-            <div>
-              <h2 id="subject-units-title" class="text-base sm:text-lg font-bold text-slate-900">கணக்குப் பதிவியல்</h2>
-              <p id="subject-units-subtitle" class="text-xs text-slate-500">அலகுகளைத் தேர்ந்தெடுத்துப் பயிற்சி செய்யவும்</p>
-            </div>
-          </div>
-
-          <button id="subject-study-all-btn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
-            📖 இப்பிரிவின் படிப்புத் தாள்
-          </button>
-        </div>
-
+      
         <div id="subject-units-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
       </section>
 
@@ -385,6 +384,7 @@
       </section>
 
       <!-- VIEW 4: PROFILE & SETTINGS VIEW -->
+   <!-- VIEW 4: PROFILE & SETTINGS VIEW -->
       <section id="profile-view" class="hidden max-w-xl mx-auto space-y-4">
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
           <h2 class="text-base font-bold text-slate-900">⚙️ மாணவர் விவரம் & அமைப்புகள்</h2>
@@ -426,6 +426,22 @@
               <button type="button" data-set-font="normal" class="font-choice-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-teal-600 bg-teal-50 text-teal-900">அ (சாதாரணம்)</button>
               <button type="button" data-set-font="large" class="font-choice-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700">அ+ (பெரியது)</button>
               <button type="button" data-set-font="xlarge" class="font-choice-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700">அ++ (மிகப் பெரியது)</button>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-bold text-slate-800">கற்றல் பதிவு காப்பு (Backup & Restore)</div>
+              <div class="text-xs text-slate-500">மதிப்பெண் பதிவுகளைக் கோப்பாகச் சேமிக்கவும் / மீட்டெடுக்கவும்</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="export-progress-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition">
+                ⬇️ ஏற்றுமதி (JSON)
+              </button>
+              <label class="px-3 py-2 rounded-xl text-xs font-bold bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 cursor-pointer transition">
+                ⬆️ இறக்குமதி
+                <input id="import-progress-input" type="file" accept="application/json,.json" class="hidden" />
+              </label>
             </div>
           </div>
         </div>
@@ -2400,6 +2416,18 @@
       return `${selected.length} அலகுகள் (அலகு ${selected.map(l => l.unitNumber).join(', ')})`;
     }
 
+   let cachedTamilVoice = null;
+    function resolveTamilVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      cachedTamilVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('ta')) || null;
+      return cachedTamilVoice;
+    }
+    if ('speechSynthesis' in window) {
+      resolveTamilVoice();
+      window.speechSynthesis.onvoiceschanged = resolveTamilVoice;
+    }
+
     function speakTamil(text, rate = 0.95) {
       if (state.isMuted || !('speechSynthesis' in window) || !text) return;
       try {
@@ -2413,8 +2441,7 @@
         const utter = new SpeechSynthesisUtterance(sanitizedText);
         utter.lang = 'ta-IN';
         utter.rate = rate;
-        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-        const taVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('ta'));
+        const taVoice = cachedTamilVoice || resolveTamilVoice();
         if (taVoice) utter.voice = taVoice;
         window.speechSynthesis.speak(utter);
       } catch (e) {}
@@ -2697,12 +2724,14 @@
       }).join('');
     }
 
-    function populateSectionSelect() {
+  function populateSectionSelect() {
       const selectEl = document.getElementById('section-select');
       const selectedLessons = getSelectedLessons();
       const allQs = selectedLessons.flatMap(l => l.questions);
+      const uniqueSections = new Set(allQs.map(q => q.sectionKey));
 
       selectEl.innerHTML = `<option value="ALL" ${state.sectionFilter === 'ALL' ? 'selected' : ''}>அனைத்து வினாக்களும் (${allQs.length})</option>`;
+      selectEl.parentElement.classList.toggle('hidden', uniqueSections.size <= 1);
     }
 
     function renderProgressChartAndLog() {
@@ -3060,7 +3089,10 @@
       } else if (q.type === 'fill') {
         const currentTyped = ansState ? ansState.typedValue : '';
         const locked = Boolean(ansState);
-        const bankChips = shuffleArray(q.wordBank || []);
+       if (!state.shuffledOptionsCache[q.id]) {
+          state.shuffledOptionsCache[q.id] = shuffleArray(q.wordBank || []);
+        }
+        const bankChips = state.shuffledOptionsCache[q.id];
         interactionHtml = `
           <div class="mt-4 space-y-3">
             ${
@@ -3737,6 +3769,48 @@
         state.isMuted = !state.isMuted;
         if (state.isMuted && 'speechSynthesis' in window) window.speechSynthesis.cancel();
         updateGlobalMuteUI();
+      });
+
+      document.getElementById('export-progress-btn').addEventListener('click', () => {
+        const payload = {
+          app: 'TYM_11_Accountancy_TM',
+          exportedAt: new Date().toISOString(),
+          studentName: state.studentName,
+          lessonProgress: state.lessonProgress,
+          practiceLogs: state.practiceLogs
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `TYM-11th-Accountancy-Backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById('import-progress-input').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const data = JSON.parse(String(ev.target.result || '{}'));
+            if (typeof data.studentName === 'string') state.studentName = data.studentName;
+            if (data.lessonProgress && typeof data.lessonProgress === 'object') {
+              state.lessonProgress = data.lessonProgress;
+            }
+            if (Array.isArray(data.practiceLogs)) {
+              state.practiceLogs = data.practiceLogs;
+            }
+            savePersistentState();
+            renderAll();
+            speakTamil('கற்றல் பதிவுகள் வெற்றிகரமாக மீட்டெடுக்கப்பட்டன.', 0.95);
+          } catch (err) {
+            alert('தவறான காப்புக் கோப்பு (Invalid JSON file).');
+          }
+          e.target.value = '';
+        };
+        reader.readAsText(file);
       });
 
       const toggleTheme = () => {
