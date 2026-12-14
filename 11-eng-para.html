@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Word-by-Word Easy Study Guide</title>
+  <title>Focused Accessible Study Guide</title>
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f4f7f9;
       --card: #ffffff;
       --primary: #0f4c81;
+      --primary-hover: #0a365c;
       --light: #e0f2fe;
-      --highlight: #fde047;
+      --highlight: #fef08a;
       --text: #0f172a;
+      --muted: #475569;
       --border: #cbd5e1;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,26 +26,41 @@
       margin: 0 auto;
       line-height: 1.8;
     }
-    header {
-      background: var(--primary);
-      color: #fff;
-      padding: 16px;
-      border-radius: 12px;
-      text-align: center;
-      margin-bottom: 16px;
-    }
-    header h1 { font-size: 1.3rem; }
-    header p { font-size: 0.9rem; opacity: 0.95; }
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+
+    /* Sticky Top Navigation & Audio Bar */
+    .top-bar {
+      position: sticky;
+      top: 8px;
+      z-index: 20;
       background: var(--card);
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .nav-row {
+      display: flex;
       gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    select {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--primary);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #fff;
+      cursor: pointer;
+    }
+    #lessonSelect {
+      flex: 1;
+      min-width: 200px;
     }
     button {
       cursor: pointer;
@@ -56,10 +73,10 @@
       align-items: center;
       gap: 5px;
     }
-    button:active { transform: scale(0.96); }
+    button:active { transform: scale(0.97); }
+    .btn-home { background: var(--light); color: var(--primary); }
     .btn-stop { background: #dc2626; color: #fff; }
     .btn-read { background: var(--primary); color: #fff; }
-    .btn-decode { background: #0d9488; color: #fff; }
     .btn-meaning { background: #4338ca; color: #fff; }
     .btn-tamil {
       background: #059669;
@@ -68,45 +85,158 @@
       font-size: 0.85rem;
       padding: 6px 10px;
     }
+
+    /* Fixed Inline Word Decoder Box (Never covers text) */
+    .inline-decoder {
+      background: #1e293b;
+      color: #fff;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      border-left: 5px solid #38bdf8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-height: 76px;
+    }
+    .decoder-info {
+      flex: 1;
+      min-width: 200px;
+    }
+    .decoder-hint {
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+    .decoder-syllables {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #fde047;
+      letter-spacing: 0.03em;
+    }
+    .decoder-tamil {
+      font-size: 0.95rem;
+      color: #e2e8f0;
+    }
+    .decoder-btns {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-repeat { background: #0284c7; color: #fff; }
+    .btn-slow { background: #0d9488; color: #fff; }
+
+    /* First Screen: Lesson Selection Menu */
+    .menu-screen {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+    .menu-screen h1 {
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .menu-screen p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+    .lesson-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lesson-choice {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: left;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .lesson-choice:hover {
+      border-color: var(--primary);
+      background: var(--light);
+    }
+    .choice-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      display: block;
+    }
+    .choice-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Single Lesson View */
     .card {
       background: var(--card);
       border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 18px;
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
     }
     .tag {
       background: var(--light);
       color: var(--primary);
       font-size: 0.75rem;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 3px 10px;
       border-radius: 12px;
       text-transform: uppercase;
     }
-    h2 {
-      font-size: 1.15rem;
-      color: var(--primary);
-      margin: 6px 0 12px;
+    .count-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 3px 10px;
+      border-radius: 12px;
     }
-    ul {
-      list-style: none;
+    h2 {
+      font-size: 1.2rem;
+      color: var(--primary);
       margin-bottom: 14px;
+    }
+    ol {
+      list-style: none;
+      margin-bottom: 16px;
     }
     li {
       padding: 10px 12px;
-      margin-bottom: 8px;
-      background: #f1f5f9;
-      border-radius: 8px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+      border-radius: 10px;
       font-size: 1.1rem;
-      border-left: 4px solid var(--primary);
+      border: 1.5px solid #e2e8f0;
+      border-left: 5px solid var(--primary);
       display: flex;
       align-items: flex-start;
-      gap: 8px;
+      gap: 10px;
     }
-    .bullet-dot {
+    .line-num {
+      font-weight: 800;
       color: var(--primary);
-      font-weight: bold;
+      min-width: 22px;
+      user-select: none;
+    }
+    .line-icon {
+      font-size: 1.2rem;
       user-select: none;
     }
     .words-wrap {
@@ -114,6 +244,7 @@
       flex-wrap: wrap;
       gap: 4px;
     }
+    /* Clean words without busy underlines */
     .word {
       padding: 2px 5px;
       border-radius: 6px;
@@ -135,181 +266,332 @@
     .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
     }
     .panel {
       display: none;
-      margin-top: 12px;
-      padding: 12px;
+      margin-top: 14px;
+      padding: 14px;
       background: var(--light);
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 0.95rem;
     }
     .panel.active { display: block; }
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
+    .literal-note {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #93c5fd;
+      font-size: 0.9rem;
+      color: #1e3a8a;
     }
-    .chip {
-      background: #fff;
-      border: 1px solid var(--primary);
-      padding: 6px 10px;
-      border-radius: 6px;
-      text-align: left;
-    }
-    .chip strong { display: block; color: #b91c1c; }
-    .chip span { font-size: 0.85rem; color: #334155; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>Easy Study Guide</h1>
-    <p>Tap any word to hear it clearly • Short bullet points</p>
-  </header>
-
-  <div class="toolbar">
-    <label>Speed:
-      <select id="rate" style="padding:5px; border-radius:6px; font-weight:600;">
-        <option value="0.55">Extra Slow (0.55x)</option>
-        <option value="0.7" selected>Slow (0.7x)</option>
-        <option value="0.85">Medium (0.85x)</option>
-        <option value="1.0">Normal (1.0x)</option>
+  <!-- Top Drop-Down & Controls -->
+  <div class="top-bar">
+    <div class="nav-row">
+      <button class="btn-home" onclick="showMenu()" aria-label="All Lessons">🏠 Lessons</button>
+      <select id="lessonSelect" aria-label="Select Lesson" onchange="selectLessonFromDropdown(this.value)">
+        <option value="">-- Choose a Lesson --</option>
       </select>
-    </label>
-    <button class="btn-stop" onclick="stopAudio()">⏹ Stop</button>
+    </div>
+    <div class="nav-row" style="justify-content: space-between;">
+      <label style="font-size:0.9rem; font-weight:600;">Speed:
+        <select id="rate" style="padding:4px 8px; font-size:0.9rem;">
+          <option value="0.55">Extra Slow (0.55x)</option>
+          <option value="0.7" selected>Slow (0.7x)</option>
+          <option value="0.85">Medium (0.85x)</option>
+          <option value="1.0">Normal (1.0x)</option>
+        </select>
+      </label>
+      <button class="btn-stop" onclick="stopAudio()">⏹ Stop</button>
+    </div>
   </div>
 
-  <main id="app"></main>
+  <!-- Fixed Inline Word Decoder (Shown when inside a lesson) -->
+  <div class="inline-decoder hidden" id="inlineDecoder" aria-live="polite">
+    <div class="decoder-info">
+      <div class="decoder-hint" id="decHint">Tap any word below to decode & hear it</div>
+      <div class="decoder-syllables" id="decSyllables"></div>
+      <div class="decoder-tamil" id="decTamil"></div>
+    </div>
+    <div class="decoder-btns hidden" id="decBtns">
+      <button class="btn-repeat" id="decRepeatBtn">🔊 Repeat</button>
+      <button class="btn-slow" id="decSlowBtn">🐢 0.45x</button>
+    </div>
+  </div>
+
+  <!-- Screen 1: Lesson Selector Landing Page -->
+  <section class="menu-screen" id="menuScreen">
+    <h1>Select a Lesson</h1>
+    <p>Choose one lesson to study without distraction</p>
+    <div class="lesson-grid" id="lessonGrid"></div>
+  </section>
+
+  <!-- Screen 2: Single Lesson View -->
+  <main id="lessonView" class="hidden"></main>
 
   <script>
     const data = [
       {
+        id: "prose2",
         tag: "Prose 2",
         title: "The Queen of Boxing – M.C. Mary Kom",
         points: [
-          "Mary Kom is a great Indian woman boxer.",
-          "She won silver first, but wanted gold.",
-          "She won many medals from 2001 to 2004.",
-          "Manipur gave her a Sub-Inspector job in 2005.",
-          "She won her fourth World Championship in 2006.",
-          "She is called 'Queen of Boxing' and 'Magnificent Mary'."
-        ],
-        decode: [
-          { w: "Championship", s: "Cham-pi-on-ship", t: "போட்டி" },
-          { w: "Magnificent", s: "Mag-nif-i-cent", t: "மகத்தான" },
-          { w: "Sub-Inspector", s: "Sub-In-spec-tor", t: "காவல் ஆய்வாளர்" }
+          { icon: "🥊", text: "Mary Kom is a great Indian woman boxer." },
+          { icon: "🥈", text: "She won silver first, but wanted gold." },
+          { icon: "🏅", text: "She won many medals from 2001 to 2004." },
+          { icon: "👮‍♀️", text: "Manipur gave her a Sub-Inspector job in 2005." },
+          { icon: "🏆", text: "She won her fourth World Championship in 2006." },
+          { icon: "👑", text: "She is called 'Queen of Boxing' and 'Magnificent Mary'." }
         ],
         en: "Mary Kom worked hard, won gold medals, and became the 'Queen of Boxing'.",
-        ta: "மேரி கோம் கடுமையாக உழைத்து தங்கப் பதக்கங்கள் வென்று 'குத்துச்சண்டை ராணி' ஆனார்."
+        ta: "மேரி கோம் கடுமையாக உழைத்து தங்கப் பதக்கங்கள் வென்று 'குத்துச்சண்டை ராணி' ஆனார்.",
+        note: "Note: 'Queen of Boxing' is a respectful title given by newspapers because she was the best."
       },
       {
+        id: "prose4",
         tag: "Prose 4",
         title: "Tight Corners – E.V. Lucas",
         points: [
-          "The author went to Christie's auction without money.",
-          "He bid on a picture just for fun.",
-          "No one outbid him, so it was sold to him.",
-          "He had only 63 pounds and was in a tight corner.",
-          "A rich bidder offered 50 extra guineas.",
-          "He asked for 100 guineas, got it, and escaped."
-        ],
-        decode: [
-          { w: "Christie's", s: "Chris-tie's", t: "கிறிஸ்டிஸ் ஏல நிறுவனம்" },
-          { w: "Auction", s: "Auc-tion", t: "ஏலம்" },
-          { w: "Outbid", s: "Out-bid", t: "அதிக ஏலம்" },
-          { w: "Guineas", s: "Gui-neas", t: "பழைய ஆங்கில நாணயம்" },
-          { w: "Escaped", s: "Es-caped", t: "தப்பித்தார்" }
+          { icon: "🏛️", text: "The author went to Christie's auction without money." },
+          { icon: "🖼️", text: "He bid on a picture just for fun." },
+          { icon: "🔨", text: "No one outbid him, so it was sold to him." },
+          { icon: "😰", text: "He had only 63 pounds and was in a tight corner." },
+          { icon: "💰", text: "A rich bidder offered 50 extra guineas." },
+          { icon: "🧠", text: "He asked for 100 guineas, got it, and escaped." }
         ],
         en: "The author got stuck at an auction without money and escaped using smart thinking.",
-        ta: "பணமில்லாமல் ஏலத்தில் சிக்கிய ஆசிரியர், சமயோசித புத்தியால் தப்பித்தார்."
+        ta: "பணமில்லாமல் ஏலத்தில் சிக்கிய ஆசிரியர், சமயோசித புத்தியால் தப்பித்தார்.",
+        note: "Meaning hint: 'In a tight corner' does not mean a room corner—it means being stuck in a difficult problem."
       },
       {
+        id: "poem1",
         tag: "Poem 1",
         title: "Once Upon a Time – Gabriel Okara",
         points: [
-          "Long ago, people laughed naturally.",
-          "Modern people laugh artificially with fake faces.",
-          "Their eyes have no warmth.",
-          "The poet also learned this fake behaviour.",
-          "He wants to relearn his childhood innocence.",
-          "He asks his son to teach him how to be real."
-        ],
-        decode: [
-          { w: "Naturally", s: "Nat-u-ral-ly", t: "இயல்பாக" },
-          { w: "Artificially", s: "Ar-ti-fi-cial-ly", t: "செயற்கையாக" },
-          { w: "Behaviour", s: "Be-hav-iour", t: "நடத்தை" },
-          { w: "Innocence", s: "In-no-cence", t: "வெகுளித்தனம்" }
+          { icon: "😊", text: "Long ago, people laughed naturally." },
+          { icon: "🎭", text: "Modern people laugh artificially with fake faces." },
+          { icon: "❄️", text: "Their eyes have no warmth." },
+          { icon: "🪞", text: "The poet also learned this fake behaviour." },
+          { icon: "🧒", text: "He wants to relearn his childhood innocence." },
+          { icon: "🤝", text: "He asks his son to teach him how to be real." }
         ],
         en: "Adults are fake today, so the poet asks his son to teach him how to be genuine again.",
-        ta: "பெரியவர்கள் போலியாக உள்ளதால், மீண்டும் இயல்பாக இருக்கக் கற்றுத்தருமாறு கவிஞர் தன் மகனிடம் கேட்கிறார்."
+        ta: "பெரியவர்கள் போலியாக உள்ளதால், மீண்டும் இயல்பாக இருக்கக் கற்றுத்தருமாறு கவிஞர் தன் மகனிடம் கேட்கிறார்.",
+        note: "Meaning hint: 'Fake faces' means adults pretend to be happy on the outside even when they are not."
       },
       {
+        id: "poem5",
         tag: "Poem 5",
         title: "Everest is Not the Only Peak – Kulothungan",
         points: [
-          "The poet praises virtuous people.",
-          "They work with true devotion and never fail.",
-          "They bow only to competence and merit.",
-          "Dignity, pride, and honour are their strengths.",
-          "We should bow only to talented people.",
-          "Every small hill has a summit."
-        ],
-        decode: [
-          { w: "Virtuous", s: "Vir-tu-ous", t: "நற்குணம்" },
-          { w: "Devotion", s: "De-vo-tion", t: "அர்ப்பணிப்பு" },
-          { w: "Competence", s: "Com-pe-tence", t: "திறமை" },
-          { w: "Dignity", s: "Dig-ni-ty", t: "கண்ணியம்" }
+          { icon: "🌟", text: "The poet praises virtuous people." },
+          { icon: "🙏", text: "They work with true devotion and never fail." },
+          { icon: "🎓", text: "They bow only to competence and merit." },
+          { icon: "🛡️", text: "Dignity, pride, and honour are their strengths." },
+          { icon: "👏", text: "We should bow only to talented people." },
+          { icon: "⛰️", text: "Every small hill has a summit." }
         ],
         en: "Honest people have true dignity. Every sincere effort is great in its own way.",
-        ta: "நேர்மையானவர்களே பெருமைக்குரியவர்கள். ஒவ்வொரு உண்மையான முயற்சியும் உயர்ந்ததே."
+        ta: "நேர்மையானவர்களே பெருமைக்குரியவர்கள். ஒவ்வொரு உண்மையான முயற்சியும் உயர்ந்ததே.",
+        note: "Meaning hint: 'Every small hill has a summit' means even small, honest jobs have their own greatness."
       }
     ];
 
-    const app = document.getElementById("app");
-    const synth = window.speechSynthesis;
+    const dictionary = {
+      "mary": { s: "Ma-ry", t: "மேரி (பெயர்)" },
+      "kom": { s: "Kom", t: "கோம்" },
+      "great": { s: "great", t: "சிறந்த / பெரிய" },
+      "indian": { s: "In-di-an", t: "இந்திய" },
+      "woman": { s: "wom-an", t: "பெண்" },
+      "boxer": { s: "box-er", t: "குத்துச்சண்டை வீரர்" },
+      "silver": { s: "sil-ver", t: "வெள்ளி" },
+      "first": { s: "first", t: "முதலில்" },
+      "wanted": { s: "want-ed", t: "விரும்பினார்" },
+      "gold": { s: "gold", t: "தங்கம்" },
+      "many": { s: "ma-ny", t: "பல" },
+      "medals": { s: "med-als", t: "பதக்கங்கள்" },
+      "manipur": { s: "Ma-ni-pur", t: "மணிப்பூர் மாநிலம்" },
+      "gave": { s: "gave", t: "வழங்கியது" },
+      "sub-inspector": { s: "Sub-In-spec-tor", t: "காவல் ஆய்வாளர்" },
+      "job": { s: "job", t: "வேலை" },
+      "fourth": { s: "fourth", t: "நான்காவது" },
+      "world": { s: "world", t: "உலக" },
+      "championship": { s: "Cham-pi-on-ship", t: "சாம்பியன்ஷிப் போட்டி" },
+      "called": { s: "called", t: "அழைக்கப்பட்டார்" },
+      "queen": { s: "Queen", t: "ராணி" },
+      "boxing": { s: "Box-ing", t: "குத்துச்சண்டை" },
+      "magnificent": { s: "Mag-nif-i-cent", t: "மகத்தான / அற்புதமான" },
 
-    data.forEach((item, cIdx) => {
-      const card = document.createElement("section");
-      card.className = "card";
+      "author": { s: "au-thor", t: "ஆசிரியர்" },
+      "went": { s: "went", t: "சென்றார்" },
+      "christie's": { s: "Chris-tie's", t: "கிறிஸ்டிஸ் ஏல நிறுவனம்" },
+      "christies": { s: "Chris-tie's", t: "கிறிஸ்டிஸ் ஏல நிறுவனம்" },
+      "auction": { s: "auc-tion", t: "ஏலம்" },
+      "without": { s: "with-out", t: "இல்லாமல்" },
+      "money": { s: "mon-ey", t: "பணம்" },
+      "bid": { s: "bid", t: "ஏலம் கேட்டார்" },
+      "picture": { s: "pic-ture", t: "ஓவியம் / படம்" },
+      "just": { s: "just", t: "சும்மா / வெறும்" },
+      "fun": { s: "fun", t: "வேடிக்கை" },
+      "outbid": { s: "out-bid", t: "அதிக விலைக்கு ஏலம் கேட்பது" },
+      "sold": { s: "sold", t: "விற்கப்பட்டது" },
+      "only": { s: "on-ly", t: "மட்டுமே" },
+      "pounds": { s: "pounds", t: "பவுண்டுகள் (பணம்)" },
+      "tight": { s: "tight", t: "இக்கட்டான" },
+      "corner": { s: "cor-ner", t: "சூழ்நிலை" },
+      "rich": { s: "rich", t: "பணக்கார" },
+      "bidder": { s: "bid-der", t: "ஏலம் கேட்பவர்" },
+      "offered": { s: "of-fered", t: "வழங்க முன்வந்தார்" },
+      "extra": { s: "ex-tra", t: "கூடுதல்" },
+      "guineas": { s: "guin-eas", t: "பழைய ஆங்கில நாணயம்" },
+      "asked": { s: "asked", t: "கேட்டார்" },
+      "escaped": { s: "es-caped", t: "தப்பித்தார்" },
+
+      "long": { s: "long", t: "நீண்ட" },
+      "ago": { s: "a-go", t: "முன்பு" },
+      "people": { s: "peo-ple", t: "மக்கள்" },
+      "laughed": { s: "laughed", t: "சிரித்தார்கள்" },
+      "naturally": { s: "nat-u-ral-ly", t: "இயல்பாக" },
+      "modern": { s: "mod-ern", t: "நவீன / இன்றைய" },
+      "laugh": { s: "laugh", t: "சிரிக்கிறார்கள்" },
+      "artificially": { s: "ar-ti-fi-cial-ly", t: "செயற்கையாக" },
+      "fake": { s: "fake", t: "போலியான" },
+      "faces": { s: "fa-ces", t: "முகங்கள்" },
+      "eyes": { s: "eyes", t: "கண்கள்" },
+      "warmth": { s: "warmth", t: "அன்பு / கனிவு" },
+      "poet": { s: "po-et", t: "கவிஞர்" },
+      "also": { s: "al-so", t: "கூட" },
+      "learned": { s: "learned", t: "கற்றுக்கொண்டார்" },
+      "behaviour": { s: "be-hav-iour", t: "நடத்தை" },
+      "wants": { s: "wants", t: "விரும்புகிறார்" },
+      "relearn": { s: "re-learn", t: "மீண்டும் கற்க" },
+      "childhood": { s: "child-hood", t: "குழந்தைப் பருவம்" },
+      "innocence": { s: "in-no-cence", t: "வெகுளித்தனம் / கள்ளங்கபடமின்மை" },
+      "asks": { s: "asks", t: "கேட்கிறார்" },
+      "son": { s: "son", t: "மகன்" },
+      "teach": { s: "teach", t: "கற்றுக்கொடு" },
+      "real": { s: "real", t: "உண்மையான" },
+
+      "praises": { s: "prais-es", t: "பாராட்டுகிறார்" },
+      "virtuous": { s: "vir-tu-ous", t: "நற்குணம் கொண்ட" },
+      "work": { s: "work", t: "உழைக்கிறார்கள்" },
+      "true": { s: "true", t: "உண்மையான" },
+      "devotion": { s: "de-vo-tion", t: "அர்ப்பணிப்பு / பக்தி" },
+      "never": { s: "nev-er", t: "ஒருபோதும் இல்லை" },
+      "fail": { s: "fail", t: "தவறுவதில்லை" },
+      "bow": { s: "bow", t: "தலைவணங்குகிறார்கள்" },
+      "competence": { s: "com-pe-tence", t: "திறமை" },
+      "merit": { s: "mer-it", t: "தகுதி" },
+      "dignity": { s: "dig-ni-ty", t: "கண்ணியம்" },
+      "pride": { s: "pride", t: "பெருமிதம்" },
+      "honour": { s: "hon-our", t: "மரியாதை" },
+      "strengths": { s: "strengths", t: "பலங்கள்" },
+      "should": { s: "should", t: "வேண்டும்" },
+      "talented": { s: "tal-ent-ed", t: "திறமையான" },
+      "every": { s: "ev-e-ry", t: "ஒவ்வொரு" },
+      "small": { s: "small", t: "சிறிய" },
+      "hill": { s: "hill", t: "குன்று / மலை" },
+      "summit": { s: "sum-mit", t: "சிகரம்" }
+    };
+
+    const synth = window.speechSynthesis;
+    const lessonSelect = document.getElementById("lessonSelect");
+    const lessonGrid = document.getElementById("lessonGrid");
+    const menuScreen = document.getElementById("menuScreen");
+    const lessonView = document.getElementById("lessonView");
+    const inlineDecoder = document.getElementById("inlineDecoder");
+
+    let currentWord = "";
+
+    // Populate Dropdown & First-Page Lesson Buttons
+    data.forEach((item, idx) => {
+      const opt = document.createElement("option");
+      opt.value = idx;
+      opt.textContent = `${item.tag}: ${item.title}`;
+      lessonSelect.appendChild(opt);
+
+      const btn = document.createElement("button");
+      btn.className = "lesson-choice";
+      btn.onclick = () => openLesson(idx);
+      btn.innerHTML = `
+        <div>
+          <span class="choice-tag">${item.tag} • ${item.points.length} Points</span>
+          <span class="choice-title">${item.title}</span>
+        </div>
+        <span style="font-size:1.3rem;">➡️</span>
+      `;
+      lessonGrid.appendChild(btn);
+    });
+
+    function selectLessonFromDropdown(val) {
+      if (val === "") {
+        showMenu();
+      } else {
+        openLesson(parseInt(val, 10));
+      }
+    }
+
+    function showMenu() {
+      stopAudio();
+      lessonSelect.value = "";
+      menuScreen.classList.remove("hidden");
+      lessonView.classList.add("hidden");
+      inlineDecoder.classList.add("hidden");
+    }
+
+    function openLesson(idx) {
+      stopAudio();
+      const item = data[idx];
+      lessonSelect.value = idx;
+
+      menuScreen.classList.add("hidden");
+      lessonView.classList.remove("hidden");
+      inlineDecoder.classList.remove("hidden");
+
+      // Reset inline decoder prompt
+      document.getElementById("decHint").textContent = "Tap any word below to decode & hear it";
+      document.getElementById("decSyllables").textContent = "";
+      document.getElementById("decTamil").textContent = "";
+      document.getElementById("decBtns").classList.add("hidden");
 
       const listHTML = item.points.map((pt, pIdx) => {
-        const wordsHTML = pt.split(" ").map((word, wIdx) => 
-          `<span class="word" id="w-${cIdx}-${pIdx}-${wIdx}" onclick="speakSingleWord(this)">${word}</span>`
+        const wordsHTML = pt.text.split(" ").map((word, wIdx) => 
+          `<span class="word" id="w-${pIdx}-${wIdx}" onclick="onWordClick(this)">${word}</span>`
         ).join("");
-        return `<li id="pt-${cIdx}-${pIdx}"><span class="bullet-dot">•</span><div class="words-wrap">${wordsHTML}</div></li>`;
+        return `
+          <li id="pt-${pIdx}">
+            <span class="line-num">${pIdx + 1}.</span>
+            <span class="line-icon" aria-hidden="true">${pt.icon}</span>
+            <div class="words-wrap">${wordsHTML}</div>
+          </li>
+        `;
       }).join("");
 
-      const decodeHTML = item.decode.map(d =>
-        `<button class="chip" onclick="speakCleanWord('${d.w.replace(/'/g, "\\'")}')">
-          <strong>🔊 ${d.s}</strong>
-          <span>${d.t}</span>
-        </button>`
-      ).join("");
-
-      card.innerHTML = `
-        <span class="tag">${item.tag}</span>
-        <h2>${item.title}</h2>
-        <ul>${listHTML}</ul>
-        <div class="actions">
-          <button class="btn-read" onclick="readAll(${cIdx})">🔊 Read All</button>
-          <button class="btn-decode" onclick="toggle('dec-${cIdx}')">🔤 Decode</button>
-          <button class="btn-meaning" onclick="toggle('mean-${cIdx}')">💡 Meaning</button>
-        </div>
-        <div class="panel" id="dec-${cIdx}">
-          <strong>Tap word to hear:</strong>
-          <div class="chips">${decodeHTML}</div>
-        </div>
-        <div class="panel" id="mean-${cIdx}">
-          <p><strong>EN:</strong> ${item.en}</p>
-          <p style="margin-top:6px;"><strong>TA:</strong> ${item.ta}</p>
-          <button class="btn-tamil" onclick="speakTamil(${cIdx})">🔊 தமிழ் விளக்கம் கேட்க</button>
-        </div>
+      lessonView.innerHTML = `
+        <section class="card">
+          <div class="card-top">
+            <span class="tag">${item.tag}</span>
+            <span class="count-badge">${item.points.length} Key Points</span>
+          </div>
+          <h2>${item.title}</h2>
+          <ol>${listHTML}</ol>
+          <div class="actions">
+            <button class="btn-read" onclick="readAll(${idx})">🔊 Read All Points</button>
+            <button class="btn-meaning" onclick="toggleMeaning()">💡 Meaning & Hint</button>
+          </div>
+          <div class="panel" id="meaningPanel">
+            <p><strong>EN:</strong> ${item.en}</p>
+            <p style="margin-top:6px;"><strong>TA:</strong> ${item.ta}</p>
+            <button class="btn-tamil" onclick="speakTamil(${idx})">🔊 தமிழ் விளக்கம் கேட்க</button>
+            <p class="literal-note"><strong>✨ Easy Hint:</strong> ${item.note}</p>
+          </div>
+        </section>
       `;
-      app.appendChild(card);
-    });
+    }
 
     function clearHighlights() {
       document.querySelectorAll(".word").forEach(el => el.classList.remove("active-word"));
@@ -321,43 +603,57 @@
       clearHighlights();
     }
 
-    function speakSingleWord(el) {
+    function playWordAudio(cleanWord, rateOverride = null) {
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(cleanWord);
+      u.lang = "en-IN";
+      u.rate = rateOverride || parseFloat(document.getElementById("rate").value);
+      synth.speak(u);
+    }
+
+    function onWordClick(el) {
       stopAudio();
       el.classList.add("active-word");
-      const cleanText = el.textContent.replace(/[.,'’"!?]/g, "");
-      const u = new SpeechSynthesisUtterance(cleanText);
-      u.lang = "en-IN";
-      u.rate = parseFloat(document.getElementById("rate").value);
-      u.onend = () => el.classList.remove("active-word");
-      synth.speak(u);
+
+      const rawText = el.textContent.trim();
+      const cleanText = rawText.replace(/^[.,'’"!?]+|[.,'’"!?]+$/g, "");
+      const lookupKey = cleanText.toLowerCase();
+
+      currentWord = cleanText;
+
+      const entry = dictionary[lookupKey];
+      const syllables = entry ? entry.s : cleanText; // Keep short/unlisted words clean without awkward splits
+      const tamilMeaning = entry ? entry.t : "சொல் (Word)";
+
+      document.getElementById("decHint").textContent = "Selected Word:";
+      document.getElementById("decSyllables").textContent = syllables;
+      document.getElementById("decTamil").textContent = tamilMeaning;
+      document.getElementById("decBtns").classList.remove("hidden");
+
+      document.getElementById("decRepeatBtn").onclick = () => playWordAudio(currentWord);
+      document.getElementById("decSlowBtn").onclick = () => playWordAudio(currentWord, 0.45);
+
+      playWordAudio(cleanText);
     }
 
-    function speakCleanWord(word) {
+    function speakTamil(idx) {
       stopAudio();
-      const u = new SpeechSynthesisUtterance(word);
-      u.lang = "en-IN";
-      u.rate = parseFloat(document.getElementById("rate").value);
-      synth.speak(u);
-    }
-
-    function speakTamil(cIdx) {
-      stopAudio();
-      const u = new SpeechSynthesisUtterance(data[cIdx].ta);
+      const u = new SpeechSynthesisUtterance(data[idx].ta);
       u.lang = "ta-IN";
       u.rate = parseFloat(document.getElementById("rate").value);
       synth.speak(u);
     }
 
-    function readAll(cIdx) {
+    function readAll(idx) {
       stopAudio();
-      const pts = data[cIdx].points;
+      const pts = data[idx].points;
       let i = 0;
       function next() {
         if (i < pts.length) {
-          const el = document.getElementById(`pt-${cIdx}-${i}`);
-          clearHighlight();
+          const el = document.getElementById(`pt-${i}`);
+          clearHighlights();
           el.classList.add("speaking-line");
-          const u = new SpeechSynthesisUtterance(pts[i]);
+          const u = new SpeechSynthesisUtterance(pts[i].text);
           u.lang = "en-IN";
           u.rate = parseFloat(document.getElementById("rate").value);
           i++;
@@ -371,12 +667,8 @@
       next();
     }
 
-    function clearHighlight() {
-      document.querySelectorAll("li").forEach(el => el.classList.remove("speaking-line"));
-    }
-
-    function toggle(id) {
-      document.getElementById(id).classList.toggle("active");
+    function toggleMeaning() {
+      document.getElementById("meaningPanel").classList.toggle("active");
     }
   </script>
 </body>
