@@ -3,483 +3,324 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Class 11 English - Ultra-Concise Accessible Study Notes</title>
+  <title>Ultra-Short Study Notes</title>
   <style>
     :root {
-      --bg: #f4f7f6;
-      --card-bg: #ffffff;
-      --primary: #1a5f7a;
-      --primary-light: #e3f2fd;
-      --accent: #ff9800;
-      --highlight: #fff59d;
-      --text: #1e293b;
-      --muted: #475569;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #0f4c81;
+      --light: #e0f2fe;
+      --highlight: #fef08a;
+      --text: #0f172a;
       --border: #cbd5e1;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.7;
-      padding: 16px;
-      max-width: 800px;
+      padding: 14px;
+      max-width: 720px;
       margin: 0 auto;
+      line-height: 1.6;
     }
-
     header {
       background: var(--primary);
-      color: white;
-      padding: 20px;
-      border-radius: 14px;
-      margin-bottom: 20px;
+      color: #fff;
+      padding: 16px;
+      border-radius: 12px;
       text-align: center;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+      margin-bottom: 16px;
     }
-
-    header h1 {
-      font-size: 1.4rem;
-      margin-bottom: 6px;
-    }
-
-    header p {
-      font-size: 0.95rem;
-      opacity: 0.9;
-    }
-
-    .controls-bar {
+    header h1 { font-size: 1.3rem; }
+    header p { font-size: 0.9rem; opacity: 0.9; }
+    .toolbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: var(--card-bg);
-      padding: 12px 16px;
-      border-radius: 12px;
-      margin-bottom: 20px;
+      background: var(--card);
+      padding: 10px 14px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .speed-control {
-      display: flex;
-      align-items: center;
+      margin-bottom: 16px;
       gap: 8px;
-      font-weight: 600;
-      font-size: 0.95rem;
     }
-
     button {
       cursor: pointer;
       border: none;
       border-radius: 8px;
-      font-size: 0.95rem;
       font-weight: 600;
-      padding: 10px 14px;
-      transition: transform 0.1s, background-color 0.2s;
+      font-size: 0.9rem;
+      padding: 8px 12px;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
-
-    button:active {
-      transform: scale(0.97);
-    }
-
-    .btn-stop {
-      background: #dc2626;
-      color: white;
-    }
-
+    button:active { transform: scale(0.97); }
+    .btn-stop { background: #dc2626; color: #fff; }
+    .btn-read { background: var(--primary); color: #fff; }
+    .btn-decode { background: #0d9488; color: #fff; }
+    .btn-meaning { background: #4338ca; color: #fff; }
     .card {
-      background: var(--card-bg);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 24px;
+      background: var(--card);
       border: 2px solid var(--border);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
     }
-
-    .card-header {
-      border-bottom: 2px solid var(--primary-light);
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-    }
-
     .tag {
-      display: inline-block;
-      background: var(--primary-light);
+      background: var(--light);
       color: var(--primary);
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 20px;
-      margin-bottom: 6px;
+      padding: 2px 8px;
+      border-radius: 12px;
       text-transform: uppercase;
     }
-
-    .card-title {
-      font-size: 1.25rem;
-      color: var(--primary);
-    }
-
-    .paragraph-box {
+    h2 {
       font-size: 1.15rem;
-      margin-bottom: 16px;
-      background: #fafafa;
-      padding: 14px;
-      border-radius: 12px;
-      border: 1px solid #e2e8f0;
+      color: var(--primary);
+      margin: 6px 0 12px;
     }
-
-    .sentence {
-      padding: 4px 6px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: background-color 0.2s;
-      display: inline;
-    }
-
-    .sentence:hover {
-      background-color: var(--primary-light);
-    }
-
-    .sentence.speaking {
-      background-color: var(--highlight);
-      font-weight: 600;
-      box-shadow: 0 0 0 2px var(--accent);
-    }
-
-    .action-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+    ul {
+      list-style: none;
       margin-bottom: 14px;
     }
-
-    .btn-read {
-      background: var(--primary);
-      color: white;
-    }
-
-    .btn-decode {
-      background: #0d9488;
-      color: white;
-    }
-
-    .btn-meaning {
-      background: #4f46e5;
-      color: white;
-    }
-
-    .panel {
-      display: none;
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 10px;
-      background: var(--primary-light);
+    li {
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      background: #f1f5f9;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      cursor: pointer;
       border-left: 4px solid var(--primary);
     }
-
-    .panel.active {
-      display: block;
+    li:hover { background: var(--light); }
+    li.speaking {
+      background: var(--highlight);
+      border-left-color: #eab308;
+      font-weight: 600;
     }
-
-    .panel h3 {
-      font-size: 1rem;
-      margin-bottom: 10px;
-      color: var(--primary);
-    }
-
-    .decode-grid {
+    .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
-
-    .word-chip {
-      background: white;
-      border: 1px solid var(--primary);
-      padding: 8px 12px;
+    .panel {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      background: var(--light);
       border-radius: 8px;
-      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .panel.active { display: block; }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .chip {
+      background: #fff;
+      border: 1px solid var(--primary);
+      padding: 6px 10px;
+      border-radius: 6px;
       text-align: left;
     }
-
-    .word-chip:hover {
-      background: var(--highlight);
-    }
-
-    .syllables {
-      font-weight: 700;
-      color: #b91c1c;
-      font-size: 1.05rem;
-      display: block;
-    }
-
-    .tamil-word {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .meaning-box p {
-      margin-bottom: 8px;
-      font-size: 1rem;
-    }
-
-    footer {
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 20px;
-      padding-bottom: 30px;
-    }
+    .chip strong { display: block; color: #b91c1c; }
+    .chip span { font-size: 0.85rem; color: #334155; }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>Accessible Study Notes</h1>
-    <p>Tap any sentence to hear it read aloud • Ultra-Concise Summaries</p>
+    <h1>Easy Study Guide</h1>
+    <p>Tap any line to hear • Short points to write & memorize</p>
   </header>
 
-  <div class="controls-bar" role="region" aria-label="Audio Settings">
-    <div class="speed-control">
-      <label for="rateSelect">Voice Speed:</label>
-      <select id="rateSelect" style="padding: 6px; border-radius: 6px; font-size: 0.95rem;">
-        <option value="0.7">Slow (0.7x)</option>
-        <option value="0.85" selected>Clear (0.85x)</option>
-        <option value="1.0">Normal (1.0x)</option>
+  <div class="toolbar">
+    <label>Speed:
+      <select id="rate" style="padding:5px; border-radius:6px;">
+        <option value="0.7">Slow</option>
+        <option value="0.85" selected>Clear</option>
+        <option value="1.0">Normal</option>
       </select>
-    </div>
-    <button class="btn-stop" onclick="stopSpeech()" aria-label="Stop Reading">⏹ Stop Audio</button>
+    </label>
+    <button class="btn-stop" onclick="stopAudio()">⏹ Stop</button>
   </div>
 
-  <main id="cardsContainer"></main>
-
-  <footer>
-    Designed with Universal Design for Learning (UDL) • TYM
-  </footer>
+  <main id="app"></main>
 
   <script>
-    const studyData = [
+    const data = [
       {
-        id: "prose2",
-        category: "Prose 2",
+        tag: "Prose 2",
         title: "The Queen of Boxing – M.C. Mary Kom",
-        sentences: [
+        points: [
           "Mary Kom is a great Indian woman boxer.",
-          "She won a silver medal first, but she wanted gold.",
-          "She won many medals from 2001 to 2004 and got a Sub-Inspector job in Manipur.",
-          "In 2006, she won her fourth World Championship in New Delhi.",
-          "The media called her 'Queen of Boxing' and 'Magnificent Mary'."
+          "She won silver first, but wanted gold.",
+          "She won many medals from 2001 to 2004.",
+          "Manipur gave her a Sub-Inspector job in 2005.",
+          "She won her fourth World Championship in 2006.",
+          "She is called 'Queen of Boxing' and 'Magnificent Mary'."
         ],
         decode: [
-          { word: "Championship", syllables: "Cham-pi-on-ship", meaning: "போட்டி / சாம்பியன்ஷிப்" },
-          { word: "Achievement", syllables: "A-chieve-ment", meaning: "சாதனை" },
-          { word: "Magnificent", syllables: "Mag-nif-i-cent", meaning: "மகத்தான / அற்புதமான" }
+          { w: "Championship", s: "Cham-pi-on-ship", t: "போட்டி" },
+          { w: "Magnificent", s: "Mag-nif-i-cent", t: "மகத்தான" }
         ],
-        simpleEnglish: "Mary Kom worked hard to win gold medals for India, got a government job, and became famous as the 'Queen of Boxing'.",
-        simpleTamil: "மேரி கோம் இந்தியாவுக்காக தங்கப் பதக்கங்கள் வெல்ல கடுமையாக உழைத்தார், அரசு வேலை பெற்றார், மேலும் 'குத்துச்சண்டை ராணி' என்று புகழ் பெற்றார்."
+        en: "Mary Kom worked hard, won gold medals, and became the 'Queen of Boxing'.",
+        ta: "மேரி கோம் கடுமையாக உழைத்து தங்கப் பதக்கங்கள் வென்று 'குத்துச்சண்டை ராணி' ஆனார்."
       },
       {
-        id: "prose4",
-        category: "Prose 4",
+        tag: "Prose 4",
         title: "Tight Corners – E.V. Lucas",
-        sentences: [
-          "The author went to Christie's auction house with no money and bid on a picture just for fun.",
-          "No one else bid, so he won it with only sixty-three pounds in his pocket.",
-          "He was trapped in a tight corner.",
-          "Luckily, a rich bidder offered fifty extra guineas for it.",
-          "The author smartly asked for a hundred guineas, got the money, and escaped."
+        points: [
+          "The author went to Christie's auction without money.",
+          "He bid on a picture just for fun.",
+          "No one outbid him, so it was sold to him.",
+          "He had only 63 pounds and was in a tight corner.",
+          "A rich bidder offered 50 extra guineas.",
+          "He asked for 100 guineas, got it, and escaped."
         ],
         decode: [
-          { word: "Auction", syllables: "Auc-tion", meaning: "ஏலம்" },
-          { word: "Outbid", syllables: "Out-bid", meaning: "அதிக விலைக்கு ஏலம் கேட்பது" },
-          { word: "Presence of mind", syllables: "Pres-ence of mind", meaning: "சமயோசித புத்தி" }
+          { w: "Auction", s: "Auc-tion", t: "ஏலம்" },
+          { w: "Outbid", s: "Out-bid", t: "அதிக ஏலம்" }
         ],
-        simpleEnglish: "The author joked around at an auction without money, got stuck having to pay, and used his smart thinking to sell the painting for a profit.",
-        simpleTamil: "ஆசிரியர் பணமில்லாமல் ஏலத்தில் விளையாட்டாகப் பங்கேற்று சிக்கிக்கொண்டார்; பின்னர் தனது சமயோசித புத்தியால் ஓவியத்தை அதிக விலைக்கு விற்று தப்பித்தார்."
+        en: "The author got stuck at an auction without money and escaped using smart thinking.",
+        ta: "பணமில்லாமல் ஏலத்தில் சிக்கிய ஆசிரியர், சமயோசித புத்தியால் தப்பித்தார்."
       },
       {
-        id: "poem1",
-        category: "Poem 1",
+        tag: "Poem 1",
         title: "Once Upon a Time – Gabriel Okara",
-        sentences: [
-          "In the past, people laughed naturally from the heart.",
-          "Today, modern people laugh artificially and change their fake faces like dresses.",
+        points: [
+          "Long ago, people laughed naturally.",
+          "Modern people laugh artificially with fake faces.",
           "Their eyes have no warmth.",
-          "The poet also learned to act fake like them.",
-          "Now, he wants to unlearn this and asks his son to teach him how to be innocent again."
+          "The poet also learned this fake behaviour.",
+          "He wants to relearn his childhood innocence.",
+          "He asks his son to teach him how to be real."
         ],
         decode: [
-          { word: "Naturally", syllables: "Nat-u-ral-ly", meaning: "இயல்பாக" },
-          { word: "Artificially", syllables: "Ar-ti-fi-cial-ly", meaning: "செயற்கையாக" },
-          { word: "Behaviour", syllables: "Be-hav-iour", meaning: "நடத்தை" }
+          { w: "Naturally", s: "Nat-u-ral-ly", t: "இயல்பாக" },
+          { w: "Artificially", s: "Ar-ti-fi-cial-ly", t: "செயற்கையாக" }
         ],
-        simpleEnglish: "Adults today are fake, so the poet asks his young son to teach him how to smile and live genuinely again.",
-        simpleTamil: "இன்றைய பெரியவர்கள் போலியாக நடந்துகொள்கிறார்கள்; எனவே கவிஞர் தன் மகனிடம் மீண்டும் இயல்பாகவும் உண்மையாகவும் சிரிக்கக் கற்றுக்கொடுக்குமாறு கேட்கிறார்."
+        en: "Adults are fake today, so the poet asks his son to teach him how to be genuine again.",
+        ta: "பெரியவர்கள் போலியாக உள்ளதால், மீண்டும் இயல்பாக இருக்கக் கற்றுத்தருமாறு கவிஞர் தன் மகனிடம் கேட்கிறார்."
       },
       {
-        id: "poem5",
-        category: "Poem 5",
+        tag: "Poem 5",
         title: "Everest is Not the Only Peak – Kulothungan",
-        sentences: [
-          "The poet praises good, virtuous people.",
-          "They feel proud of their work and do everything with true devotion.",
-          "They never fail in their duty and respect deserving people.",
-          "Dignity, pride, and honour are their real strengths.",
-          "We should bow only to talent, because every small hill has its own peak."
+        points: [
+          "The poet praises virtuous people.",
+          "They work with true devotion and never fail.",
+          "They bow only to competence and merit.",
+          "Dignity, pride, and honour are their strengths.",
+          "We should bow only to talented people.",
+          "Every small hill has a summit."
         ],
         decode: [
-          { word: "Virtuous", syllables: "Vir-tu-ous", meaning: "நற்குணம் கொண்ட" },
-          { word: "Devotion", syllables: "De-vo-tion", meaning: "அர்ப்பணிப்பு / பக்தி" },
-          { word: "Competence", syllables: "Com-pe-tence", meaning: "திறமை" }
+          { w: "Virtuous", s: "Vir-tu-ous", t: "நற்குணம்" },
+          { w: "Competence", s: "Com-pe-tence", t: "திறமை" }
         ],
-        simpleEnglish: "Honest and hardworking people have true dignity. Every sincere effort is great in its own way, just like every hill has a peak.",
-        simpleTamil: "நேர்மையான மற்றும் கடினமாக உழைக்கும் மனிதர்களே உண்மையான பெருமைக்குரியவர்கள். ஒவ்வொரு சிறிய குன்றுக்கும் ஒரு சிகரம் இருப்பது போல, ஒவ்வொரு உண்மையான முயற்சியும் உயர்ந்ததே."
+        en: "Honest people have true dignity. Every sincere effort is great in its own way.",
+        ta: "நேர்மையானவர்களே பெருமைக்குரியவர்கள். ஒவ்வொரு உண்மையான முயற்சியும் உயர்ந்ததே."
       }
     ];
 
-    const container = document.getElementById("cardsContainer");
+    const app = document.getElementById("app");
     const synth = window.speechSynthesis;
 
-    function renderCards() {
-      studyData.forEach((item, cardIdx) => {
-        const card = document.createElement("article");
-        card.className = "card";
+    data.forEach((item, cIdx) => {
+      const card = document.createElement("section");
+      card.className = "card";
 
-        const sentencesHTML = item.sentences.map((sent, sIdx) => 
-          `<span class="sentence" id="sent-${cardIdx}-${sIdx}" onclick="speakSentence(${cardIdx}, ${sIdx})">${sent}</span> `
-        ).join("");
+      const listHTML = item.points.map((pt, pIdx) =>
+        `<li id="pt-${cIdx}-${pIdx}" onclick="speakLine(${cIdx}, ${pIdx})">• ${pt}</li>`
+      ).join("");
 
-        const decodeHTML = item.decode.map(d => 
-          `<button class="word-chip" onclick="speakWord('${d.word}')" aria-label="Hear ${d.word}">
-            <span class="syllables">🔊 ${d.syllables}</span>
-            <span class="tamil-word">${d.meaning}</span>
-          </button>`
-        ).join("");
+      const decodeHTML = item.decode.map(d =>
+        `<button class="chip" onclick="speakWord('${d.w}')">
+          <strong>🔊 ${d.s}</strong>
+          <span>${d.t}</span>
+        </button>`
+      ).join("");
 
-        card.innerHTML = `
-          <div class="card-header">
-            <span class="tag">${item.category}</span>
-            <h2 class="card-title">${item.title}</h2>
-          </div>
+      card.innerHTML = `
+        <span class="tag">${item.tag}</span>
+        <h2>${item.title}</h2>
+        <ul>${listHTML}</ul>
+        <div class="actions">
+          <button class="btn-read" onclick="readAll(${cIdx})">🔊 Read All</button>
+          <button class="btn-decode" onclick="toggle('dec-${cIdx}')">🔤 Decode</button>
+          <button class="btn-meaning" onclick="toggle('mean-${cIdx}')">💡 Meaning</button>
+        </div>
+        <div class="panel" id="dec-${cIdx}">
+          <strong>Tap word to hear:</strong>
+          <div class="chips">${decodeHTML}</div>
+        </div>
+        <div class="panel" id="mean-${cIdx}">
+          <p><strong>EN:</strong> ${item.en}</p>
+          <p style="margin-top:6px;"><strong>TA:</strong> ${item.ta}</p>
+        </div>
+      `;
+      app.appendChild(card);
+    });
 
-          <div class="paragraph-box" aria-label="Summary Paragraph">
-            ${sentencesHTML}
-          </div>
-
-          <div class="action-buttons">
-            <button class="btn-read" onclick="readFullParagraph(${cardIdx})">🔊 Read Full Paragraph</button>
-            <button class="btn-decode" onclick="togglePanel('decode-${cardIdx}')">🔤 Decode Words</button>
-            <button class="btn-meaning" onclick="togglePanel('meaning-${cardIdx}')">💡 Meaning (English & Tamil)</button>
-          </div>
-
-          <div class="panel" id="decode-${cardIdx}">
-            <h3>Tap a word to hear pronunciation:</h3>
-            <div class="decode-grid">${decodeHTML}</div>
-          </div>
-
-          <div class="panel meaning-box" id="meaning-${cardIdx}">
-            <h3>Simple Meaning:</h3>
-            <p><strong>English:</strong> ${item.simpleEnglish}</p>
-            <p><strong>தமிழ்:</strong> ${item.simpleTamil}</p>
-          </div>
-        `;
-
-        container.appendChild(card);
-      });
+    function clearHighlight() {
+      document.querySelectorAll("li").forEach(el => el.classList.remove("speaking"));
     }
 
-    function clearHighlights() {
-      document.querySelectorAll(".sentence").forEach(el => el.classList.remove("speaking"));
+    function stopAudio() {
+      synth.cancel();
+      clearHighlight();
     }
 
-    function stopSpeech() {
-      if (synth.speaking) {
-        synth.cancel();
-      }
-      clearHighlights();
-    }
-
-    function speakText(text, elementId = null, onEndCallback = null) {
-      stopSpeech();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "en-IN";
-      utterance.rate = parseFloat(document.getElementById("rateSelect").value);
-
-      if (elementId) {
-        const el = document.getElementById(elementId);
-        if (el) el.classList.add("speaking");
-      }
-
-      utterance.onend = () => {
-        if (elementId) {
-          const el = document.getElementById(elementId);
-          if (el) el.classList.remove("speaking");
-        }
-        if (onEndCallback) onEndCallback();
-      };
-
-      synth.speak(utterance);
-    }
-
-    function speakSentence(cardIdx, sIdx) {
-      const text = studyData[cardIdx].sentences[sIdx];
-      speakText(text, `sent-${cardIdx}-${sIdx}`);
+    function speakLine(cIdx, pIdx) {
+      stopAudio();
+      const el = document.getElementById(`pt-${cIdx}-${pIdx}`);
+      el.classList.add("speaking");
+      const u = new SpeechSynthesisUtterance(data[cIdx].points[pIdx]);
+      u.lang = "en-IN";
+      u.rate = parseFloat(document.getElementById("rate").value);
+      u.onend = () => el.classList.remove("speaking");
+      synth.speak(u);
     }
 
     function speakWord(word) {
-      stopSpeech();
-      const utterance = new SpeechSynthesisUtterance(word);
-      utterance.lang = "en-IN";
-      utterance.rate = 0.65; // Slower for decoding
-      synth.speak(utterance);
+      stopAudio();
+      const u = new SpeechSynthesisUtterance(word);
+      u.lang = "en-IN";
+      u.rate = 0.65;
+      synth.speak(u);
     }
 
-    function readFullParagraph(cardIdx) {
-      stopSpeech();
-      const sentences = studyData[cardIdx].sentences;
-      let currentIdx = 0;
-
-      function nextSentence() {
-        if (currentIdx < sentences.length) {
-          const elId = `sent-${cardIdx}-${currentIdx}`;
-          const text = sentences[currentIdx];
-          currentIdx++;
-
-          const utterance = new SpeechSynthesisUtterance(text);
-          utterance.lang = "en-IN";
-          utterance.rate = parseFloat(document.getElementById("rateSelect").value);
-
-          clearHighlights();
-          const el = document.getElementById(elId);
-          if (el) el.classList.add("speaking");
-
-          utterance.onend = () => {
-            if (el) el.classList.remove("speaking");
-            nextSentence();
+    function readAll(cIdx) {
+      stopAudio();
+      const pts = data[cIdx].points;
+      let i = 0;
+      function next() {
+        if (i < pts.length) {
+          const el = document.getElementById(`pt-${cIdx}-${i}`);
+          clearHighlight();
+          el.classList.add("speaking");
+          const u = new SpeechSynthesisUtterance(pts[i]);
+          u.lang = "en-IN";
+          u.rate = parseFloat(document.getElementById("rate").value);
+          i++;
+          u.onend = () => {
+            el.classList.remove("speaking");
+            next();
           };
-
-          synth.speak(utterance);
+          synth.speak(u);
         }
       }
-
-      nextSentence();
+      next();
     }
 
-    function togglePanel(panelId) {
-      const panel = document.getElementById(panelId);
-      panel.classList.toggle("active");
+    function toggle(id) {
+      document.getElementById(id).classList.toggle("active");
     }
-
-    renderCards();
   </script>
 </body>
 </html>
