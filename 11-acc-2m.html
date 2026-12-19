@@ -1,127 +1,412 @@
-
 <!DOCTYPE html>
 <html lang="ta">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>11-ஆம் வகுப்பு கணக்குப்பதிவியல் – எளிய விடைகள் (2 மதிப்பெண்கள்)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Figtree:wght@500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f1f5f9;
-      --card-bg: #ffffff;
-      --primary: #1d4ed8;
-      --primary-soft: #dbeafe;
-      --accent-green: #15803d;
-      --accent-green-soft: #dcfce7;
-      --danger: #b91c1c;
-      --danger-soft: #fee2e2;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --border: #cbd5e1;
+      --bg: #FAF9F6;
+      --card-bg: #FFFFFF;
+      --surface-soft: #F3F7F7;
+      --surface-answer: #F0F8F4;
+      --surface-clue: #FDF6E6;
+      --primary: #0F7C8A;
+      --primary-hover: #0B636E;
+      --primary-soft: #E3F1F3;
+      --accent-green: #1D5E3A;
+      --accent-green-bright: #2E7D4F;
+      --accent-green-soft: #E2F2E8;
+      --amber: #9A5B00;
+      --amber-soft: #FDF3DC;
+      --danger: #B3261E;
+      --danger-soft: #FCECEB;
+      --text: #1B2B33;
+      --text-muted: #46585F;
+      --border: #D5E3E5;
+      --border-strong: #B4CCD0;
+      --shadow-sm: 0 2px 6px rgba(27, 43, 51, 0.05);
+      --shadow-card: 0 8px 24px rgba(15, 124, 138, 0.07), 0 2px 6px rgba(27, 43, 51, 0.04);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --user-font-scale: 1;
+      --font-sans: "Noto Sans Tamil", "Atkinson Hyperlegible", "Figtree", system-ui, -apple-system, sans-serif;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
+
+    html { scroll-behavior: smooth; }
 
     body {
       background: var(--bg);
       color: var(--text);
+      font-family: var(--font-sans);
+      font-size: calc(16px * var(--user-font-scale));
+      line-height: 1.65;
       margin: 0;
-      padding: 16px 12px 36px;
+      padding: 16px 12px 44px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 1000;
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 12px; }
+
+    :focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
 
     .app-container {
       width: 100%;
-      max-width: 720px;
+      max-width: 780px;
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
-    header {
-      text-align: center;
-      padding: 4px 0;
-    }
-
-    h1 {
-      font-size: 21px;
-      margin: 0 0 6px 0;
-      color: var(--text);
-    }
-
-    .sub-heading {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--primary);
-      margin: 0;
-    }
-
-    .settings-panel {
+    /* Header */
+    .app-header {
       background: var(--card-bg);
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      border: 1px solid var(--border);
+      border-top: 6px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .control-row {
+    .eyebrow-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .eyebrow {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .mastery-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mastery-chip {
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+      border: 1px solid #96CFAF;
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .btn-reset {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn-reset:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #E3A9A6;
+    }
+
+    h1 {
+      font-size: clamp(1.3rem, 3.2vw, 1.75rem);
+      font-weight: 800;
+      margin: 0 0 4px 0;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .sub-heading {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Settings Panel */
+    .settings-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ctrl-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       gap: 10px;
     }
 
+    .ctrl-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1 1 240px;
+      min-width: 0;
+    }
+
+    .speed-group { flex: 0 1 190px; }
+
+    .ctrl-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
     select {
-      font-size: 15px;
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
       font-weight: 600;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 2px solid var(--border);
-      background: #ffffff;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: #FFFFFF;
       color: var(--text);
-      outline: none;
       cursor: pointer;
       width: 100%;
     }
+    select:hover { border-color: var(--primary); }
 
-    .view-toggle-btn {
-      font-size: 15px;
+    .seg-group {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
       font-weight: 700;
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 2px solid var(--primary);
-      background: var(--primary-soft);
-      color: var(--primary);
+      padding: 7px 12px;
+      border-radius: 9px;
       cursor: pointer;
+      min-height: 36px;
+      white-space: nowrap;
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(15, 124, 138, 0.25);
+    }
+
+    .toggle-chip {
+      border: 1.5px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 38px;
+    }
+    .toggle-chip:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .toggle-chip[aria-pressed="true"] {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .font-scaler {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 6px;
+      margin-left: auto;
     }
 
-    .view-toggle-btn.active {
+    .font-btn {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 0.82rem;
+      min-width: 34px;
+      height: 32px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .font-btn:hover { background: var(--primary-soft); color: var(--primary); }
+
+    .font-pct {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      min-width: 42px;
+      text-align: center;
+    }
+
+    /* Sticky Speech Dock */
+    .sticky-speech-dock {
+      position: sticky;
+      top: 8px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 8px 12px;
+      box-shadow: 0 4px 14px rgba(27, 43, 51, 0.08);
+    }
+
+    .speech-status {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
       background: var(--primary);
-      color: #ffffff;
+      flex-shrink: 0;
     }
 
+    .sticky-speech-dock.is-speaking {
+      border-color: var(--danger);
+      background: #FFF8F7;
+    }
+    .sticky-speech-dock.is-speaking .status-dot {
+      background: var(--danger);
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.65; }
+    }
+
+    .btn-stop-dock {
+      border: 0;
+      background: var(--danger);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      min-height: 36px;
+      white-space: nowrap;
+    }
+    .btn-stop-dock:disabled {
+      background: #CFD8DC;
+      color: #5C6E75;
+      cursor: not-allowed;
+    }
+
+    /* Unit Banner */
+    .unit-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--primary) 0%, #0A5E69 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+    }
+    .unit-heading {
+      margin: 0;
+      font-size: clamp(1.05rem, 2.5vw, 1.28rem);
+      font-weight: 800;
+    }
+    .unit-stats {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* Card View */
     .card {
       background: var(--card-bg);
-      border: 3px solid var(--border);
-      border-radius: 20px;
-      padding: 22px 18px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      border: 1.5px solid var(--border);
+      border-top: 6px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
+    }
+    .card.is-mastered {
+      border-top-color: var(--accent-green-bright);
+      background: #FBFEFC;
     }
 
     .badge-row {
@@ -133,204 +418,305 @@
     }
 
     .step-pill {
-      background: #e2e8f0;
-      color: #334155;
-      font-size: 14px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.86rem;
       font-weight: 800;
-      padding: 6px 14px;
-      border-radius: 30px;
+      padding: 5px 13px;
+      border-radius: 999px;
     }
+    .card.is-mastered .step-pill { background: var(--accent-green-bright); }
 
     .mark-pill {
-      background: #dcfce7;
-      color: #166534;
-      font-size: 13px;
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+      font-size: 0.8rem;
       font-weight: 800;
-      padding: 5px 12px;
-      border-radius: 20px;
-      border: 1px solid #bbf7d0;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid #B5DEC5;
     }
 
-    .word-hint {
-      font-size: 13px;
+    .btn-clue {
+      border: 1.5px solid #E2BE72;
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
       font-weight: 700;
-      color: var(--primary);
-      background: var(--primary-soft);
       padding: 6px 12px;
-      border-radius: 20px;
-      display: inline-flex;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 36px;
+    }
+    .btn-clue[aria-expanded="true"] {
+      background: var(--amber);
+      color: #FFFFFF;
+      border-color: var(--amber);
+    }
+
+    .clue-box {
+      background: var(--surface-clue);
+      border: 1.5px solid #E7C882;
+      border-left: 5px solid var(--amber);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-size: 0.94rem;
+      color: #5C3800;
+    }
+    .clue-box[hidden] { display: none; }
+    .clue-head {
+      display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 800;
+      color: var(--amber);
+      margin-bottom: 4px;
+    }
+
+    .section-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
     }
 
     .section-title {
-      font-size: 14px;
+      font-size: 0.8rem;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      margin-bottom: 6px;
+      color: var(--primary);
+      letter-spacing: 0.02em;
     }
+    .answer-content .section-title { color: var(--accent-green); }
 
     .reading-text {
-      font-size: 22px;
+      font-size: calc(1.22rem * var(--user-font-scale));
       line-height: 1.8;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
       color: var(--text);
-      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .text-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 5px;
     }
 
     .clickable-word {
-      display: inline-block;
+      border: 1px solid transparent;
+      background: transparent;
+      color: inherit;
+      font-family: var(--font-sans);
+      font-size: inherit;
+      font-weight: inherit;
+      line-height: 1.45;
       padding: 2px 5px;
-      margin: 1px 0;
-      border-radius: 8px;
+      border-radius: 7px;
       cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
-      border-bottom: 2px dotted transparent;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
     }
-
     .clickable-word:hover {
-      background-color: #e0f2fe;
-      border-bottom-color: var(--primary);
+      background-color: var(--primary-soft);
+      border-color: #B4D7DC;
     }
-
     .clickable-word.word-speaking {
-      background-color: #fef08a;
-      color: #854d0e;
+      background-color: #FEF08A;
+      color: #854D0E;
       font-weight: 800;
-      border-bottom: 2px solid #ca8a04;
-      transform: scale(1.05);
+      border-color: #CA8A04;
     }
 
     .action-btn {
-      width: 100%;
-      min-height: 52px;
-      font-size: 17px;
-      font-weight: 700;
-      border-radius: 14px;
-      border: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      box-shadow: 0 3px 0 rgba(0,0,0,0.12);
-      transition: transform 0.1s ease;
-    }
-
-    .action-btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 rgba(0,0,0,0.12);
-    }
-
-    .btn-audio {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 800;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: 1.5px solid #A8CFD5;
       background: var(--primary-soft);
       color: var(--primary);
-      border: 2px solid #bfdbfe;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .action-btn:hover { background: #CFE8EC; }
+    .action-btn.playing {
+      background: var(--danger);
+      color: #FFFFFF;
+      border-color: var(--danger);
     }
 
-    .btn-audio.playing {
-      background: var(--danger-soft);
-      color: var(--danger);
-      border-color: #fecaca;
+    .btn-audio-a {
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+      border-color: #96CFAF;
+    }
+    .btn-audio-a:hover { background: #CDE8D7; }
+
+    .btn-reveal {
+      width: 100%;
+      min-height: 50px;
+      font-size: 1rem;
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+      border: 2px solid #96CFAF;
+      box-shadow: 0 3px 0 rgba(29, 94, 58, 0.16);
     }
 
     .answer-wrapper {
-      margin-top: 6px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-    }
-
-    .btn-reveal {
-      background: var(--accent-green-soft);
-      color: var(--accent-green);
-      border: 2px solid #bbf7d0;
+      gap: 12px;
     }
 
     .answer-content {
-      background: #f8fafc;
-      border: 2px dashed var(--border);
-      border-radius: 16px;
-      padding: 16px;
+      background: var(--surface-answer);
+      border: 1.5px solid #BFE0CE;
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
       display: none;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
     }
+    .answer-content.show { display: flex; }
 
-    .answer-content.show {
+    /* Reading Practice */
+    .practice-box {
+      background: #F4F7FC;
+      border: 1.5px solid #C5D4EB;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .practice-head {
       display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .practice-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #1E4A8A;
+    }
+    .btn-mic {
+      border: 0;
+      background: #1E4A8A;
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      min-height: 38px;
+    }
+    .btn-mic.listening { background: var(--danger); }
+    .practice-result {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--text);
     }
 
+    .card-footer {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn-mastery {
+      border: 1.5px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 42px;
+    }
+    .btn-mastery:hover { border-color: var(--accent-green-bright); background: var(--accent-green-soft); }
+    .btn-mastery[aria-pressed="true"] {
+      background: var(--accent-green-bright);
+      border-color: var(--accent-green-bright);
+      color: #FFFFFF;
+    }
+
+    .kbd-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Navigation Grid */
     .nav-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 12px;
     }
 
     .btn-nav {
-      min-height: 56px;
-      font-size: 18px;
+      min-height: 52px;
+      font-family: var(--font-sans);
+      font-size: 0.98rem;
       font-weight: 800;
-      border-radius: 16px;
-      border: none;
-      background: var(--primary);
-      color: #ffffff;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 4px 0 #172554;
+      box-shadow: 0 2px 0 rgba(27, 43, 51, 0.08);
     }
-
-    .btn-nav:active:not(:disabled) {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #172554;
+    .btn-nav:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
     }
-
     .btn-nav:disabled {
-      background: #cbd5e1;
-      color: #94a3b8;
-      box-shadow: none;
+      opacity: 0.45;
       cursor: not-allowed;
+      box-shadow: none;
     }
 
+    /* Full List View */
     #listViewContainer {
       display: none;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .chapter-group {
-      background: var(--card-bg);
-      border: 2px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
-    .chapter-header {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--primary);
-      background: var(--primary-soft);
-      padding: 10px 14px;
-      border-radius: 12px;
-      margin: 0;
-    }
-
     .list-item-card {
-      border: 2px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 14px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-top: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       gap: 10px;
-      background: #ffffff;
+    }
+    .list-item-card.is-mastered {
+      border-top-color: var(--accent-green-bright);
+      background: #FBFEFC;
     }
 
     .list-q-row {
@@ -338,133 +724,276 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .mini-audio-btn {
-      font-size: 14px;
-      font-weight: 700;
-      padding: 8px 12px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 7px 12px;
       border-radius: 10px;
-      border: 2px solid #bfdbfe;
+      border: 1.5px solid #A8CFD5;
       background: var(--primary-soft);
       color: var(--primary);
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
+      min-height: 36px;
     }
-
+    .mini-audio-btn.btn-a {
+      border-color: #96CFAF;
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+    }
     .mini-audio-btn.playing {
-      background: var(--danger-soft);
-      color: var(--danger);
-      border-color: #fecaca;
+      background: var(--danger);
+      color: #FFFFFF;
+      border-color: var(--danger);
     }
 
+    .empty-state {
+      background: var(--card-bg);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 26px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
     .credit-tag {
-      font-size: 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--text-muted);
-      line-height: 1.6;
+      line-height: 1.65;
       text-align: center;
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
+      margin-top: 6px;
+      padding: 14px 16px;
+    }
+    .credit-tag strong { color: var(--text); }
+
+    /* Reset Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+    .modal-backdrop[hidden] { display: none; }
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: var(--radius);
+      max-width: 380px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      border-top: 5px solid var(--danger);
+    }
+    .modal-card h3 { margin: 0 0 8px; font-size: 1.06rem; }
+    .modal-card p { margin: 0 0 16px; font-size: 0.92rem; color: var(--text-muted); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    .btn-modal-cancel {
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn-modal-confirm {
+      border: 0;
+      background: var(--danger);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 560px) {
+      body { padding: 10px 8px 36px; }
+      .app-header { padding: 14px 14px; }
+      .card { padding: 15px 13px; }
+      .font-scaler { margin-left: 0; }
+      .kbd-hint { display: none; }
     }
   </style>
 </head>
 <body>
+<a href="#main-workspace" class="skip-link">நேரடியாகப் பயிற்சிக்குச் செல்ல</a>
 
 <div class="app-container">
-  <header>
+  <header class="app-header">
+    <div class="eyebrow-row">
+      <span class="eyebrow">11-ஆம் வகுப்பு – தமிழ் வழி (14 அலகுகள்)</span>
+      <div class="mastery-bar">
+        <span class="mastery-chip" id="masterySummary" aria-live="polite">பயின்றவை: 0 / 73</span>
+        <button type="button" class="btn-reset" id="btnResetOpen">பதிவை அழி</button>
+      </div>
+    </div>
     <h1>11-ஆம் வகுப்பு – கணக்குப்பதிவியல்</h1>
-    <div class="sub-heading">எளிய கற்றல் – 14 அலகுகள் – மிகக் குறுகிய வினாக்கள் (2 மதிப்பெண்கள்)</div>
+    <p class="sub-heading">எளிய கற்றல் – மிகக் குறுகிய வினாக்கள் (2 மதிப்பெண்கள்) • எந்தச் சொல்லையும் தொட்டால் வாசிக்கும்</p>
   </header>
 
-  <div class="settings-panel">
-    <div>
-      <label for="chapterSelect" style="font-weight: 700; font-size: 13px; color: var(--text-muted); display:block; margin-bottom:4px;">அலகு தேர்வு (Unit):</label>
-      <select id="chapterSelect" aria-label="அலகு தேர்வு"></select>
-    </div>
-
-    <div class="control-row">
-      <div style="display: flex; align-items: center; gap: 8px; flex: 1; min-width: 200px;">
-        <label for="speedSelect" style="font-weight: 700; font-size: 14px; white-space: nowrap;">வேகம்:</label>
-        <select id="speedSelect">
+  <section class="settings-panel" aria-label="பயிற்சி அமைப்புகள்">
+    <div class="ctrl-row">
+      <div class="ctrl-group">
+        <label class="ctrl-label" for="chapterSelect">அலகு தேர்வு (Unit):</label>
+        <select id="chapterSelect" aria-label="அலகு தேர்வு"></select>
+      </div>
+      <div class="ctrl-group speed-group">
+        <label class="ctrl-label" for="speedSelect">வாசிப்பு வேகம்:</label>
+        <select id="speedSelect" aria-label="வாசிப்பு வேகம்">
           <option value="0.7">0.7x (மிக மெதுவாக)</option>
           <option value="0.85" selected>0.85x (மெதுவாக)</option>
           <option value="1.0">1.0x (சாதாரண வேகம்)</option>
         </select>
       </div>
-
-      <button id="viewModeBtn" class="view-toggle-btn" onclick="toggleViewMode()">
-        <span>📋</span> <span id="viewModeLabel">முழுப் பட்டியல் (All List)</span>
-      </button>
     </div>
+
+    <div class="ctrl-row">
+      <div class="seg-group" role="group" aria-label="பயிற்சி முறை">
+        <button type="button" class="seg-btn" id="modeStudyBtn" aria-pressed="true">படித்தல்</button>
+        <button type="button" class="seg-btn" id="modePracticeBtn" aria-pressed="false">வாசிப்புப் பயிற்சி</button>
+      </div>
+
+      <div class="seg-group" role="group" aria-label="காட்சி முறை">
+        <button type="button" class="seg-btn" id="viewCardBtn" aria-pressed="true">அட்டை வடிவம்</button>
+        <button type="button" class="seg-btn" id="viewListBtn" aria-pressed="false">முழுப் பட்டியல்</button>
+      </div>
+
+      <div class="font-scaler" role="group" aria-label="எழுத்து அளவு">
+        <button type="button" class="font-btn" id="fontDecBtn" aria-label="எழுத்தைச் சிறியதாக்கு">A-</button>
+        <span class="font-pct" id="fontPct">100%</span>
+        <button type="button" class="font-btn" id="fontIncBtn" aria-label="எழுத்தைப் பெரிதாக்கு">A+</button>
+      </div>
+    </div>
+
+    <div class="ctrl-row">
+      <button type="button" class="toggle-chip" id="toggleRecallBtn" aria-pressed="true">பதிலை மறைத்துப் படி (சுய தேர்வு)</button>
+      <button type="button" class="toggle-chip" id="toggleHideMasteredBtn" aria-pressed="false">பயின்றவற்றை மறை</button>
+    </div>
+  </section>
+
+  <div class="sticky-speech-dock" id="speechDock" role="region" aria-label="ஒலி கட்டுப்பாடு">
+    <div class="speech-status" role="status" aria-live="polite">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="speechStatusText">தயார்: கேள்வி, பதில் அல்லது எந்தவொரு சொல்லையும் தொட்டுக் கேட்கலாம்</span>
+    </div>
+    <button type="button" class="btn-stop-dock" id="btnStopAll" disabled>■ நிறுத்து</button>
   </div>
 
-  <!-- Card View -->
-  <div id="cardViewContainer" style="display: flex; flex-direction: column; gap: 14px;">
-    <div class="card">
-      <div class="badge-row">
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <span class="step-pill" id="counterBadge">கேள்வி 1</span>
-          <span class="mark-pill">எளிய விடை (2 மதிப்பெண்)</span>
+  <main id="main-workspace">
+    <div class="unit-banner">
+      <h2 class="unit-heading" id="currentChapterLabel">அலகு 1: கணக்கியல் அறிமுகம்</h2>
+      <span class="unit-stats" id="unitStats">இப்பகுதியில் பயின்றவை: 0 / 6</span>
+    </div>
+
+    <!-- Card View -->
+    <div id="cardViewContainer" style="display: flex; flex-direction: column; gap: 14px; margin-top: 12px;">
+      <article class="card" id="studyCard">
+        <div class="badge-row">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="step-pill" id="counterBadge">கேள்வி 1 / 6</span>
+            <span class="mark-pill">எளிய விடை (2 மதிப்பெண்)</span>
+          </div>
+          <button type="button" class="btn-clue" id="btnClue" aria-expanded="false" aria-controls="clueBox">💡 எளிய குறிப்பு</button>
         </div>
-        <span class="word-hint">👆 எந்தச் சொல்லையும் தொட்டால் வாசிக்கும்</span>
-      </div>
 
-      <div id="currentChapterLabel" style="font-size: 15px; font-weight: 800; color: var(--primary);"></div>
-
-      <div>
-        <div class="section-title">கேள்வி</div>
-        <div id="qText" class="reading-text"></div>
-        <div style="margin-top: 12px;">
-          <button id="btnAudioQ" class="action-btn btn-audio" onclick="toggleAudio('q')">
-            <span>🔊</span> <span id="labelAudioQ">கேள்வியை வாசி</span>
-          </button>
+        <div class="clue-box" id="clueBox" hidden>
+          <div class="clue-head">
+            <span>எளிய விளக்கம்</span>
+            <button type="button" class="mini-audio-btn" id="btnAudioClue">🔊 கேள்</button>
+          </div>
+          <div id="clueText"></div>
         </div>
-      </div>
 
-      <hr style="border: none; border-top: 2px solid #f1f5f9; margin: 2px 0;" />
-
-      <div class="answer-wrapper">
-        <button id="btnReveal" class="action-btn btn-reveal" onclick="toggleRevealAnswer()">
-          <span>👁️</span> <span id="labelReveal">பதிலைக் காட்டு</span>
-        </button>
-
-        <div id="answerSection" class="answer-content">
-          <div class="section-title">பதில்</div>
-          <div id="aText" class="reading-text"></div>
-          <div>
-            <button id="btnAudioA" class="action-btn btn-audio" onclick="toggleAudio('a')">
-              <span>🔊</span> <span id="labelAudioA">பதிலை வாசி</span>
+        <div>
+          <div class="section-bar">
+            <span class="section-title">கேள்வி</span>
+            <button type="button" id="btnAudioQ" class="action-btn">
+              <span>🔊</span> <span id="labelAudioQ">கேள்வியை வாசி</span>
             </button>
           </div>
+          <div id="qText" class="reading-text"></div>
         </div>
+
+        <div class="answer-wrapper">
+          <button type="button" id="btnReveal" class="action-btn btn-reveal" aria-expanded="false" aria-controls="answerSection">
+            <span>👁️</span> <span id="labelReveal">பதிலைக் காட்டு</span>
+          </button>
+
+          <div id="answerSection" class="answer-content">
+            <div class="section-bar">
+              <span class="section-title">பதில்</span>
+              <button type="button" id="btnAudioA" class="action-btn btn-audio-a">
+                <span>🔊</span> <span id="labelAudioA">பதிலை வாசி</span>
+              </button>
+            </div>
+            <div id="aText" class="reading-text"></div>
+          </div>
+        </div>
+
+        <div class="practice-box" id="practiceBox" hidden>
+          <div class="practice-head">
+            <span class="practice-title">🎤 வாசிப்புப் பயிற்சி (தமிழில் வாசித்துப் பாருங்கள்)</span>
+            <button type="button" class="btn-mic" id="btnMic">பேசத் தொடங்கு</button>
+          </div>
+          <div class="practice-result" id="practiceResult">விடையைச் சத்தமாக வாசிக்க "பேசத் தொடங்கு" என்பதைத் தொடவும்.</div>
+        </div>
+
+        <div class="card-footer">
+          <button type="button" class="btn-mastery" id="btnMastery" aria-pressed="false">○ பயின்றதாகக் குறி</button>
+          <span class="kbd-hint">விசைப்பலகை: ← → அட்டை | Space பதில் | Esc நிறுத்து</span>
+        </div>
+      </article>
+
+      <div class="nav-grid">
+        <button type="button" id="prevBtn" class="btn-nav">⬅ முந்தையது</button>
+        <button type="button" id="nextBtn" class="btn-nav">அடுத்தது ➡</button>
       </div>
     </div>
 
-    <div class="nav-grid">
-      <button id="prevBtn" class="btn-nav" onclick="navigate(-1)">⬅ முந்தையது</button>
-      <button id="nextBtn" class="btn-nav" onclick="navigate(1)">அடுத்தது ➡</button>
-    </div>
-  </div>
+    <!-- Full List View -->
+    <div id="listViewContainer" style="margin-top: 12px;"></div>
+  </main>
 
-  <!-- Full List View -->
-  <div id="listViewContainer"></div>
-
-  <div class="credit-tag">
-    உள்ளடக்கிய கல்வி உதவி &amp; வடிவமைப்பு:<br>
+  <footer class="credit-tag">
+    <strong>உள்ளடக்கிய கல்வி உதவி &amp; வடிவமைப்பு:</strong><br />
     யோகவதி முத்து T, பட்டதாரி ஆசிரியர் (IEDSS)
-  </div>
+  </footer>
 </div>
 
-<audio id="remoteAudioPlayer" style="display: none;"></audio>
+<audio id="remoteAudioPlayer" preload="none" style="display: none;"></audio>
+
+<div class="modal-backdrop" id="resetModal" hidden role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+  <div class="modal-card">
+    <h3 id="resetModalTitle">பயிற்சிப் பதிவை அழிக்கவா?</h3>
+    <p>அனைத்து அலகுகளிலும் குறித்த "பயின்றவை" பதிவு நீக்கப்படும்.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn-modal-cancel" id="btnResetCancel">வேண்டாம்</button>
+      <button type="button" class="btn-modal-confirm" id="btnResetConfirm">ஆம், அழி</button>
+    </div>
+  </div>
+</div>
 
 <script>
 const data = [
   {
     chapter: "அலகு 1: கணக்கியல் அறிமுகம்",
     lang: "ta-IN",
+    clue: "வணிகத்தின் பண வரவு செலவுகளைக் கண்டுபிடித்து, கணக்கிட்டு, முடிவு எடுக்க உதவும் பதிவு முறையே கணக்கியல்.",
     items: [
       {
         q: "1. கணக்கியலை வரையறு.",
@@ -495,6 +1024,7 @@ const data = [
   {
     chapter: "அலகு 2: கணக்கியலின் கருத்துக் கட்டமைப்பு",
     lang: "ta-IN",
+    clue: "எல்லா நிறுவனங்களும் கணக்கை ஒரே மாதிரி சரியாக எழுதப் பின்பற்றும் அடிப்படை விதிகளும் மரபுகளும்.",
     items: [
       {
         q: "1. கணக்கேடுகள் பராமரிப்பை வரையறு.",
@@ -521,6 +1051,7 @@ const data = [
   {
     chapter: "அலகு 3: முதன்மைப் பதிவேடுகள்",
     lang: "ta-IN",
+    clue: "ஆள் = பெறு/தரு; சொத்து = உள்ளே/வெளியே; பெயரளவு = செலவு/வருமானம் என்ற பொன்னான விதிகள் இப்பாடத்தின் அடிப்படை.",
     items: [
       {
         q: "1. ஆதார ஆவணங்கள் என்றால் என்ன?",
@@ -551,6 +1082,7 @@ const data = [
   {
     chapter: "அலகு 4: பேரேடு",
     lang: "ta-IN",
+    clue: "குறிப்பேட்டில் கலந்திருக்கும் கணக்குகளை ஒவ்வொரு தலைப்புக்கும் தனித்தனிப் பக்கமாகப் பிரித்து எழுதும் புத்தகம் பேரேடு.",
     items: [
       {
         q: "1. பேரேடு என்றால் என்ன?",
@@ -577,6 +1109,7 @@ const data = [
   {
     chapter: "அலகு 5: இருப்பாய்வு",
     lang: "ta-IN",
+    clue: "பேரேட்டுக் கணக்குகளின் கூட்டல்/கழித்தல் சரியாக உள்ளதா எனச் சரிபார்க்கத் தயாரிக்கும் பற்று-வரவுப் பட்டியல்.",
     items: [
       {
         q: "1. இருப்பாய்வு என்றால் என்ன?",
@@ -603,6 +1136,7 @@ const data = [
   {
     chapter: "அலகு 6: துணை ஏடுகள் - I",
     lang: "ta-IN",
+    clue: "கடன் கொள்முதல், கடன் விற்பனை, சரக்குத் திருப்பம் போன்ற ஒரே மாதிரி கணக்குகளைப் பிரித்து எழுதும் தனித்தனி ஏடுகள்.",
     items: [
       {
         q: "1. துணை ஏடுகள் என்றால் என்ன? அதன் வகைகள் யாவை?",
@@ -633,6 +1167,7 @@ const data = [
   {
     chapter: "அலகு 7: துணை ஏடுகள் - II",
     lang: "ta-IN",
+    clue: "பணம் (ரொக்கம்) உள்ளே வருவதையும் வெளியே போவதையும் மட்டுமே பதிவு செய்யும் ஏடுகள் ரொக்க ஏடுகள்.",
     items: [
       {
         q: "1. ரொக்க ஏடு என்றால் என்ன?",
@@ -659,6 +1194,7 @@ const data = [
   {
     chapter: "அலகு 8: வங்கிச் சரிகட்டும் பட்டியல்",
     lang: "ta-IN",
+    clue: "நம் ரொக்க ஏட்டு இருப்பும் வங்கிப் பாஸ்புக் இருப்பும் ஒத்துப்போகாதபோது காரணத்தைக் கண்டு சரிசெய்யும் பட்டியல்.",
     items: [
       {
         q: "1. வங்கிச் சரிகட்டும் பட்டியல் என்றால் என்ன?",
@@ -685,6 +1221,7 @@ const data = [
   {
     chapter: "அலகு 9: பிழைத் திருத்தம்",
     lang: "ta-IN",
+    clue: "கணக்குப் புத்தகத்தில் பேனாவால் அடித்துத் திருத்தாமல், சரியான திருத்தப் பதிவின் மூலம் பிழைகளை நீக்கும் முறை.",
     items: [
       {
         q: "1. பிழைகள் என்றால் என்ன?",
@@ -711,6 +1248,7 @@ const data = [
   {
     chapter: "அலகு 10: தேய்மானக் கணக்கியல்",
     lang: "ta-IN",
+    clue: "இயந்திரம், வண்டி போன்ற நிலைச் சொத்துகளைப் பயன்படுத்தும்போது அவற்றின் மதிப்பு தேய்ந்து குறைவதே தேய்மானம்.",
     items: [
       {
         q: "1. தேய்மானம் என்றால் என்ன?",
@@ -737,6 +1275,7 @@ const data = [
   {
     chapter: "அலகு 11: முதலின மற்றும் வருவாயின நடவடிக்கைகள்",
     lang: "ta-IN",
+    clue: "பல ஆண்டு பயன் தரும் பெரிய செலவு = முதலினம்; தினமும்/மாதமும் வரும் வழக்கமான செலவு = வருவாயினம்.",
     items: [
       {
         q: "1. முதலினச் செலவு என்றால் என்ன? இரண்டு எடுத்துக்காட்டுகள் தருக.",
@@ -763,6 +1302,7 @@ const data = [
   {
     chapter: "அலகு 12: தனியாள் வணிகரின் இறுதிக் கணக்குகள் - I",
     lang: "ta-IN",
+    clue: "வியாபாரக் கணக்கு = மொத்த இலாபம்; இலாப நட்டக் கணக்கு = நிகர இலாபம்; இருப்புநிலைக் குறிப்பு = சொத்து & பொறுப்பு.",
     items: [
       {
         q: "1. இறுதிக் கணக்குகள் என்றால் என்ன?",
@@ -789,6 +1329,7 @@ const data = [
   {
     chapter: "அலகு 13: தனியாள் வணிகரின் இறுதிக் கணக்குகள் - II",
     lang: "ta-IN",
+    clue: "ஆண்டு இறுதியில் விடுபட்ட செலவு, வருமானம், வாராக்கடன், இறுதிச் சரக்கிருப்பு ஆகியவற்றைச் சரிசெய்யும் பதிவுகள்.",
     items: [
       {
         q: "1. சரிசெய்தல் பதிவுகள் என்றால் என்ன?",
@@ -815,6 +1356,7 @@ const data = [
   {
     chapter: "அலகு 14: கணினிமயக் கணக்கியல்",
     lang: "ta-IN",
+    clue: "நோட்டுப் புத்தகத்திற்குப் பதில் கணினியும் Tally போன்ற மென்பொருளும் கொண்டு வேகமாகக் கணக்கு எழுதும் முறை.",
     items: [
       {
         q: "1. கணினிமயக் கணக்கியல் முறை என்றால் என்ன?",
@@ -840,33 +1382,65 @@ const data = [
   }
 ];
 
-let selectedChapterVal = "0";
-let filteredList = [];
+const STORAGE_KEY = "tyogav_11_acc_2m_v2";
+const TOTAL_ITEMS = data.reduce((sum, c) => sum + c.items.length, 0);
+
+let selectedChapterIdx = 0;
+let visibleList = [];
 let itemIdx = 0;
 let isListView = false;
+let practiceMode = false;
+let recallMode = true;
+let hideMastered = false;
+let fontScale = 1;
+let masteredMap = {};
+let isAnswerRevealed = false;
+let isClueOpen = false;
 
 let synth = window.speechSynthesis;
 let availableVoices = [];
 let activePlayingTarget = null;
-let activeWordSpan = null;
+let activeWordBtn = null;
 let activeListBtn = null;
-let isAnswerRevealed = false;
+let activeRecognition = null;
+let ttsCancelled = true;
 
+// DOM Refs
 const audioPlayer = document.getElementById("remoteAudioPlayer");
 const chapterSelect = document.getElementById("chapterSelect");
 const speedSelect = document.getElementById("speedSelect");
-const viewModeBtn = document.getElementById("viewModeBtn");
-const viewModeLabel = document.getElementById("viewModeLabel");
+const modeStudyBtn = document.getElementById("modeStudyBtn");
+const modePracticeBtn = document.getElementById("modePracticeBtn");
+const viewCardBtn = document.getElementById("viewCardBtn");
+const viewListBtn = document.getElementById("viewListBtn");
+const fontDecBtn = document.getElementById("fontDecBtn");
+const fontIncBtn = document.getElementById("fontIncBtn");
+const fontPct = document.getElementById("fontPct");
+const toggleRecallBtn = document.getElementById("toggleRecallBtn");
+const toggleHideMasteredBtn = document.getElementById("toggleHideMasteredBtn");
+
+const masterySummary = document.getElementById("masterySummary");
+const unitStats = document.getElementById("unitStats");
+const currentChapterLabel = document.getElementById("currentChapterLabel");
+
+const speechDock = document.getElementById("speechDock");
+const speechStatusText = document.getElementById("speechStatusText");
+const btnStopAll = document.getElementById("btnStopAll");
 
 const cardViewContainer = document.getElementById("cardViewContainer");
 const listViewContainer = document.getElementById("listViewContainer");
+const studyCard = document.getElementById("studyCard");
 
-const currentChapterLabel = document.getElementById("currentChapterLabel");
 const qText = document.getElementById("qText");
 const aText = document.getElementById("aText");
 const counterBadge = document.getElementById("counterBadge");
 const prevBtn = document.getElementById("prevBtn");
 const nextBtn = document.getElementById("nextBtn");
+
+const btnClue = document.getElementById("btnClue");
+const clueBox = document.getElementById("clueBox");
+const clueText = document.getElementById("clueText");
+const btnAudioClue = document.getElementById("btnAudioClue");
 
 const answerSection = document.getElementById("answerSection");
 const btnReveal = document.getElementById("btnReveal");
@@ -877,14 +1451,233 @@ const labelAudioQ = document.getElementById("labelAudioQ");
 const btnAudioA = document.getElementById("btnAudioA");
 const labelAudioA = document.getElementById("labelAudioA");
 
+const practiceBox = document.getElementById("practiceBox");
+const btnMic = document.getElementById("btnMic");
+const practiceResult = document.getElementById("practiceResult");
+const btnMastery = document.getElementById("btnMastery");
+
+const resetModal = document.getElementById("resetModal");
+const btnResetOpen = document.getElementById("btnResetOpen");
+const btnResetCancel = document.getElementById("btnResetCancel");
+const btnResetConfirm = document.getElementById("btnResetConfirm");
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    if (saved && typeof saved === "object") {
+      if (saved.masteredMap && typeof saved.masteredMap === "object") masteredMap = saved.masteredMap;
+      if (typeof saved.selectedChapterIdx === "number" && saved.selectedChapterIdx >= 0 && saved.selectedChapterIdx < data.length) {
+        selectedChapterIdx = saved.selectedChapterIdx;
+      }
+      if (typeof saved.speed === "string") speedSelect.value = saved.speed;
+      if (typeof saved.fontScale === "number") fontScale = Math.min(1.45, Math.max(0.85, saved.fontScale));
+      if (typeof saved.recallMode === "boolean") recallMode = saved.recallMode;
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      masteredMap,
+      selectedChapterIdx,
+      speed: speedSelect.value,
+      fontScale,
+      recallMode
+    }));
+  } catch (e) {}
+}
+
 function loadVoices() {
-  if (synth) {
-    availableVoices = synth.getVoices();
-  }
+  if (synth) availableVoices = synth.getVoices() || [];
 }
 loadVoices();
 if (synth && synth.onvoiceschanged !== undefined) {
   synth.onvoiceschanged = loadVoices;
+}
+
+function hasLocalVoice(lang) {
+  const prefix = lang.split("-")[0].toLowerCase();
+  return availableVoices.some(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
+}
+
+function setDockStatus(speaking, text) {
+  speechDock.classList.toggle("is-speaking", speaking);
+  btnStopAll.disabled = !speaking;
+  speechStatusText.textContent = text;
+}
+
+function resetAudioButtons() {
+  btnAudioQ.classList.remove("playing");
+  labelAudioQ.textContent = "கேள்வியை வாசி";
+  btnAudioA.classList.remove("playing");
+  labelAudioA.textContent = "பதிலை வாசி";
+  btnAudioClue.classList.remove("playing");
+  btnAudioClue.textContent = "🔊 கேள்";
+}
+
+function clearWordHighlight() {
+  if (activeWordBtn) {
+    activeWordBtn.classList.remove("word-speaking");
+    activeWordBtn = null;
+  }
+  if (activeListBtn) {
+    activeListBtn.classList.remove("playing");
+    activeListBtn.textContent = activeListBtn.dataset.origLabel || "🔊 வாசி";
+    activeListBtn = null;
+  }
+}
+
+function stopSpeech() {
+  ttsCancelled = true;
+  if (synth && synth.speaking) {
+    try { synth.cancel(); } catch (e) {}
+  }
+  try {
+    audioPlayer.pause();
+    audioPlayer.currentTime = 0;
+  } catch (e) {}
+  if (activeRecognition) {
+    try { activeRecognition.stop(); } catch (e) {}
+    activeRecognition = null;
+  }
+  resetAudioButtons();
+  clearWordHighlight();
+  activePlayingTarget = null;
+  setDockStatus(false, "தயார்: கேள்வி, பதில் அல்லது எந்தவொரு சொல்லையும் தொட்டுக் கேட்கலாம்");
+}
+
+function splitChunks(text) {
+  const clean = String(text || "").replace(/\n/g, " ").replace(/\s+/g, " ").trim();
+  if (clean.length <= 160) return clean ? [clean] : [];
+  const parts = [];
+  let rest = clean;
+  while (rest.length > 160) {
+    let idx = rest.lastIndexOf(" ", 160);
+    if (idx < 40) idx = 160;
+    parts.push(rest.slice(0, idx).trim());
+    rest = rest.slice(idx).trim();
+  }
+  if (rest) parts.push(rest);
+  return parts;
+}
+
+function playRemoteChunks(chunks, i, lang, onDone) {
+  if (ttsCancelled || i >= chunks.length) {
+    onDone();
+    return;
+  }
+  const langCode = lang.split("-")[0];
+  const url = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(chunks[i])}&tl=${langCode}&client=tw-ob`;
+  audioPlayer.src = url;
+  audioPlayer.playbackRate = parseFloat(speedSelect.value) || 0.85;
+  audioPlayer.onended = () => playRemoteChunks(chunks, i + 1, lang, onDone);
+  audioPlayer.onerror = () => {
+    onDone();
+    setDockStatus(false, "ஒலி இயக்க முடியவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும்.");
+  };
+  audioPlayer.play().catch(() => {
+    onDone();
+    setDockStatus(false, "ஒலி இயக்க முடியவில்லை. மீண்டும் தொடவும்.");
+  });
+}
+
+function speakGeneric(rawText, lang, onDone) {
+  const text = String(rawText || "").replace(/\n/g, " ").replace(/\s+/g, " ").trim();
+  if (!text) { onDone(); return; }
+  ttsCancelled = false;
+  const rate = parseFloat(speedSelect.value) || 0.85;
+  setDockStatus(true, "வாசிக்கிறது: " + (text.length > 44 ? text.slice(0, 44) + "…" : text));
+
+  if (synth && hasLocalVoice(lang)) {
+    try {
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang;
+      utter.rate = rate;
+      const matchedVoice = availableVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(lang.split("-")[0].toLowerCase()));
+      if (matchedVoice) utter.voice = matchedVoice;
+      utter.onend = () => { if (!ttsCancelled) onDone(); };
+      utter.onerror = () => { if (!ttsCancelled) playRemoteChunks(splitChunks(text), 0, lang, onDone); };
+      synth.speak(utter);
+      return;
+    } catch (e) {}
+  }
+  playRemoteChunks(splitChunks(text), 0, lang, onDone);
+}
+
+function speakWord(wordText, btnEl, lang) {
+  const wasSame = activeWordBtn === btnEl;
+  stopSpeech();
+  if (wasSame) return;
+  activePlayingTarget = "word";
+  activeWordBtn = btnEl;
+  btnEl.classList.add("word-speaking");
+  speakGeneric(wordText, lang, () => {
+    clearWordHighlight();
+    activePlayingTarget = null;
+    setDockStatus(false, "தயார்: கேள்வி, பதில் அல்லது எந்தவொரு சொல்லையும் தொட்டுக் கேட்கலாம்");
+  });
+}
+
+function speakListText(rawText, lang, btnEl, origLabel) {
+  const wasSame = activeListBtn === btnEl;
+  stopSpeech();
+  if (wasSame) return;
+  activePlayingTarget = "list";
+  activeListBtn = btnEl;
+  btnEl.dataset.origLabel = origLabel;
+  btnEl.classList.add("playing");
+  btnEl.textContent = "⏹ நிறுத்து";
+  speakGeneric(rawText, lang, () => {
+    clearWordHighlight();
+    activePlayingTarget = null;
+    setDockStatus(false, "தயார்: கேள்வி, பதில் அல்லது எந்தவொரு சொல்லையும் தொட்டுக் கேட்கலாம்");
+  });
+}
+
+function toggleAudio(target) {
+  if (activePlayingTarget === target) {
+    stopSpeech();
+    return;
+  }
+  stopSpeech();
+  const item = visibleList[itemIdx];
+  if (!item && target !== "clue") return;
+
+  activePlayingTarget = target;
+  if (target === "q") {
+    btnAudioQ.classList.add("playing");
+    labelAudioQ.textContent = "நிறுத்து";
+    speakGeneric(item.q, item.lang, () => { resetAudioButtons(); activePlayingTarget = null; setDockStatus(false, "தயார்: கேள்வி, பதில் அல்லது எந்தவொரு சொல்லையும் தொட்டுக் கேட்கலாம்"); });
+  } else if (target === "a") {
+    btnAudioA.classList.add("playing");
+    labelAudioA.textContent = "நிறுத்து";
+    speakGeneric(item.a, item.lang, () => { resetAudioButtons(); activePlayingTarget = null; setDockStatus(false, "தயார்: கேள்வி, பதில் அல்லது எந்தவொரு சொல்லையும் தொட்டுக் கேட்கலாம்"); });
+  } else if (target === "clue") {
+    btnAudioClue.classList.add("playing");
+    btnAudioClue.textContent = "⏹ நிறுத்து";
+    const clue = data[selectedChapterIdx].clue;
+    speakGeneric(clue, "ta-IN", () => { resetAudioButtons(); activePlayingTarget = null; setDockStatus(false, "தயார்: கேள்வி, பதில் அல்லது எந்தவொரு சொல்லையும் தொட்டுக் கேட்கலாம்"); });
+  }
+}
+
+function itemKey(chapIdx, origIdx) {
+  return `${chapIdx}-${origIdx}`;
+}
+
+function getMasteredCount() {
+  return Object.values(masteredMap).filter(Boolean).length;
+}
+
+function getUnitMasteredCount(chapIdx) {
+  return data[chapIdx].items.filter((_, idx) => masteredMap[itemKey(chapIdx, idx)]).length;
+}
+
+function applyFontScale() {
+  document.documentElement.style.setProperty("--user-font-scale", String(fontScale));
+  fontPct.textContent = Math.round(fontScale * 100) + "%";
 }
 
 function populateChapterDropdown() {
@@ -895,380 +1688,377 @@ function populateChapterDropdown() {
     opt.textContent = `${c.chapter} (${c.items.length} வினாக்கள்)`;
     chapterSelect.appendChild(opt);
   });
-  chapterSelect.value = selectedChapterVal;
+  chapterSelect.value = String(selectedChapterIdx);
 }
 
-function buildFilteredList() {
-  filteredList = [];
-  const chapObj = data[parseInt(selectedChapterVal)];
-  if (chapObj) {
-    chapObj.items.forEach((item) => {
-      filteredList.push({
-        chapterTitle: chapObj.chapter,
-        lang: chapObj.lang,
-        q: item.q,
-        a: item.a
-      });
+function buildVisibleList() {
+  const chapObj = data[selectedChapterIdx];
+  visibleList = [];
+  chapObj.items.forEach((item, origIdx) => {
+    const key = itemKey(selectedChapterIdx, origIdx);
+    if (hideMastered && masteredMap[key]) return;
+    visibleList.push({
+      key,
+      chapterTitle: chapObj.chapter,
+      clue: chapObj.clue,
+      lang: chapObj.lang,
+      q: item.q,
+      a: item.a
     });
-  }
-  itemIdx = 0;
+  });
+  if (itemIdx >= visibleList.length) itemIdx = Math.max(0, visibleList.length - 1);
 }
 
-chapterSelect.addEventListener("change", (e) => {
-  selectedChapterVal = e.target.value;
-  stopSpeech();
-  hideAnswer();
-  buildFilteredList();
-  renderCurrentView();
-});
-
-function toggleViewMode() {
-  stopSpeech();
-  isListView = !isListView;
-  if (isListView) {
-    cardViewContainer.style.display = "none";
-    listViewContainer.style.display = "flex";
-    viewModeBtn.classList.add("active");
-    viewModeLabel.textContent = "அட்டை வடிவம் (Card View)";
-  } else {
-    cardViewContainer.style.display = "flex";
-    listViewContainer.style.display = "none";
-    viewModeBtn.classList.remove("active");
-    viewModeLabel.textContent = "முழுப் பட்டியல் (All List)";
-  }
-  renderCurrentView();
-}
-
-function renderCurrentView() {
-  if (isListView) {
-    renderListView();
-  } else {
-    renderCard();
-  }
-}
-
-function renderClickableText(container, text, lang = "ta-IN") {
+function renderClickableText(container, text, lang) {
   container.innerHTML = "";
   const lines = text.split("\n");
-  lines.forEach((line, lIdx) => {
-    const tokens = line.split(/(\s+)/);
-    tokens.forEach(token => {
-      if (/^\s+$/.test(token)) {
-        container.appendChild(document.createTextNode(token));
-      } else if (token.length > 0) {
-        const cleanWord = token.replace(/^[^\p{L}\p{M}\p{N}]+|[^\p{L}\p{M}\p{N}]+$/gu, "");
-        if (cleanWord.length > 0) {
-          const span = document.createElement("span");
-          span.className = "clickable-word";
-          span.textContent = token;
-          span.title = "வாசிக்கத் தொடவும்";
-          span.onclick = () => speakWord(cleanWord, span, lang);
-          container.appendChild(span);
-        } else {
-          container.appendChild(document.createTextNode(token));
-        }
+  lines.forEach((line) => {
+    const lineDiv = document.createElement("div");
+    lineDiv.className = "text-line";
+    const tokens = line.split(/\s+/).filter(Boolean);
+    tokens.forEach((token) => {
+      const cleanWord = token.replace(/^[^\p{L}\p{M}\p{N}]+|[^\p{L}\p{M}\p{N}]+$/gu, "");
+      if (cleanWord.length > 0) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "clickable-word";
+        btn.textContent = token;
+        btn.setAttribute("aria-label", `சொல்லைக் கேள்: ${cleanWord}`);
+        btn.addEventListener("click", () => speakWord(cleanWord, btn, lang));
+        lineDiv.appendChild(btn);
+      } else {
+        const span = document.createElement("span");
+        span.textContent = token;
+        lineDiv.appendChild(span);
       }
     });
-    if (lIdx < lines.length - 1) {
-      container.appendChild(document.createElement("br"));
-    }
+    container.appendChild(lineDiv);
   });
 }
 
+function updateHeaderAndControls() {
+  const chapObj = data[selectedChapterIdx];
+  masterySummary.textContent = `பயின்றவை: ${getMasteredCount()} / ${TOTAL_ITEMS}`;
+  currentChapterLabel.textContent = chapObj.chapter;
+  unitStats.textContent = `இப்பகுதியில் பயின்றவை: ${getUnitMasteredCount(selectedChapterIdx)} / ${chapObj.items.length}`;
+  chapterSelect.value = String(selectedChapterIdx);
+
+  modeStudyBtn.setAttribute("aria-pressed", String(!practiceMode));
+  modePracticeBtn.setAttribute("aria-pressed", String(practiceMode));
+  viewCardBtn.setAttribute("aria-pressed", String(!isListView));
+  viewListBtn.setAttribute("aria-pressed", String(isListView));
+  toggleRecallBtn.setAttribute("aria-pressed", String(recallMode));
+  toggleHideMasteredBtn.setAttribute("aria-pressed", String(hideMastered));
+  applyFontScale();
+}
+
+function setAnswerVisible(show) {
+  isAnswerRevealed = show;
+  answerSection.classList.toggle("show", show);
+  btnReveal.setAttribute("aria-expanded", String(show));
+  labelReveal.textContent = show ? "பதிலை மறை" : "பதிலைக் காட்டு";
+  if (!show && activePlayingTarget === "a") stopSpeech();
+}
+
 function renderCard() {
-  if (filteredList.length === 0) {
-    currentChapterLabel.textContent = "";
-    qText.textContent = "வினாக்கள் எதுவும் இல்லை.";
-    aText.textContent = "";
-    counterBadge.textContent = "0 / 0";
-    prevBtn.disabled = true;
-    nextBtn.disabled = true;
+  if (visibleList.length === 0) {
+    studyCard.style.display = "none";
+    document.querySelector(".nav-grid").style.display = "none";
+    let emptyEl = document.getElementById("cardEmptyState");
+    if (!emptyEl) {
+      emptyEl = document.createElement("div");
+      emptyEl.id = "cardEmptyState";
+      emptyEl.className = "empty-state";
+      emptyEl.innerHTML = '🎉 இந்த அலகிலுள்ள அனைத்து வினாக்களையும் நீங்கள் பயின்று விட்டீர்கள்! மீண்டும் பார்க்க <strong>"பயின்றவற்றை மறை"</strong> பொத்தானை அழுத்தவும்.';
+      cardViewContainer.insertBefore(emptyEl, studyCard);
+    }
     return;
   }
 
-  const item = filteredList[itemIdx];
-  currentChapterLabel.textContent = item.chapterTitle;
+  const oldEmpty = document.getElementById("cardEmptyState");
+  if (oldEmpty) oldEmpty.remove();
+  studyCard.style.display = "flex";
+  document.querySelector(".nav-grid").style.display = "grid";
+
+  const item = visibleList[itemIdx];
+  const mastered = !!masteredMap[item.key];
+  studyCard.classList.toggle("is-mastered", mastered);
+
+  counterBadge.textContent = `கேள்வி ${itemIdx + 1} / ${visibleList.length}`;
+  clueText.textContent = item.clue;
+  clueBox.hidden = !isClueOpen;
+  btnClue.setAttribute("aria-expanded", String(isClueOpen));
 
   renderClickableText(qText, item.q, item.lang);
   renderClickableText(aText, item.a, item.lang);
 
-  counterBadge.textContent = `கேள்வி ${itemIdx + 1} / ${filteredList.length}`;
+  setAnswerVisible(isAnswerRevealed);
+
+  practiceBox.hidden = !practiceMode;
+  practiceResult.textContent = 'விடையைச் சத்தமாக வாசிக்க "பேசத் தொடங்கு" என்பதைத் தொடவும்.';
+
+  btnMastery.setAttribute("aria-pressed", String(mastered));
+  btnMastery.textContent = mastered ? "✓ பயின்றேன்" : "○ பயின்றதாகக் குறி";
+
   prevBtn.disabled = itemIdx === 0;
-  nextBtn.disabled = itemIdx === filteredList.length - 1;
+  nextBtn.disabled = itemIdx === visibleList.length - 1;
 }
 
 function renderListView() {
   listViewContainer.innerHTML = "";
-  const grouped = {};
-  filteredList.forEach((item) => {
-    if (!grouped[item.chapterTitle]) {
-      grouped[item.chapterTitle] = [];
-    }
-    grouped[item.chapterTitle].push(item);
-  });
+  if (visibleList.length === 0) {
+    const emptyEl = document.createElement("div");
+    emptyEl.className = "empty-state";
+    emptyEl.innerHTML = '🎉 இந்த அலகிலுள்ள அனைத்து வினாக்களையும் நீங்கள் பயின்று விட்டீர்கள்! மீண்டும் பார்க்க <strong>"பயின்றவற்றை மறை"</strong> பொத்தானை அழுத்தவும்.';
+    listViewContainer.appendChild(emptyEl);
+    return;
+  }
 
-  Object.keys(grouped).forEach((chapTitle) => {
-    const groupDiv = document.createElement("div");
-    groupDiv.className = "chapter-group";
+  visibleList.forEach((item) => {
+    const mastered = !!masteredMap[item.key];
+    const itemCard = document.createElement("article");
+    itemCard.className = "list-item-card" + (mastered ? " is-mastered" : "");
 
-    const header = document.createElement("h2");
-    header.className = "chapter-header";
-    header.textContent = `${chapTitle} (${grouped[chapTitle].length} வினாக்கள்)`;
-    groupDiv.appendChild(header);
+    const topRow = document.createElement("div");
+    topRow.className = "list-q-row";
 
-    grouped[chapTitle].forEach((item) => {
-      const itemCard = document.createElement("div");
-      itemCard.className = "list-item-card";
+    const qDiv = document.createElement("div");
+    qDiv.className = "reading-text";
+    qDiv.style.fontWeight = "700";
+    qDiv.style.flex = "1";
+    renderClickableText(qDiv, item.q, item.lang);
 
-      const topRow = document.createElement("div");
-      topRow.className = "list-q-row";
+    const qBtn = document.createElement("button");
+    qBtn.type = "button";
+    qBtn.className = "mini-audio-btn";
+    qBtn.textContent = "🔊 கேள்வி";
+    qBtn.addEventListener("click", () => speakListText(item.q, item.lang, qBtn, "🔊 கேள்வி"));
 
-      const qDiv = document.createElement("div");
-      qDiv.className = "reading-text";
-      qDiv.style.fontSize = "19px";
-      qDiv.style.fontWeight = "700";
-      renderClickableText(qDiv, item.q, item.lang);
+    topRow.appendChild(qDiv);
+    topRow.appendChild(qBtn);
 
-      const qBtn = document.createElement("button");
-      qBtn.className = "mini-audio-btn";
-      qBtn.textContent = "🔊 கேள்வி";
-      qBtn.onclick = () => speakListText(item.q, item.lang, qBtn, "🔊 கேள்வி");
+    const aRow = document.createElement("div");
+    aRow.className = "list-q-row";
+    aRow.style.background = "var(--surface-answer)";
+    aRow.style.padding = "12px";
+    aRow.style.borderRadius = "10px";
+    aRow.style.border = "1px solid #BFE0CE";
 
-      topRow.appendChild(qDiv);
-      topRow.appendChild(qBtn);
+    const aDiv = document.createElement("div");
+    aDiv.className = "reading-text";
+    aDiv.style.flex = "1";
+    renderClickableText(aDiv, item.a, item.lang);
 
-      const aRow = document.createElement("div");
-      aRow.className = "list-q-row";
-      aRow.style.background = "#f8fafc";
-      aRow.style.padding = "12px";
-      aRow.style.borderRadius = "10px";
-      aRow.style.border = "1px dashed #cbd5e1";
+    const aBtn = document.createElement("button");
+    aBtn.type = "button";
+    aBtn.className = "mini-audio-btn btn-a";
+    aBtn.textContent = "🔊 பதில்";
+    aBtn.addEventListener("click", () => speakListText(item.a, item.lang, aBtn, "🔊 பதில்"));
 
-      const aDiv = document.createElement("div");
-      aDiv.className = "reading-text";
-      aDiv.style.fontSize = "18px";
-      renderClickableText(aDiv, item.a, item.lang);
+    aRow.appendChild(aDiv);
+    aRow.appendChild(aBtn);
 
-      const aBtn = document.createElement("button");
-      aBtn.className = "mini-audio-btn";
-      aBtn.textContent = "🔊 பதில்";
-      aBtn.onclick = () => speakListText(item.a, item.lang, aBtn, "🔊 பதில்");
+    const footRow = document.createElement("div");
+    footRow.style.display = "flex";
+    footRow.style.justifyContent = "flex-end";
 
-      aRow.appendChild(aDiv);
-      aRow.appendChild(aBtn);
-
-      itemCard.appendChild(topRow);
-      itemCard.appendChild(aRow);
-      groupDiv.appendChild(itemCard);
+    const mBtn = document.createElement("button");
+    mBtn.type = "button";
+    mBtn.className = "btn-mastery";
+    mBtn.setAttribute("aria-pressed", String(mastered));
+    mBtn.textContent = mastered ? "✓ பயின்றேன்" : "○ பயின்றதாகக் குறி";
+    mBtn.addEventListener("click", () => {
+      if (masteredMap[item.key]) delete masteredMap[item.key];
+      else masteredMap[item.key] = true;
+      saveState();
+      buildVisibleList();
+      renderCurrentView();
     });
+    footRow.appendChild(mBtn);
 
-    listViewContainer.appendChild(groupDiv);
+    itemCard.appendChild(topRow);
+    itemCard.appendChild(aRow);
+    itemCard.appendChild(footRow);
+    listViewContainer.appendChild(itemCard);
   });
 }
 
-function clearWordHighlight() {
-  if (activeWordSpan) {
-    activeWordSpan.classList.remove("word-speaking");
-    activeWordSpan = null;
-  }
-  if (activeListBtn) {
-    activeListBtn.classList.remove("playing");
-    activeListBtn.textContent = activeListBtn.dataset.origLabel || "🔊 வாசி";
-    activeListBtn = null;
-  }
-}
-
-function stopSpeech() {
-  if (synth && synth.speaking) {
-    synth.cancel();
-  }
-  if (!audioPlayer.paused) {
-    audioPlayer.pause();
-    audioPlayer.currentTime = 0;
-  }
-  resetAudioButtons();
-  clearWordHighlight();
-  activePlayingTarget = null;
-}
-
-function speakWord(wordText, spanEl, lang = "ta-IN") {
-  stopSpeech();
-  activePlayingTarget = "word";
-  activeWordSpan = spanEl;
-  spanEl.classList.add("word-speaking");
-
-  const rate = parseFloat(speedSelect.value);
-
-  if (synth && hasLocalVoice(lang)) {
-    const utter = new SpeechSynthesisUtterance(wordText);
-    utter.lang = lang;
-    utter.rate = rate;
-
-    const matchedVoice = availableVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(lang.split("-")[0]));
-    if (matchedVoice) utter.voice = matchedVoice;
-
-    utter.onend = () => {
-      clearWordHighlight();
-      activePlayingTarget = null;
-    };
-    utter.onerror = () => {
-      playRemoteFallback(wordText, lang);
-    };
-
-    synth.speak(utter);
+function renderCurrentView() {
+  updateHeaderAndControls();
+  if (isListView) {
+    cardViewContainer.style.display = "none";
+    listViewContainer.style.display = "flex";
+    renderListView();
   } else {
-    playRemoteFallback(wordText, lang);
-  }
-}
-
-function speakListText(rawText, lang, btnEl, origLabel) {
-  if (activeListBtn === btnEl) {
-    stopSpeech();
-    return;
-  }
-  stopSpeech();
-  activePlayingTarget = "list";
-  activeListBtn = btnEl;
-  btnEl.dataset.origLabel = origLabel;
-  btnEl.classList.add("playing");
-  btnEl.textContent = "⏹ நிறுத்து";
-
-  const text = rawText.replace(/\n/g, " ");
-  const rate = parseFloat(speedSelect.value);
-
-  if (synth && hasLocalVoice(lang)) {
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = lang;
-    utter.rate = rate;
-
-    const matchedVoice = availableVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(lang.split("-")[0]));
-    if (matchedVoice) utter.voice = matchedVoice;
-
-    utter.onend = () => {
-      clearWordHighlight();
-      activePlayingTarget = null;
-    };
-    utter.onerror = () => {
-      playRemoteFallback(text, lang);
-    };
-
-    synth.speak(utter);
-  } else {
-    playRemoteFallback(text, lang);
-  }
-}
-
-function resetAudioButtons() {
-  btnAudioQ.classList.remove("playing");
-  labelAudioQ.textContent = "கேள்வியை வாசி";
-  btnAudioA.classList.remove("playing");
-  labelAudioA.textContent = "பதிலை வாசி";
-}
-
-function hasLocalVoice(lang) {
-  const langPrefix = lang.split("-")[0].toLowerCase();
-  return availableVoices.some(v => v.lang && v.lang.toLowerCase().startsWith(langPrefix));
-}
-
-function toggleAudio(target) {
-  if (activePlayingTarget === target) {
-    stopSpeech();
-    return;
-  }
-
-  stopSpeech();
-  activePlayingTarget = target;
-
-  const item = filteredList[itemIdx];
-  if (!item) return;
-
-  const text = (target === "q" ? item.q : item.a).replace(/\n/g, " ");
-  const btn = target === "q" ? btnAudioQ : btnAudioA;
-  const label = target === "q" ? labelAudioQ : labelAudioA;
-
-  btn.classList.add("playing");
-  label.textContent = "நிறுத்து";
-
-  const rate = parseFloat(speedSelect.value);
-
-  if (synth && hasLocalVoice(item.lang)) {
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = item.lang;
-    utter.rate = rate;
-
-    const matchedVoice = availableVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(item.lang.split("-")[0]));
-    if (matchedVoice) utter.voice = matchedVoice;
-
-    utter.onend = () => {
-      resetAudioButtons();
-      activePlayingTarget = null;
-    };
-    utter.onerror = () => {
-      playRemoteFallback(text, item.lang);
-    };
-
-    synth.speak(utter);
-  } else {
-    playRemoteFallback(text, item.lang);
-  }
-}
-
-function playRemoteFallback(text, lang) {
-  const langCode = lang.split("-")[0];
-  const url = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(text)}&tl=${langCode}&client=tw-ob`;
-
-  audioPlayer.src = url;
-  audioPlayer.playbackRate = parseFloat(speedSelect.value);
-  audioPlayer.play().catch(() => {
-    resetAudioButtons();
-    clearWordHighlight();
-    activePlayingTarget = null;
-  });
-
-  audioPlayer.onended = () => {
-    resetAudioButtons();
-    clearWordHighlight();
-    activePlayingTarget = null;
-  };
-  audioPlayer.onerror = () => {
-    resetAudioButtons();
-    clearWordHighlight();
-    activePlayingTarget = null;
-  };
-}
-
-function toggleRevealAnswer() {
-  if (isAnswerRevealed) {
-    hideAnswer();
-  } else {
-    showAnswer();
-  }
-}
-
-function showAnswer() {
-  answerSection.classList.add("show");
-  labelReveal.textContent = "பதிலை மறை";
-  isAnswerRevealed = true;
-}
-
-function hideAnswer() {
-  answerSection.classList.remove("show");
-  labelReveal.textContent = "பதிலைக் காட்டு";
-  isAnswerRevealed = false;
-  if (activePlayingTarget === "a") {
-    stopSpeech();
+    cardViewContainer.style.display = "flex";
+    listViewContainer.style.display = "none";
+    renderCard();
   }
 }
 
 function navigate(dir) {
+  const next = itemIdx + dir;
+  if (next < 0 || next >= visibleList.length) return;
   stopSpeech();
-  hideAnswer();
-  itemIdx += dir;
-  renderCard();
+  itemIdx = next;
+  isAnswerRevealed = !recallMode;
+  isClueOpen = false;
+  renderCurrentView();
 }
 
+function startPractice() {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) {
+    practiceResult.textContent = "இந்த உலாவியில் குரல் அறிதல் வசதி இல்லை. Google Chrome உலாவியைப் பயன்படுத்தவும்.";
+    return;
+  }
+  const item = visibleList[itemIdx];
+  if (!item) return;
+
+  stopSpeech();
+  const rec = new SpeechRec();
+  activeRecognition = rec;
+  rec.lang = "ta-IN";
+  rec.interimResults = false;
+  rec.maxAlternatives = 1;
+  btnMic.classList.add("listening");
+  btnMic.textContent = "கேட்கிறது…";
+  practiceResult.textContent = "தமிழில் தெளிவாக வாசிக்கவும்…";
+
+  rec.onresult = (ev) => {
+    const spoken = (ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "").trim();
+    const targetWords = item.a.replace(/\n/g, " ").split(/\s+/).filter(w => w.length > 2);
+    const matched = targetWords.filter(w => spoken.includes(w.replace(/[.,:;()]/g, "")));
+    const pct = targetWords.length ? Math.round((matched.length / targetWords.length) * 100) : 0;
+    practiceResult.innerHTML = "";
+    const strong1 = document.createElement("strong");
+    strong1.textContent = `நீங்கள் வாசித்தது: `;
+    const span = document.createElement("span");
+    span.textContent = `"${spoken}" — `;
+    const strong2 = document.createElement("strong");
+    strong2.textContent = `பொருத்தம்: ${pct}%`;
+    practiceResult.appendChild(strong1);
+    practiceResult.appendChild(span);
+    practiceResult.appendChild(strong2);
+  };
+  rec.onerror = () => {
+    practiceResult.textContent = "குரல் கேட்க முடியவில்லை. மீண்டும் முயலவும்.";
+  };
+  rec.onend = () => {
+    btnMic.classList.remove("listening");
+    btnMic.textContent = "பேசத் தொடங்கு";
+    activeRecognition = null;
+  };
+  try { rec.start(); } catch (e) {
+    btnMic.classList.remove("listening");
+    btnMic.textContent = "பேசத் தொடங்கு";
+  }
+}
+
+// Event Listeners
+chapterSelect.addEventListener("change", (e) => {
+  selectedChapterIdx = parseInt(e.target.value, 10) || 0;
+  stopSpeech();
+  itemIdx = 0;
+  isAnswerRevealed = !recallMode;
+  isClueOpen = false;
+  saveState();
+  buildVisibleList();
+  renderCurrentView();
+});
+
+speedSelect.addEventListener("change", () => {
+  saveState();
+  if (!audioPlayer.paused) audioPlayer.playbackRate = parseFloat(speedSelect.value) || 0.85;
+});
+
+modeStudyBtn.addEventListener("click", () => { stopSpeech(); practiceMode = false; renderCurrentView(); });
+modePracticeBtn.addEventListener("click", () => { stopSpeech(); practiceMode = true; renderCurrentView(); });
+viewCardBtn.addEventListener("click", () => { stopSpeech(); isListView = false; renderCurrentView(); });
+viewListBtn.addEventListener("click", () => { stopSpeech(); isListView = true; renderCurrentView(); });
+
+fontDecBtn.addEventListener("click", () => {
+  fontScale = Math.max(0.85, Math.round((fontScale - 0.1) * 100) / 100);
+  saveState();
+  applyFontScale();
+});
+fontIncBtn.addEventListener("click", () => {
+  fontScale = Math.min(1.45, Math.round((fontScale + 0.1) * 100) / 100);
+  saveState();
+  applyFontScale();
+});
+
+toggleRecallBtn.addEventListener("click", () => {
+  recallMode = !recallMode;
+  isAnswerRevealed = !recallMode;
+  saveState();
+  renderCurrentView();
+});
+
+toggleHideMasteredBtn.addEventListener("click", () => {
+  hideMastered = !hideMastered;
+  itemIdx = 0;
+  buildVisibleList();
+  renderCurrentView();
+});
+
+btnStopAll.addEventListener("click", stopSpeech);
+btnClue.addEventListener("click", () => {
+  isClueOpen = !isClueOpen;
+  clueBox.hidden = !isClueOpen;
+  btnClue.setAttribute("aria-expanded", String(isClueOpen));
+});
+btnAudioClue.addEventListener("click", () => toggleAudio("clue"));
+btnAudioQ.addEventListener("click", () => toggleAudio("q"));
+btnAudioA.addEventListener("click", () => toggleAudio("a"));
+btnReveal.addEventListener("click", () => setAnswerVisible(!isAnswerRevealed));
+btnMic.addEventListener("click", startPractice);
+
+btnMastery.addEventListener("click", () => {
+  const item = visibleList[itemIdx];
+  if (!item) return;
+  if (masteredMap[item.key]) delete masteredMap[item.key];
+  else masteredMap[item.key] = true;
+  saveState();
+  buildVisibleList();
+  renderCurrentView();
+});
+
+prevBtn.addEventListener("click", () => navigate(-1));
+nextBtn.addEventListener("click", () => navigate(1));
+
+// Reset Modal
+btnResetOpen.addEventListener("click", () => { resetModal.hidden = false; btnResetCancel.focus(); });
+btnResetCancel.addEventListener("click", () => { resetModal.hidden = true; });
+btnResetConfirm.addEventListener("click", () => {
+  masteredMap = {};
+  saveState();
+  resetModal.hidden = true;
+  buildVisibleList();
+  renderCurrentView();
+});
+
+// Keyboard Shortcuts
+document.addEventListener("keydown", (e) => {
+  const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+  if (tag === "select" || tag === "input" || tag === "textarea") return;
+  if (e.key === "Escape") {
+    if (!resetModal.hidden) { resetModal.hidden = true; return; }
+    stopSpeech();
+    return;
+  }
+  if (!isListView && visibleList.length > 0) {
+    if (e.key === "ArrowRight") { e.preventDefault(); navigate(1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); navigate(-1); }
+    else if (e.key === " " && tag !== "button") { e.preventDefault(); setAnswerVisible(!isAnswerRevealed); }
+  }
+});
+
+// Init
+loadState();
+isAnswerRevealed = !recallMode;
 populateChapterDropdown();
-buildFilteredList();
+buildVisibleList();
 renderCurrentView();
 </script>
 </body>
