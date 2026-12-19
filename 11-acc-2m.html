@@ -532,6 +532,25 @@
       font-weight: 800;
       border-color: #CA8A04;
     }
+    .clickable-word.word-correct {
+      background-color: #D1FAE5;
+      color: #065F46;
+      font-weight: 800;
+      border: 2px solid #10B981;
+    }
+    .clickable-word.word-wrong {
+      background-color: #FEE2E2;
+      color: #991B1B;
+      font-weight: 800;
+      border: 2px dashed #DC2626;
+    }
+    .clickable-word.word-current {
+      background-color: #E0F2FE;
+      color: #075985;
+      font-weight: 800;
+      border: 2px solid #0284C7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+    }
 
     .action-btn {
       font-family: var(--font-sans);
@@ -622,10 +641,92 @@
       min-height: 38px;
     }
     .btn-mic.listening { background: var(--danger); }
+    .practice-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-prac-clear {
+      border: 1.5px solid #93B4E0;
+      background: #FFFFFF;
+      color: #1E4A8A;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      min-height: 38px;
+    }
+    .btn-prac-clear:hover { background: #E8F0FC; }
+    .practice-meter {
+      margin-top: 10px;
+      background: #DCE6F5;
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+    }
+    .practice-meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10B981, #059669);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .practice-legend {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+    .leg-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .leg-cur { background: #E0F2FE; border: 2px solid #0284C7; }
+    .leg-ok { background: #D1FAE5; border: 2px solid #10B981; }
+    .leg-bad { background: #FEE2E2; border: 2px dashed #DC2626; }
     .practice-result {
       margin-top: 8px;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--text);
+      background: #FFFFFF;
+      border: 1px solid #D5E2F4;
+      border-radius: 10px;
+      padding: 8px 12px;
+    }
+    .practice-result.is-great {
+      background: #ECFDF5;
+      border-color: #6EE7B7;
+      color: #065F46;
+      font-weight: 700;
+    }
+    .spoken-wrong-chip {
+      display: inline-block;
+      background: #FEE2E2;
+      color: #991B1B;
+      border: 1px solid #FCA5A5;
+      border-radius: 6px;
+      padding: 1px 6px;
+      margin: 2px 3px 0 0;
+      font-weight: 700;
+    }
+    .spoken-ok-chip {
+      display: inline-block;
+      background: #D1FAE5;
+      color: #065F46;
+      border: 1px solid #6EE7B7;
+      border-radius: 6px;
+      padding: 1px 6px;
+      margin: 2px 3px 0 0;
+      font-weight: 700;
     }
 
     .card-footer {
@@ -947,10 +1048,21 @@
 
         <div class="practice-box" id="practiceBox" hidden>
           <div class="practice-head">
-            <span class="practice-title">🎤 வாசிப்புப் பயிற்சி (தமிழில் வாசித்துப் பாருங்கள்)</span>
-            <button type="button" class="btn-mic" id="btnMic">பேசத் தொடங்கு</button>
+            <span class="practice-title">🎤 வாசிப்புப் பயிற்சி — உடனடி வண்ணக் குறிப்பு</span>
+            <div class="practice-controls">
+              <button type="button" class="btn-mic" id="btnMic" aria-pressed="false">▶ பேசத் தொடங்கு</button>
+              <button type="button" class="btn-prac-clear" id="btnPracClear">↺ மீண்டும் முயலுங்கள்</button>
+            </div>
           </div>
-          <div class="practice-result" id="practiceResult">விடையைச் சத்தமாக வாசிக்க "பேசத் தொடங்கு" என்பதைத் தொடவும்.</div>
+          <div class="practice-meter" role="progressbar" aria-label="சரியாக வாசித்த சொற்கள்" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="practiceMeterWrap">
+            <div class="practice-meter-fill" id="practiceMeterFill"></div>
+          </div>
+          <div class="practice-legend">
+            <span class="leg-item"><span class="leg-dot leg-cur"></span>இப்போது வாசிக்கும் சொல்</span>
+            <span class="leg-item"><span class="leg-dot leg-ok"></span>சரி (பச்சை)</span>
+            <span class="leg-item"><span class="leg-dot leg-bad"></span>தவறு / தவறியது (சிவப்பு — தொட்டால் வாசிக்கும்)</span>
+          </div>
+          <div class="practice-result" id="practiceResult" aria-live="polite">விடையைச் சத்தமாக வாசிக்க <strong>"பேசத் தொடங்கு"</strong> என்பதைத் தொடவும்.</div>
         </div>
 
         <div class="card-footer">
@@ -1453,7 +1565,10 @@ const labelAudioA = document.getElementById("labelAudioA");
 
 const practiceBox = document.getElementById("practiceBox");
 const btnMic = document.getElementById("btnMic");
+const btnPracClear = document.getElementById("btnPracClear");
 const practiceResult = document.getElementById("practiceResult");
+const practiceMeterWrap = document.getElementById("practiceMeterWrap");
+const practiceMeterFill = document.getElementById("practiceMeterFill");
 const btnMastery = document.getElementById("btnMastery");
 
 const resetModal = document.getElementById("resetModal");
@@ -1542,6 +1657,12 @@ function stopSpeech() {
   if (activeRecognition) {
     try { activeRecognition.stop(); } catch (e) {}
     activeRecognition = null;
+  }
+  isPracticing = false;
+  if (btnMic) {
+    btnMic.classList.remove("listening");
+    btnMic.setAttribute("aria-pressed", "false");
+    btnMic.textContent = "▶ பேசத் தொடங்கு";
   }
   resetAudioButtons();
   clearWordHighlight();
@@ -1723,6 +1844,7 @@ function renderClickableText(container, text, lang) {
         btn.type = "button";
         btn.className = "clickable-word";
         btn.textContent = token;
+        btn.dataset.cleanWord = cleanWord;
         btn.setAttribute("aria-label", `சொல்லைக் கேள்: ${cleanWord}`);
         btn.addEventListener("click", () => speakWord(cleanWord, btn, lang));
         lineDiv.appendChild(btn);
@@ -1795,7 +1917,7 @@ function renderCard() {
   setAnswerVisible(isAnswerRevealed);
 
   practiceBox.hidden = !practiceMode;
-  practiceResult.textContent = 'விடையைச் சத்தமாக வாசிக்க "பேசத் தொடங்கு" என்பதைத் தொடவும்.';
+  resetPracticeUI();
 
   btnMastery.setAttribute("aria-pressed", String(mastered));
   btnMastery.textContent = mastered ? "✓ பயின்றேன்" : "○ பயின்றதாகக் குறி";
@@ -1906,7 +2028,187 @@ function navigate(dir) {
   renderCurrentView();
 }
 
+let practiceWordBtns = [];
+let practiceStates = []; // "pending" | "correct" | "wrong"
+let isPracticing = false;
+
+function normalizeTaWord(w) {
+  return String(w || "")
+    .replace(/^[^\p{L}\p{M}\p{N}]+|[^\p{L}\p{M}\p{N}]+$/gu, "")
+    .toLowerCase()
+    .trim();
+}
+
+function isFuzzyTamilMatch(target, spoken) {
+  const t = normalizeTaWord(target);
+  const s = normalizeTaWord(spoken);
+  if (!t || !s) return false;
+  if (t === s) return true;
+  // Exact containment handles slight Tamil suffix variations in SpeechRecognition
+  if (t.length >= 3 && s.length >= 3 && (t.includes(s) || s.includes(t))) return true;
+  // Common prefix match (at least 65% of shorter word, min 3 chars)
+  const minLen = Math.min(t.length, s.length);
+  if (minLen >= 4) {
+    let common = 0;
+    while (common < minLen && t[common] === s[common]) common++;
+    if (common >= Math.max(3, Math.floor(minLen * 0.65))) return true;
+  }
+  return false;
+}
+
+function getTargetAnswerWordBtns() {
+  return Array.from(aText.querySelectorAll(".clickable-word")).filter(btn => {
+    const clean = normalizeTaWord(btn.dataset.cleanWord || btn.textContent);
+    // Skip pure numbering like "1." or "2."
+    return clean.length > 0 && !/^\d+$/.test(clean);
+  });
+}
+
+function updatePracticeVisuals(spokenTokens) {
+  const total = practiceWordBtns.length;
+  let correctCount = 0;
+  let firstPendingIdx = -1;
+
+  practiceWordBtns.forEach((btn, idx) => {
+    btn.classList.remove("word-correct", "word-wrong", "word-current");
+    const st = practiceStates[idx];
+    if (st === "correct") {
+      btn.classList.add("word-correct");
+      correctCount++;
+    } else if (st === "wrong") {
+      btn.classList.add("word-wrong");
+    } else if (firstPendingIdx === -1) {
+      firstPendingIdx = idx;
+    }
+  });
+
+  if (firstPendingIdx !== -1 && isPracticing) {
+    practiceWordBtns[firstPendingIdx].classList.add("word-current");
+  }
+
+  const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+  practiceMeterFill.style.width = pct + "%";
+  practiceMeterWrap.setAttribute("aria-valuenow", String(pct));
+
+  if (!spokenTokens) return;
+
+  practiceResult.classList.toggle("is-great", pct >= 80 && total > 0);
+  practiceResult.innerHTML = "";
+
+  const head = document.createElement("div");
+  if (pct >= 80 && total > 0) {
+    head.textContent = `⭐ அருமை! நன்றாக வாசித்தீர்கள் — ${correctCount} / ${total} சொற்கள் சரி (${pct}%)`;
+  } else {
+    head.textContent = `சரியாக வாசித்தவை: ${correctCount} / ${total} சொற்கள் (${pct}%)`;
+  }
+  practiceResult.appendChild(head);
+
+  if (spokenTokens.length > 0) {
+    const chipsRow = document.createElement("div");
+    chipsRow.style.marginTop = "6px";
+    spokenTokens.forEach(tok => {
+      const chip = document.createElement("span");
+      chip.className = tok.ok ? "spoken-ok-chip" : "spoken-wrong-chip";
+      chip.textContent = tok.ok ? `✓ ${tok.word}` : `✗ ${tok.word}`;
+      chipsRow.appendChild(chip);
+    });
+    practiceResult.appendChild(chipsRow);
+  }
+
+  const hasWrong = practiceStates.some(s => s === "wrong");
+  if (hasWrong) {
+    const tip = document.createElement("div");
+    tip.style.marginTop = "6px";
+    tip.style.fontSize = "0.82rem";
+    tip.style.color = "#7F1D1D";
+    tip.textContent = "சிவப்பு நிறச் சொல்லைத் தொட்டு மெதுவாகக் கேட்டுவிட்டு, மீண்டும் வாசித்துப் பாருங்கள்.";
+    practiceResult.appendChild(tip);
+  }
+}
+
+function resetPracticeUI() {
+  if (activeRecognition) {
+    try { activeRecognition.stop(); } catch (e) {}
+    activeRecognition = null;
+  }
+  isPracticing = false;
+  btnMic.classList.remove("listening");
+  btnMic.setAttribute("aria-pressed", "false");
+  btnMic.textContent = "▶ பேசத் தொடங்கு";
+
+  practiceWordBtns = getTargetAnswerWordBtns();
+  practiceStates = practiceWordBtns.map(() => "pending");
+  practiceWordBtns.forEach(btn => btn.classList.remove("word-correct", "word-wrong", "word-current"));
+
+  practiceMeterFill.style.width = "0%";
+  practiceMeterWrap.setAttribute("aria-valuenow", "0");
+  practiceResult.classList.remove("is-great");
+  practiceResult.innerHTML = 'விடையைச் சத்தமாக வாசிக்க <strong>"பேசத் தொடங்கு"</strong> என்பதைத் தொடவும்.';
+}
+
+function evaluateSpokenTranscript(transcript, isFinalPass) {
+  const rawTokens = String(transcript || "").split(/\s+/).map(normalizeTaWord).filter(Boolean);
+  if (rawTokens.length === 0) return;
+
+  const targetWords = practiceWordBtns.map(btn => normalizeTaWord(btn.dataset.cleanWord || btn.textContent));
+  // Reset wrong marks on each live evaluation so a child who corrects a word sees it turn green instantly
+  const nextStates = targetWords.map((_, i) => practiceStates[i] === "correct" ? "correct" : "pending");
+  const chipResults = [];
+
+  let cursor = 0;
+  rawTokens.forEach(spoken => {
+    let matchedIdx = -1;
+    // First search from cursor forward within a small window (handles skipped words cleanly)
+    const winEnd = Math.min(targetWords.length, cursor + 4);
+    for (let i = cursor; i < winEnd; i++) {
+      if (isFuzzyTamilMatch(targetWords[i], spoken)) {
+        matchedIdx = i;
+        break;
+      }
+    }
+    // Also allow matching any still-unmatched word in the sentence
+    if (matchedIdx === -1) {
+      for (let i = 0; i < targetWords.length; i++) {
+        if (nextStates[i] !== "correct" && isFuzzyTamilMatch(targetWords[i], spoken)) {
+          matchedIdx = i;
+          break;
+        }
+      }
+    }
+
+    if (matchedIdx !== -1) {
+      // Mark words skipped before matchedIdx as wrong (only gently highlight)
+      for (let j = cursor; j < matchedIdx; j++) {
+        if (nextStates[j] === "pending") nextStates[j] = "wrong";
+      }
+      nextStates[matchedIdx] = "correct";
+      cursor = matchedIdx + 1;
+      chipResults.push({ word: spoken, ok: true });
+    } else {
+      // Mark the current expected word red immediately when a wrong word is spoken
+      if (cursor < targetWords.length && nextStates[cursor] === "pending") {
+        nextStates[cursor] = "wrong";
+      }
+      chipResults.push({ word: spoken, ok: false });
+    }
+  });
+
+  if (isFinalPass) {
+    for (let i = 0; i < nextStates.length; i++) {
+      if (nextStates[i] === "pending") nextStates[i] = "wrong";
+    }
+  }
+
+  practiceStates = nextStates;
+  updatePracticeVisuals(chipResults);
+}
+
 function startPractice() {
+  if (isPracticing && activeRecognition) {
+    try { activeRecognition.stop(); } catch (e) {}
+    return;
+  }
+
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SpeechRec) {
     practiceResult.textContent = "இந்த உலாவியில் குரல் அறிதல் வசதி இல்லை. Google Chrome உலாவியைப் பயன்படுத்தவும்.";
@@ -1916,42 +2218,66 @@ function startPractice() {
   if (!item) return;
 
   stopSpeech();
+  // Always reveal answer so the child can see live green/red highlights while reading!
+  if (!isAnswerRevealed) {
+    setAnswerVisible(true);
+  }
+
+  practiceWordBtns = getTargetAnswerWordBtns();
+  practiceStates = practiceWordBtns.map(() => "pending");
+  isPracticing = true;
+  updatePracticeVisuals([]);
+
   const rec = new SpeechRec();
   activeRecognition = rec;
   rec.lang = "ta-IN";
-  rec.interimResults = false;
+  rec.interimResults = true;
+  rec.continuous = true;
   rec.maxAlternatives = 1;
+
   btnMic.classList.add("listening");
-  btnMic.textContent = "கேட்கிறது…";
-  practiceResult.textContent = "தமிழில் தெளிவாக வாசிக்கவும்…";
+  btnMic.setAttribute("aria-pressed", "true");
+  btnMic.textContent = "⏹ நிறுத்து";
+  setDockStatus(true, "கேட்கிறது… விடையைத் தெளிவாக வாசிக்கவும்");
+  practiceResult.classList.remove("is-great");
+  practiceResult.textContent = "கேட்கிறது… இப்போது நீல நிறத்தில் உள்ள சொல்லிலிருந்து வாசிக்கத் தொடங்குங்கள்.";
+
+  let lastFullTranscript = "";
 
   rec.onresult = (ev) => {
-    const spoken = (ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "").trim();
-    const targetWords = item.a.replace(/\n/g, " ").split(/\s+/).filter(w => w.length > 2);
-    const matched = targetWords.filter(w => spoken.includes(w.replace(/[.,:;()]/g, "")));
-    const pct = targetWords.length ? Math.round((matched.length / targetWords.length) * 100) : 0;
-    practiceResult.innerHTML = "";
-    const strong1 = document.createElement("strong");
-    strong1.textContent = `நீங்கள் வாசித்தது: `;
-    const span = document.createElement("span");
-    span.textContent = `"${spoken}" — `;
-    const strong2 = document.createElement("strong");
-    strong2.textContent = `பொருத்தம்: ${pct}%`;
-    practiceResult.appendChild(strong1);
-    practiceResult.appendChild(span);
-    practiceResult.appendChild(strong2);
+    let full = "";
+    for (let i = 0; i < ev.results.length; i++) {
+      full += (ev.results[i][0] ? ev.results[i][0].transcript : "") + " ";
+    }
+    lastFullTranscript = full.trim();
+    evaluateSpokenTranscript(lastFullTranscript, false);
   };
-  rec.onerror = () => {
-    practiceResult.textContent = "குரல் கேட்க முடியவில்லை. மீண்டும் முயலவும்.";
+  rec.onerror = (ev) => {
+    if (ev && ev.error === "no-speech") {
+      practiceResult.textContent = "சத்தம் கேட்கவில்லை. மைக்கின் அருகில் தெளிவாக வாசிக்கவும்.";
+    } else if (ev && ev.error === "not-allowed") {
+      practiceResult.textContent = "மைக் அனுமதி கிடைக்கவில்லை. உலாவி அமைப்பில் மைக்கை அனுமதிக்கவும்.";
+    } else {
+      practiceResult.textContent = "குரல் கேட்க முடியவில்லை. மீண்டும் முயலவும்.";
+    }
   };
   rec.onend = () => {
-    btnMic.classList.remove("listening");
-    btnMic.textContent = "பேசத் தொடங்கு";
+    isPracticing = false;
     activeRecognition = null;
-  };
-  try { rec.start(); } catch (e) {
     btnMic.classList.remove("listening");
-    btnMic.textContent = "பேசத் தொடங்கு";
+    btnMic.setAttribute("aria-pressed", "false");
+    btnMic.textContent = "▶ பேசத் தொடங்கு";
+    setDockStatus(false, "தயார்: கேள்வி, பதில் அல்லது எந்தவொரு சொல்லையும் தொட்டுக் கேட்கலாம்");
+    if (lastFullTranscript) {
+      evaluateSpokenTranscript(lastFullTranscript, true);
+    } else {
+      updatePracticeVisuals(null);
+    }
+  };
+  try {
+    rec.start();
+  } catch (e) {
+    resetPracticeUI();
   }
 }
 
@@ -2013,6 +2339,7 @@ btnAudioQ.addEventListener("click", () => toggleAudio("q"));
 btnAudioA.addEventListener("click", () => toggleAudio("a"));
 btnReveal.addEventListener("click", () => setAnswerVisible(!isAnswerRevealed));
 btnMic.addEventListener("click", startPractice);
+btnPracClear.addEventListener("click", resetPracticeUI);
 
 btnMastery.addEventListener("click", () => {
   const item = visibleList[itemIdx];
