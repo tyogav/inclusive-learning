@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,15 +29,42 @@
   box-sizing:border-box;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:var(--font-scale,100%);}
+[data-theme="dark"]{
+  --bg:#0f172a;
+  --surface:#1e293b;
+  --ink:#f1f5f9;
+  --muted:#94a3b8;
+  --primary:#6366f1;
+  --primary-deep:#4f46e5;
+  --primary-soft:#1e1b4b;
+  --success:#34d399;
+  --success-soft:#064e3b;
+  --warn:#fbbf24;
+  --warn-soft:#451a03;
+  --danger:#f87171;
+  --danger-soft:#450a0a;
+  --border:#334155;
+  --exam-paper:#1e293b;
+  --exam-ink:#f8fafc;
+}
+[data-theme="dark"] .disclose-panel{background:#0f172a;}
+[data-theme="dark"] .hero-word-box,[data-theme="dark"] .q-prompt{background:#0f172a;}
+[data-theme="dark"] .ep-section-bar{background:#334155;border-color:#475569;}
+[data-theme="dark"] .ep-opt,[data-theme="dark"] .ep-type-input,[data-theme="dark"] .ep-roll-boxes{background:#0f172a;color:#f1f5f9;border-color:#475569;}
+[data-theme="dark"] .ep-banner,[data-theme="dark"] .ep-meta,[data-theme="dark"] .exam-sheet{border-color:#475569;}
+[data-theme="dark"] .ep-banner .ep-sub{color:#cbd5e1;}
+[data-theme="dark"] .modal-box{background:#1e293b;color:#f1f5f9;}
+[data-theme="dark"] input.clean-input,[data-theme="dark"] .type-blank-input{background:#0f172a;color:#f1f5f9;border-color:#475569;}
 body{
-  font-family:'Inter',sans-serif;
+  font-family:'Inter','Noto Sans Tamil','Nirmala UI','Latha','Tamil Sangam MN',sans-serif;
   background:var(--bg);
   color:var(--ink);
   min-height:100vh;
   line-height:1.55;
   -webkit-tap-highlight-color:transparent;
 }
-.tamil{font-family:'Noto Sans Tamil',sans-serif;}
+.tamil{font-family:'Noto Sans Tamil','Nirmala UI','Latha','Tamil Sangam MN',sans-serif;}
 .serif{font-family:'Lora',serif;}
 
 .shell{max-width:740px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:0 16px 72px;}
@@ -82,7 +110,56 @@ body{
   background:var(--surface);color:var(--ink);border:1.5px solid var(--border);border-radius:12px;
   padding:13px 16px;font-size:.92rem;font-weight:600;cursor:pointer;min-height:48px;width:100%;
 }
-.btn-ghost:hover{border-color:var(--primary);}
+.btn-ghost:hover:not(:disabled){border-color:var(--primary);}
+.btn-ghost:disabled{opacity:.42;cursor:not-allowed;background:#f1f5f9;color:var(--muted);}
+[data-theme="dark"] .btn-ghost:disabled{background:#0f172a;}
+.a11y-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.a11y-pill{
+  background:var(--surface);border:1px solid var(--border);color:var(--ink);
+  padding:5px 9px;border-radius:999px;font-size:.76rem;font-weight:700;cursor:pointer;min-height:32px;
+}
+.a11y-pill:hover{border-color:var(--primary);}
+.task-tag{
+  display:inline-block;font-family:'Inter',sans-serif;font-size:.72rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:999px;
+  background:var(--primary-soft);color:var(--primary);margin-bottom:6px;
+}
+.wb-strip{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 10px;padding:8px 10px;
+  background:var(--primary-soft);border:1px solid var(--border);border-radius:9px;font-family:'Inter',sans-serif;
+}
+.wb-label{font-size:.74rem;font-weight:700;color:var(--muted);margin-right:2px;}
+.wb-chip{
+  background:var(--surface);border:1px solid var(--border);color:var(--ink);
+  padding:4px 10px;border-radius:999px;font-size:.82rem;font-weight:600;cursor:pointer;
+}
+.wb-chip:hover{border-color:var(--primary);}
+.review-list{text-align:left;margin:14px 0;display:flex;flex-direction:column;gap:8px;}
+.review-item{padding:10px 12px;border-radius:10px;border:1px solid var(--border);font-size:.86rem;}
+.review-item.ok{background:var(--success-soft);border-color:var(--success);}
+.review-item.no{background:var(--danger-soft);border-color:var(--danger);}
+.profile-chip{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--primary-soft);color:var(--primary);border:1px solid var(--border);
+  padding:5px 10px;border-radius:999px;font-size:.78rem;font-weight:700;cursor:pointer;min-height:32px;
+  max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.profile-chip:hover{border-color:var(--primary);}
+.search-in{
+  width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:11px;
+  font-size:.92rem;background:var(--surface);color:var(--ink);margin:12px 0 4px;
+}
+.search-in:focus{outline:2px solid var(--primary);border-color:var(--primary);}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0;}
+.stat-box{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 6px;text-align:center;}
+.stat-box .n{font-size:1.2rem;font-weight:800;color:var(--primary);}
+.stat-box .l{font-size:.72rem;color:var(--muted);font-weight:600;}
+@media print{
+  .topbar,.stepper,.a11y-bar,.btn-main,.btn-ghost,.nav-pill,.wb-strip,.disclose-btn,[data-spk],[data-mspk],#subExam,#subMixed{display:none!important;}
+  body{background:#fff;color:#000;}
+  .shell{max-width:100%;padding:0;}
+  .exam-sheet{border:1px solid #000;box-shadow:none;}
+}
 
 /* Progressive Disclosure Toggle */
 .disclose-btn{
@@ -238,6 +315,7 @@ body{
   display:grid;grid-template-columns:1fr;gap:8px;padding-left:24px;
 }
 @media(min-width:520px){.ep-opts-grid{grid-template-columns:1fr 1fr;}}
+@media(min-width:560px){.ep-opts-grid.cols-3{grid-template-columns:1fr 1fr 1fr;}}
 .ep-opt{
   background:#fff;border:1.5px solid #cbd5e1;border-radius:8px;padding:10px 12px;
   font-family:'Inter',sans-serif;font-size:.92rem;font-weight:600;color:var(--ink);
@@ -295,6 +373,455 @@ input.clean-input:focus{outline:2px solid var(--primary);border-color:var(--prim
 .ep-type-input.is-wrong{border-color:var(--danger);background:var(--danger-soft);color:var(--danger);}
 
 button{font-family:inherit;}
+
+/* ============================================================================
+   FLUID RESPONSIVE LAYOUT: Phone | Classroom Computer | Projector
+   Single clean layout that adapts naturally — no extra modes needed.
+   ============================================================================ */
+@media (max-width: 520px) {
+  .shell{padding:0 12px 64px;}
+  .topbar{flex-wrap:wrap;gap:8px;padding:12px 0;}
+  .card{padding:18px 15px;}
+  .topic-row{padding:13px 14px;min-height:60px;}
+  .a11y-bar{gap:5px;}
+  .a11y-pill{min-height:36px;padding:5px 9px;}
+  .hw-main{font-size:1.35rem;}
+  .hw-ans{font-size:1.22rem;}
+}
+@media (min-width: 768px) {
+  .shell{max-width:1040px;padding:0 28px 80px;}
+  .topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+  .topic-row{height:100%;}
+  .card{padding:28px 28px;}
+  .hero-focus{padding:28px 30px;}
+  .hero-focus h2{font-size:1.5rem;}
+  .opt-stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+  .exam-sheet{padding:30px 34px 36px;}
+}
+@media (min-width: 1200px) {
+  .shell{max-width:1240px;padding:0 36px 88px;}
+  .topic-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+  .hw-main{font-size:2rem;}
+  .hw-ans{font-size:1.75rem;}
+  .q-prompt{font-size:1.32rem;padding:20px 22px;}
+  .opt-btn{font-size:1.08rem;padding:16px 20px;min-height:58px;}
+  .ep-q{font-size:1.08rem;}
+  .ep-opt{font-size:1rem;}
+}
+@media print {
+  .shell{max-width:100%!important;padding:0!important;}
+  .topic-list{display:block!important;}
+}
+
+
+/* Grouped Home Sections */
+.group-hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--primary);margin:20px 0 6px;padding-bottom:6px;border-bottom:1.5px solid var(--border);
+}
+.group-hdr .g-cnt{font-size:.72rem;font-weight:700;color:var(--muted);background:#f1f5f9;padding:2px 8px;border-radius:999px;}
+[data-theme="dark"] .group-hdr .g-cnt{background:#334155;color:#cbd5e1;}
+
+/* Sticky Mobile Bottom Nav Bar */
+.mobile-nav{
+  display:none;gap:8px;margin:0 0 12px;padding:4px 0;
+  justify-content:space-between;align-items:center;flex-wrap:wrap;
+}
+.mnav-btn{
+  flex:1;background:var(--surface);border:1px solid var(--border);color:var(--ink);
+  font-size:.82rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;
+  gap:5px;padding:8px 10px;border-radius:999px;cursor:pointer;min-height:40px;font-family:inherit;
+}
+.mnav-btn .mi{font-size:.98rem;line-height:1;}
+.mnav-btn.active{color:#fff;background:var(--primary);border-color:var(--primary);}
+@media (max-width: 767px) {
+  .mobile-nav{display:flex;}
+}
+@media print { .mobile-nav{display:none!important;} }
+
+/* Interactive Tap-to-Punctuate Builder (Unit 8 Section A) */
+.punct-preview{
+  font-family:'Lora',serif;font-size:1.18rem;line-height:1.65;
+  padding:14px 16px;background:var(--surface);border:2px solid var(--primary);
+  border-radius:12px;margin-bottom:12px;min-height:56px;color:var(--ink);
+}
+.punct-tokens{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px;}
+.p-tok{
+  padding:8px 12px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface);
+  font-size:.96rem;font-weight:600;cursor:pointer;min-height:42px;color:var(--ink);
+}
+.p-tok.sel{border-color:var(--primary);background:var(--primary-soft);color:var(--primary);box-shadow:0 0 0 2px rgba(44,58,107,.16);}
+.p-tok.cap{border-color:#d97706;}
+.punct-tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+.ptool-btn{
+  padding:8px 13px;border-radius:9px;border:1.5px solid var(--border);background:var(--surface);
+  font-size:.95rem;font-weight:700;cursor:pointer;min-height:42px;min-width:44px;color:var(--ink);
+}
+.ptool-btn:hover{border-color:var(--primary);background:var(--primary-soft);}
+.kb-hint{display:none;font-size:.76rem;color:var(--muted);margin-top:10px;text-align:center;}
+@media (min-width: 900px) { .kb-hint{display:block;} }
+
+
+/* ============================================================================
+   PLAYFUL NEUBRUTALISM + 2-COLUMN COMPACT ICON TILES
+   High contrast for phones, classroom PCs & projectors; offline-ready.
+   ============================================================================ */
+:root{
+  --bg:#fffdf4;
+  --surface:#ffffff;
+  --ink:#111111;
+  --muted:#475569;
+  --primary:#4f46e5;
+  --primary-deep:#3730a3;
+  --primary-soft:#eef2ff;
+  --success:#059669;
+  --success-soft:#d1fae5;
+  --warn:#b45309;
+  --warn-soft:#fef3c7;
+  --danger:#dc2626;
+  --danger-soft:#fee2e2;
+  --border:#111111;
+  --exam-paper:#fffdf7;
+  --exam-ink:#111111;
+  --radius:14px;
+}
+[data-theme="dark"]{
+  --bg:#12131a;
+  --surface:#1e2030;
+  --ink:#f8fafc;
+  --muted:#cbd5e1;
+  --border:#e2e8f0;
+  --primary:#818cf8;
+  --primary-soft:#312e81;
+  --success:#34d399;
+  --success-soft:#064e3b;
+  --warn:#fbbf24;
+  --warn-soft:#451a03;
+  --danger:#f87171;
+  --danger-soft:#450a0a;
+}
+body{background:var(--bg);color:var(--ink);}
+.topbar{border-bottom:2.5px solid var(--border);}
+.brand{font-family:'Inter',system-ui,sans-serif;font-weight:900;color:var(--ink);font-size:1.1rem;}
+.brand-dot{width:11px;height:11px;background:#ffe66d;border:2px solid var(--border);}
+.a11y-pill,.nav-pill,.profile-chip{
+  border:2px solid var(--border)!important;box-shadow:2px 2px 0 var(--border)!important;
+  font-weight:800!important;background:var(--surface)!important;color:var(--ink)!important;
+}
+.profile-chip{background:#ffe66d!important;color:#111!important;}
+[data-theme="dark"] .profile-chip{background:#facc15!important;color:#111!important;}
+.card{
+  border:3px solid var(--border)!important;border-radius:14px!important;
+  box-shadow:5px 5px 0 var(--border)!important;
+}
+.hero-focus{
+  background:#4f46e5!important;color:#fff!important;
+  border:3px solid var(--border)!important;border-radius:14px!important;
+  box-shadow:6px 6px 0 var(--border)!important;
+}
+.hero-focus .cta-line{color:#ffe66d!important;font-weight:900!important;}
+.btn-main{
+  border:2.5px solid var(--border)!important;border-radius:12px!important;
+  box-shadow:4px 4px 0 var(--border)!important;font-weight:900!important;
+  transition:transform .08s,box-shadow .08s;
+}
+.btn-main:active:not(:disabled){transform:translate(2px,2px);box-shadow:2px 2px 0 var(--border)!important;}
+.btn-ghost,.disclose-btn,.step-pill,.mnav-btn{
+  border:2.5px solid var(--border)!important;border-radius:12px!important;
+  box-shadow:3px 3px 0 var(--border)!important;font-weight:800!important;
+}
+.step-pill.active,.mnav-btn.active{background:#ffe66d!important;color:#111!important;}
+.opt-btn{
+  border:2.5px solid var(--border)!important;border-radius:12px!important;
+  box-shadow:3px 3px 0 var(--border)!important;font-weight:800!important;
+}
+.opt-btn.correct{background:#6ee7b7!important;color:#111!important;}
+.opt-btn.wrong{background:#fca5a5!important;color:#111!important;}
+.group-hdr{
+  display:inline-flex!important;align-items:center;gap:8px;
+  background:#111!important;color:#fff!important;padding:5px 12px!important;
+  border-radius:8px!important;border-bottom:none!important;margin:18px 0 8px!important;
+  width:fit-content;justify-self:start;
+}
+[data-theme="dark"] .group-hdr{background:#ffe66d!important;color:#111!important;}
+.group-hdr .g-cnt{background:rgba(255,255,255,.2)!important;color:inherit!important;}
+[data-theme="dark"] .group-hdr .g-cnt{background:rgba(0,0,0,.15)!important;color:#111!important;}
+
+/* 2-Column Compact Icon Tiles on Phone, 3-Column on PC/Projector */
+.topic-list{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important;
+}
+@media (min-width: 768px) {
+  .topic-list{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:13px!important;}
+}
+.topic-row{
+  border:2.5px solid var(--border)!important;border-radius:14px!important;
+  box-shadow:4px 4px 0 var(--border)!important;
+  padding:13px 12px!important;min-height:96px!important;
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  justify-content:space-between!important;gap:6px!important;text-align:left!important;
+}
+.topic-row.grp-v{background:#dbeafe!important;color:#111!important;}
+.topic-row.grp-g{background:#d1fae5!important;color:#111!important;}
+.topic-row.grp-p{background:#fef3c7!important;color:#111!important;}
+.topic-row.grp-ph{background:#f3e8ff!important;color:#111!important;}
+[data-theme="dark"] .topic-row.grp-v{background:#1e3a8a!important;color:#f8fafc!important;}
+[data-theme="dark"] .topic-row.grp-g{background:#065f46!important;color:#f8fafc!important;}
+[data-theme="dark"] .topic-row.grp-p{background:#78350f!important;color:#f8fafc!important;}
+[data-theme="dark"] .topic-row.grp-ph{background:#581c87!important;color:#f8fafc!important;}
+.topic-row .tr-top{display:flex;align-items:center;justify-content:space-between;width:100%;gap:6px;}
+.topic-row .tr-ico{font-size:1.35rem;line-height:1;}
+.topic-row .t-title{font-size:.9rem!important;font-weight:900!important;line-height:1.25!important;color:inherit!important;}
+.topic-row .t-ta{font-size:.74rem!important;font-weight:600!important;opacity:.82;color:inherit!important;margin-top:2px;}
+.topic-row .t-badge{
+  background:#111!important;color:#fff!important;font-size:.7rem!important;
+  font-weight:900!important;padding:2px 8px!important;border-radius:999px!important;
+}
+.topic-row .t-badge.done{background:#059669!important;color:#fff!important;}
+[data-theme="dark"] .topic-row .t-badge{background:#ffe66d!important;color:#111!important;}
+[data-theme="dark"] .topic-row .t-badge.done{background:#34d399!important;color:#111!important;}
+@media print {
+  .card,.hero-focus,.topic-row,.btn-main,.opt-btn{box-shadow:none!important;}
+  .topic-list{display:block!important;}
+}
+
+
+/* Turn 18 Upgrades: Sound, Confetti, Word Bank Toggle, Mastery Badges, Exam Parts */
+@keyframes popOk { 0%{transform:scale(1)} 40%{transform:scale(1.04)} 100%{transform:scale(1)} }
+@keyframes shakeNo { 0%,100%{transform:translateX(0)} 22%{transform:translateX(-6px)} 45%{transform:translateX(6px)} 68%{transform:translateX(-4px)} }
+@keyframes confettiFall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+}
+.opt-btn.correct, .wb-chip-lg.is-correct { animation: popOk .28s ease; }
+.opt-btn.wrong, .wb-chip-lg.is-wrong { animation: shakeNo .32s ease; }
+.confetti-piece {
+  position: fixed; top: -12px; width: 10px; height: 10px; z-index: 9999;
+  border-radius: 3px; border: 1.5px solid #111; pointer-events: none;
+  animation: confettiFall 1.35s ease-in forwards;
+}
+.wb-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 10px; margin: 12px 0 8px;
+}
+.wb-chip-lg {
+  padding: 13px 12px; min-height: 48px; border-radius: 12px;
+  border: 2.5px solid var(--line-strong, #111); background: var(--card, #fff);
+  color: var(--ink, #111); font-weight: 700; font-size: .96rem; cursor: pointer;
+  box-shadow: 3px 3px 0 var(--line-strong, #111);
+  transition: transform .08s ease, box-shadow .08s ease, background .15s ease;
+  text-align: center;
+}
+.wb-chip-lg:hover:not(:disabled) { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--line-strong, #111); background: #fef9c3; }
+.wb-chip-lg:active:not(:disabled) { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--line-strong, #111); }
+.wb-chip-lg:disabled { opacity: .88; cursor: default; }
+.wb-chip-lg.is-correct { background: #10b981 !important; color: #fff !important; border-color: #065f46 !important; }
+.wb-chip-lg.is-wrong { background: #ef4444 !important; color: #fff !important; border-color: #991b1b !important; }
+[data-theme="dark"] .wb-chip-lg:hover:not(:disabled) { background: #3f3f46; }
+.t-badge.m-new { background: #f1f5f9 !important; color: #475569 !important; }
+.t-badge.m-learn { background: #fde68a !important; color: #111 !important; }
+.t-badge.m-master { background: #059669 !important; color: #fff !important; }
+[data-theme="dark"] .t-badge.m-new { background: #334155 !important; color: #e2e8f0 !important; }
+[data-theme="dark"] .t-badge.m-learn { background: #f59e0b !important; color: #111 !important; }
+[data-theme="dark"] .t-badge.m-master { background: #34d399 !important; color: #111 !important; }
+.ep-part-hdr {
+  margin: 16px 0 8px; padding: 8px 12px; border-radius: 10px;
+  border: 2px solid var(--line-strong, #111); background: #fef9c3; color: #111;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: .88rem; font-weight: 800; letter-spacing: .01em;
+}
+[data-theme="dark"] .ep-part-hdr { background: #334155; color: #f8fafc; border-color: #f8fafc; }
+.nav-pill.is-on { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* Authentic Printed Exam Paper Restore (Tick-on-Paper, No Boxy Option Cards) */
+.exam-sheet {
+  background: var(--exam-paper, #fdfbf6) !important;
+  color: var(--exam-ink, #111827) !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-radius: 4px !important;
+  box-shadow: 0 2px 8px rgba(15,23,42,.08) !important;
+}
+.exam-sheet .nav-pill[data-spk],
+.exam-sheet .nav-pill[data-mspk] {
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: var(--exam-ink, #334155) !important;
+  border-radius: 999px !important;
+  font-weight: 500 !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  padding: 4px 8px !important;
+  opacity: .75;
+}
+.exam-sheet .nav-pill[data-spk]:hover,
+.exam-sheet .nav-pill[data-mspk]:hover { opacity: 1; background: rgba(0,0,0,.04) !important; }
+.exam-sheet .ep-opts-grid {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 2px !important;
+  padding-left: 26px !important;
+  margin-top: 4px !important;
+}
+@media(min-width:520px){
+  .exam-sheet .ep-opts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 4px 18px !important; }
+  .exam-sheet .ep-opts-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
+.exam-sheet .ep-opt {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px dashed rgba(100,116,139,.25) !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  padding: 9px 6px !important;
+  min-height: 44px !important;
+  font-family: 'Lora', 'Noto Sans Tamil', serif !important;
+  font-size: .98rem !important;
+  font-weight: 500 !important;
+  color: var(--exam-ink, #111827) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  text-align: left !important;
+  cursor: pointer !important;
+}
+.exam-sheet .ep-opt:hover:not(:disabled) {
+  background: rgba(254, 243, 199, .45) !important;
+}
+.exam-sheet .ep-opt .ep-tick {
+  width: 22px; height: 22px; flex-shrink: 0;
+  border: 1.8px solid #475569; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: 'Inter', sans-serif; font-size: .78rem; font-weight: 800;
+  color: transparent; background: transparent;
+  transition: background .15s ease, border-color .15s ease, transform .15s ease;
+}
+.exam-sheet .ep-opt.correct {
+  background: rgba(16,185,129,.10) !important;
+  border-bottom-color: #059669 !important;
+  color: #065f46 !important;
+  font-weight: 700 !important;
+}
+.exam-sheet .ep-opt.correct .ep-tick {
+  background: #059669; border-color: #059669; color: #fff; transform: scale(1.06);
+}
+.exam-sheet .ep-opt.wrong {
+  background: rgba(239,68,68,.08) !important;
+  border-bottom-color: #dc2626 !important;
+  color: #991b1b !important;
+  text-decoration: line-through !important;
+}
+.exam-sheet .ep-opt.wrong .ep-tick {
+  background: #dc2626; border-color: #dc2626; color: #fff;
+}
+.exam-sheet .ep-fb {
+  margin: 6px 0 2px 26px !important;
+  padding: 2px 8px !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: .82rem !important;
+  font-style: italic !important;
+  font-weight: 600 !important;
+}
+.exam-sheet .ep-fb.ok { color: #059669 !important; border-left: 2.5px solid #059669 !important; }
+.exam-sheet .ep-fb.no { color: #b91c1c !important; border-left: 2.5px solid #b91c1c !important; }
+.exam-sheet .ep-part-hdr {
+  background: #f3efe3 !important;
+  color: #111827 !important;
+  border: none !important;
+  border-top: 1.5px solid #334155 !important;
+  border-bottom: 1.5px solid #334155 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-family: 'Lora', serif !important;
+  font-size: .92rem !important;
+}
+.exam-sheet .ep-q-item {
+  border-bottom: 1px dotted #cbd5e1 !important;
+  padding-bottom: 12px !important;
+}
+[data-theme="dark"] .exam-sheet { border-color: #475569 !important; }
+[data-theme="dark"] .exam-sheet .ep-opt { color: #f8fafc !important; border-bottom-color: #334155 !important; }
+[data-theme="dark"] .exam-sheet .ep-opt .ep-tick { border-color: #94a3b8; }
+[data-theme="dark"] .exam-sheet .ep-opt.correct { color: #6ee7b7 !important; background: rgba(16,185,129,.16) !important; }
+[data-theme="dark"] .exam-sheet .ep-opt.wrong { color: #fca5a5 !important; background: rgba(239,68,68,.16) !important; }
+[data-theme="dark"] .exam-sheet .ep-part-hdr { background: #334155 !important; color: #f8fafc !important; border-color: #64748b !important; }
+[data-theme="dark"] .exam-sheet .nav-pill[data-spk],
+[data-theme="dark"] .exam-sheet .nav-pill[data-mspk] { border-color: #475569 !important; color: #e2e8f0 !important; }
+@media print {
+  .exam-sheet { border: none !important; box-shadow: none !important; padding: 0 !important; }
+  .exam-sheet .nav-pill[data-spk], .exam-sheet .nav-pill[data-mspk] { display: none !important; }
+  .exam-sheet .ep-opt { border-bottom: none !important; min-height: auto !important; padding: 3px 6px !important; }
+}
+
+/* Tap-any-word-to-listen & Classic A/B/C/D Pen-Mark Options */
+.exam-sheet .ep-word {
+  cursor: pointer; border-radius: 3px; padding: 0 1px;
+  transition: background .12s ease;
+}
+.exam-sheet .ep-word:hover { background: rgba(254, 240, 138, .65); }
+.exam-sheet .ep-word.speaking { background: #fde047; color: #111; }
+[data-theme="dark"] .exam-sheet .ep-word:hover { background: rgba(250, 204, 21, .28); }
+[data-theme="dark"] .exam-sheet .ep-word.speaking { background: #facc15; color: #111; }
+
+.exam-sheet .ep-opt {
+  position: relative !important;
+  gap: 8px !important;
+}
+.exam-sheet .ep-opt .ep-lbl {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 24px; font-family: 'Lora', serif; font-weight: 700;
+  font-size: .96rem; color: var(--exam-ink, #111827);
+  flex-shrink: 0;
+}
+.exam-sheet .ep-opt .ep-pen {
+  position: absolute; left: -6px; top: -8px; width: 34px; height: 32px;
+  pointer-events: none;
+}
+.exam-sheet .ep-opt.correct {
+  background: transparent !important;
+  border-bottom: 1.5px dashed #15803d !important;
+  color: #166534 !important;
+  font-weight: 700 !important;
+}
+.exam-sheet .ep-opt.correct .ep-lbl { color: #166534 !important; }
+.exam-sheet .ep-opt.wrong {
+  background: transparent !important;
+  border-bottom: 1.5px dashed #b91c1c !important;
+  color: #991b1b !important;
+  text-decoration: line-through !important;
+}
+.exam-sheet .ep-opt.wrong .ep-lbl { color: #991b1b !important; text-decoration: none !important; }
+[data-theme="dark"] .exam-sheet .ep-opt .ep-lbl { color: #f8fafc !important; }
+[data-theme="dark"] .exam-sheet .ep-opt.correct { color: #86efac !important; border-bottom-color: #4ade80 !important; }
+[data-theme="dark"] .exam-sheet .ep-opt.correct .ep-lbl { color: #86efac !important; }
+[data-theme="dark"] .exam-sheet .ep-opt.wrong { color: #fca5a5 !important; border-bottom-color: #f87171 !important; }
+[data-theme="dark"] .exam-sheet .ep-opt.wrong .ep-lbl { color: #fca5a5 !important; }
+
+/* Single-row 4-column mobile nav (no orphan wrapped Profile button) */
+@media (max-width: 560px) {
+  .mobile-nav {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  .mnav-btn {
+    padding: 8px 4px !important;
+    font-size: .74rem !important;
+    gap: 3px !important;
+    min-height: 40px !important;
+    white-space: nowrap !important;
+  }
+  .mnav-btn .mi { font-size: .88rem !important; }
+}
+/* Make pen mark slightly translucent so A)/B)/C)/D) stays crisp beneath */
+.exam-sheet .ep-opt .ep-pen {
+  left: -4px !important; top: -6px !important; width: 32px !important; height: 30px !important;
+  opacity: 0.78 !important;
+}
 </style>
 </head>
 <body>
@@ -321,7 +848,7 @@ const TOPICS = [
     examInstruction:'Choose the appropriate <b>synonym</b> for the underlined word.',
     lessons:[
       { id:1, title:'Unit 1: The Nose-Jewel', words:[
-        {w:'indeed', m:'infact', p:'இன்-ஃபேக்ட்', tm:'உண்மையில் / நிச்சயமாக', s:'Nice fun <b><u>indeed</u></b>!', qDistractors:['doubtedly','fine']},
+        {w:'indeed', m:'in fact', p:'இன்-டீட்', tm:'உண்மையில் / நிச்சயமாக', s:'Nice fun <b><u>indeed</u></b>!', qDistractors:['doubtedly','fine']},
         {w:'panic', m:'fear', p:'ஃபியர்', tm:'திடீர் பயம் / பதற்றம்', s:'The poor woman is in a <b><u>panic</u></b>.', qDistractors:['grid','crash']},
         {w:'consoled', m:'comforted', p:'கம்-ஃபர்ட்-டெட்', tm:'ஆறுதல் கூறினார்', s:'The mother <b><u>consoled</u></b> her little girl.', qDistractors:['pretended','left']},
         {w:'self-centred', m:'egoistic', p:'ஈ-கோ-யிஸ்-டிக்', tm:'சுயநலமான', s:'You are always <b><u>self-centred</u></b>.', qDistractors:['generous','heroic']},
@@ -333,15 +860,15 @@ const TOPICS = [
         {w:'depict', m:'portray', p:'போர்ட்-ரே', tm:'சித்தரித்தல் / விவரித்தல்', s:'Miniature paintings <b><u>depict</u></b> Indian culture.', qDistractors:['warp','twist','falsify']}
       ]},
       { id:3, title:'Unit 3: Sir Isaac Newton', words:[
-        {w:'ingenuity', m:'notable', p:'நோ-ட-பிள்', tm:'புத்திசாலித்தனம் / குறிப்பிடத்தக்க', s:'Isaac was chiefly remarkable for his <b><u>ingenuity</u></b>.', qDistractors:['common','neglected','unknown']},
+        {w:'remarkable', m:'notable', p:'ரி-மார்க்-க-பிள்', tm:'குறிப்பிடத்தக்க / சிறப்பான', s:'Isaac was chiefly <b><u>remarkable</u></b> for his ingenuity.', qDistractors:['common','neglected','unknown']},
         {w:'capital', m:'excellent', p:'எக்-ச-லன்ட்', tm:'சிறந்த', s:'He will make a <b><u>capital</u></b> workman.', qDistractors:['wealth','profitable','head']},
         {w:'composed', m:'made', p:'மெய்ட்', tm:'உருவாக்கப்பட்டது / ஆனது', s:'Nobody could tell what the sunlight was <b><u>composed</u></b> of.', qDistractors:['known','full','felt']},
         {w:'fame', m:'popularity', p:'பாப்-யு-ல-ரி-டி', tm:'புகழ்', s:'He cared little for earthly <b><u>fame</u></b> and honors.', qDistractors:['disrespect','attraction','proud']}
       ]},
       { id:5, title:'Unit 5: Being Safe', words:[
         {w:'exhausted', m:'tired', p:'டயர்ட்', tm:'களைப்படைந்த', s:'Dixie was feeling very <b><u>exhausted</u></b>.', qDistractors:['joy','wounded','rejoiced']},
-        {w:'antique', m:'ancient', p:'ஏன்-ஷியன்ட்', tm:'பழமையான', s:'The neem tree was a big <b><u>antique</u></b> in his garden.', qDistractors:['modern','updated','out dated']},
-        {w:'hazardoues', m:'dangerous', p:'டெய்ன்-ஜ-ரஸ்', tm:'ஆபத்தான', s:'Some automotives are <b><u>hazardoues</u></b>.', qDistractors:['safe','not dangerous','friendly']},
+        {w:'antique', m:'ancient', p:'ஏன்-ஷியன்ட்', tm:'பழமையான', s:'The neem tree was a big <b><u>antique</u></b> in his garden.', qDistractors:['modern','updated','outdated']},
+        {w:'hazardous', m:'dangerous', p:'டெய்ன்-ஜ-ரஸ்', tm:'ஆபத்தான', s:'Some automotives are <b><u>hazardous</u></b>.', qDistractors:['safe','not dangerous','friendly']},
         {w:'emergency', m:'crisis', p:'க்ரை-சிஸ்', tm:'அவசர நிலை / நெருக்கடி', s:'In case of <b><u>emergency</u></b> you should go to the hospital.', qDistractors:['good fortune','peace','benefit']}
       ]},
       { id:6, title:'Unit 6: Friendship', words:[
@@ -379,7 +906,7 @@ const TOPICS = [
         {w:'confine', m:'free', p:'ஃப்ரீ', tm:'விடுவித்தல் / சுதந்திரமான', s:'She was <b><u>confined</u></b> to bed with fever.', qDistractors:['restrict','limit','trap']}
       ]},
       { id:2, title:'Unit 2: Hobby Turns into a Successful Career', words:[
-        {w:'injury', m:'hurt', p:'ஹர்ட்', tm:'காயம் (Book-Back choice)', s:'Ajay suffered an <b><u>injury</u></b> at age three.', qDistractors:['sorrow','endure','mourn']},
+        {w:'injury', m:'healing', p:'ஹீ-லிங்', tm:'குணமடைதல்', s:'Ajay suffered an <b><u>injury</u></b> at age three.', qDistractors:['hurt','wound','pain']},
         {w:'mastered', m:'unskilled', p:'அன்-ஸ்கில்ட்', tm:'திறமையற்ற', s:'Ajay <b><u>mastered</u></b> the techniques of painting.', qDistractors:['skilled','proficient','experienced']},
         {w:'won', m:'lost', p:'லாஸ்ட்', tm:'தோற்றார் / இழந்தார்', s:'Ilavazhagi <b><u>won</u></b> the world championship in 2008.', qDistractors:['attain','succeed','achieved']}
       ]},
@@ -391,9 +918,9 @@ const TOPICS = [
       ]},
       { id:5, title:'Unit 5: Being Safe', words:[
         {w:'ancestral', m:'modern', p:'மா-டர்ன்', tm:'நவீன / புதிய', s:'Karan visited his <b><u>ancestral</u></b> village.', qDistractors:['ancient','traditional','old']},
-        {w:'safely', m:'unsafely', p:'அன்-சேஃப்-லி', tm:'பாதுகாப்பற்ற முறையில்', s:'We should use our mobile <b><u>safely</u></b>.', qDistractors:['causiously','harmless','careful']},
+        {w:'safely', m:'unsafely', p:'அன்-சேஃப்-லி', tm:'பாதுகாப்பற்ற முறையில்', s:'We should use our mobile <b><u>safely</u></b>.', qDistractors:['cautiously','harmless','careful']},
         {w:'stored', m:'consumed', p:'கன்-ஸ்யூம்ட்', tm:'பயன்படுத்தப்பட்டது / தீர்ந்தது', s:'Medicine should be <b><u>stored</u></b>.', qDistractors:['gathered','reserved','saved']},
-        {w:'provides', m:'with holds', p:'வித்-ஹோல்ட்ஸ்', tm:'தடுக்கிறது / நிறுத்தி வைக்கிறது', s:'The neem tree <b><u>provides</u></b> shelter to birds.', qDistractors:['gives','offers','bestows']},
+        {w:'provides', m:'withholds', p:'வித்-ஹோல்ட்ஸ்', tm:'தடுக்கிறது / நிறுத்தி வைக்கிறது', s:'The neem tree <b><u>provides</u></b> shelter to birds.', qDistractors:['gives','offers','bestows']},
         {w:'latest', m:'outdated', p:'அவுட்-டே-டெட்', tm:'பழமையான / காலாவதியான', s:'It is a <b><u>latest</u></b> mobile.', qDistractors:['updated','new','modern']}
       ]},
       { id:6, title:'Unit 6: Friendship', words:[
@@ -401,12 +928,12 @@ const TOPICS = [
         {w:'fresh', m:'dull', p:'டல்', tm:'வாடிய / பழைய', s:'The vegetables look <b><u>fresh</u></b>.', qDistractors:['modern','new']},
         {w:'strong', m:'weak', p:'வீக்', tm:'பலவீனமான', s:'Vetri had a <b><u>strong</u></b> will to start a business.', qDistractors:['compelling','powerful']},
         {w:'surprised', m:'unsurprised', p:'அன்-சர்-ப்ரைஸ்ட்', tm:'ஆச்சரியப்படாத', s:'Vetri was <b><u>surprised</u></b> by his friend.', qDistractors:['expected','predictable']},
-        {w:'nervously', m:'confident', p:'கான்-ஃபி-டன்ட்', tm:'நம்பிக்கையுடன்', s:'He spoke <b><u>nervously</u></b>.', qDistractors:['agitated','anxious']}
+        {w:'nervously', m:'confidently', p:'கான்-ஃபி-டன்ட்-லி', tm:'நம்பிக்கையுடன்', s:'He spoke <b><u>nervously</u></b>.', qDistractors:['agitated','anxious']}
       ]},
       { id:7, title:'Unit 7: Cyber Safety', words:[
-        {w:'weakened', m:'strengthen', p:'ஸ்ட்ரெங்-தன்', tm:'வலுப்படுத்துதல்', s:'The explosion had <b><u>weakened</u></b> the foundations.', qDistractors:['drab','dull','weak']},
-        {w:'stranger', m:'well known', p:'வெல் நோன்', tm:'நன்கு அறிந்தவர்', s:'A <b><u>stranger</u></b> was roaming around the street.', qDistractors:['newcomer','unknown','foreigner']},
-        {w:'bother', m:'worry', p:'வர்-ரி', tm:'கவலைப்படாமை (Book-Back option)', s:'Nothing seemed to <b><u>bother</u></b> her.', qDistractors:['annoy','pester']},
+        {w:'weakened', m:'strengthened', p:'ஸ்ட்ரெங்-தென்ட்', tm:'வலுப்படுத்துதல்', s:'The explosion had <b><u>weakened</u></b> the foundations.', qDistractors:['drab','dull','weak']},
+        {w:'stranger', m:'well-known', p:'வெல் நோன்', tm:'நன்கு அறிந்தவர்', s:'A <b><u>stranger</u></b> was roaming around the street.', qDistractors:['newcomer','unknown','foreigner']},
+        {w:'bother', m:'comfort', p:'கம்-ஃபர்ட்', tm:'ஆறுதல் / அமைதிப்படுத்துதல்', s:'Nothing seemed to <b><u>bother</u></b> her.', qDistractors:['annoy','pester']},
         {w:'improve', m:'worsen', p:'வர்-சன்', tm:'மோசமாக்குதல்', s:'<b><u>Improve</u></b> the facility in the hall.', qDistractors:['better','enhance','upgrade']},
         {w:'beneficial', m:'harmful', p:'ஹார்ம்-ஃபுல்', tm:'தீங்கானது', s:'A good diet is <b><u>beneficial</u></b> to health.', qDistractors:['helpful','useful']}
       ]}
@@ -426,7 +953,7 @@ const TOPICS = [
     lessons:[
       { id:1, title:'Unit 1: The Woman on Platform 8', words:[
         {w:'woman in white', m:'dressed simply', p:'வெள்ளைச் சேலை', tm:'எளிமையாக உடையணிந்தவர்', s:'The <b><u>woman in white</u></b> was <b><u>dressed simply</u></b>.'},
-        {w:'train', m:'waves of stream', p:'ரயில்', tm:'நீராவி அலைகள்', s:'The <b><u>train</u></b> arrived with <b><u>waves of stream</u></b>.'},
+        {w:'train', m:'waves of steam', p:'ரயில்', tm:'நீராவி அலைகள்', s:'The <b><u>train</u></b> arrived with <b><u>waves of steam</u></b>.'},
         {w:'bowler', m:'Arun', p:'பந்து வீச்சாளர்', tm:'அருண்', s:'Satish said Arun was the best <b><u>bowler</u></b> in the class.'},
         {w:'Satish', m:'boy of same age', p:'சதீஷ்', tm:'அதே வயதுடைய சிறுவன்', s:'<b><u>Satish</u></b> was a <b><u>boy of same age</u></b> as Arun.'},
         {w:'spectacles', m:'Satish’s mother', p:'கண்ணாடி', tm:'சதீஷின் அம்மா', s:'<b><u>Satish’s mother</u></b> wore <b><u>spectacles</u></b>.'}
@@ -438,18 +965,18 @@ const TOPICS = [
         {w:'ambush', m:'surprise attack', p:'பதுங்கியிருந்து தாக்குதல்', tm:'திடீர்த் தாக்குதல்', s:'<b><u>ambush</u></b> = <b><u>surprise attack</u></b>'}
       ]},
       { id:4, title:'Unit 4: Crossing the River', words:[
-        {w:'ritual', m:'VOW', p:'சடங்கு', tm:'உறுதிமொழி / சடங்கு', s:'<b><u>ritual</u></b> matches with <b><u>VOW</u></b>.'},
+        {w:'ritual', m:'vow', p:'சடங்கு', tm:'உறுதிமொழி / சடங்கு', s:'<b><u>ritual</u></b> matches with <b><u>vow</u></b>.'},
         {w:'pundit', m:'eloquent discourse', p:'பண்டிதர்', tm:'சொற்பொழிவு', s:'<b><u>pundit</u></b> relates to <b><u>eloquent discourse</u></b>.'},
         {w:'Moti', m:'faithful', p:'மோதி', tm:'நம்பிக்கைக்குரியவள்', s:'<b><u>Moti</u></b> was <b><u>faithful</u></b>.'},
         {w:'ferry', m:'passenger boat', p:'படகு', tm:'பயணிகள் படகு', s:'<b><u>ferry</u></b> is a <b><u>passenger boat</u></b>.'},
-        {w:'audience', m:'spell bound', p:'பார்வையாளர்கள்', tm:'மயங்கி நின்றனர்', s:'The <b><u>audience</u></b> was <b><u>spell bound</u></b>.'},
+        {w:'audience', m:'spellbound', p:'பார்வையாளர்கள்', tm:'மயங்கி நின்றனர்', s:'The <b><u>audience</u></b> was <b><u>spellbound</u></b>.'},
         {w:'secret', m:'to cross the river easily', p:'ரகசியம்', tm:'ஆற்றை எளிதாகக் கடப்பது', s:'The <b><u>secret</u></b> was <b><u>to cross the river easily</u></b>.'}
       ]},
       { id:5, title:'Unit 5: When Instinct Works', words:[
         {w:'Man at the toll gate', m:'flashing a torch', p:'சுங்கச்சாவடி பணியாளர்', tm:'டார்ச் விளக்கு காட்டியவர்', s:'<b><u>Man at the toll gate</u></b> was <b><u>flashing a torch</u></b>.'},
         {w:'Bridge', m:'sturdy rail', p:'பாலம்', tm:'உறுதியான தடுப்பு', s:'The <b><u>Bridge</u></b> had a <b><u>sturdy rail</u></b>.'},
         {w:'John', m:'had many stories to tell', p:'ஜான்', tm:'பல கதைகள் சொன்னவர்', s:'<b><u>John</u></b> <b><u>had many stories to tell</u></b>.'},
-        {w:'Black beauty', m:'wise', p:'பிளாக் பியூட்டி', tm:'விவேகமானது', s:'<b><u>Black beauty</u></b> acted <b><u>wise</u></b>.'},
+        {w:'Black Beauty', m:'wise', p:'பிளாக் பியூட்டி', tm:'விவேகமானது', s:'<b><u>Black Beauty</u></b> acted <b><u>wise</u></b>.'},
         {w:'Animals', m:'have special knowledge', p:'விலங்குகள்', tm:'சிறப்பு உள்ளுணர்வு கொண்டவை', s:'<b><u>Animals</u></b> <b><u>have special knowledge</u></b>.'}
       ]}
     ]
@@ -472,7 +999,7 @@ const TOPICS = [
         {w:'role', m:'role', p:'ரோல்', tm:'பாத்திரம்', s:'He will play the <b><u>role</u></b> in the second play.', qS:'He will play the <b><u>________</u></b> in the second play.', qAns:'role', qTm:'பாத்திரம்', qPair:['role','roll']},
         {w:'seen', m:'seen', p:'சீன்', tm:'பார்த்தது', s:'I have <b><u>seen</u></b> the movie already.', qS:'I have <b><u>________</u></b> the movie already.', qAns:'seen', qTm:'பார்த்தது', qPair:['seen','scene']},
         {w:'dew', m:'dew', p:'டியூ', tm:'பனித்துளி', s:'Every morning my father likes to look at the <b><u>dew</u></b> on the grass.', qS:'Every morning my father likes to look at the <b><u>________</u></b> on the grass.', qAns:'dew', qTm:'பனித்துளி', qPair:['dew','due']},
-        {w:'capital', m:'capital', p:'கேப்-பி-டல்', tm:'தலைநகரம்', s:'Chennai is the <b><u>capital</u></b> of Tamilnadu.', qS:'Chennai is the <b><u>________</u></b> of Tamilnadu.', qAns:'capital', qTm:'தலைநகரம்', qPair:['capital','capitol']},
+        {w:'capital', m:'capital', p:'கேப்-பி-டல்', tm:'தலைநகரம்', s:'Chennai is the <b><u>capital</u></b> of Tamil Nadu.', qS:'Chennai is the <b><u>________</u></b> of Tamil Nadu.', qAns:'capital', qTm:'தலைநகரம்', qPair:['capital','capitol']},
         {w:'bored', m:'bored', p:'போர்ட்', tm:'சலிப்படைந்த', s:'I was very <b><u>bored</u></b> last weekend.', qS:'I was very <b><u>________</u></b> last weekend.', qAns:'bored', qTm:'சலிப்படைந்த', qPair:['bored','board']},
         {w:'scent', m:'scent', p:'சென்ட்', tm:'வாசனை / மணம்', s:'The cat caught the <b><u>scent</u></b> of a mouse.', qS:'The cat caught the <b><u>________</u></b> of a mouse.', qAns:'scent', qTm:'வாசனை', qPair:['scent','cent']},
         {w:'sun', m:'sun', p:'சன்', tm:'சூரியன்', s:'The <b><u>sun</u></b> rises in the east.', qS:'The <b><u>________</u></b> rises in the east.', qAns:'sun', qTm:'சூரியன்', qPair:['sun','son']}
@@ -481,6 +1008,7 @@ const TOPICS = [
         {w:'Woolsthorpe', m:'Woolsthorpe', p:'வூல்ஸ்-தார்ப்', tm:'வூல்ஸ்-தார்ப் (பிறந்த ஊர்)', s:'Isaac Newton was born at <b><u>Woolsthorpe</u></b>.', qS:'Isaac Newton was born at <b><u>________</u></b>.', qAns:'Woolsthorpe', qTm:'வூல்ஸ்-தார்ப்', qDistractors:['London','Oxford','Cambridge']},
         {w:'clockmaker', m:'clockmaker', p:'கிளாக்-மேக்-கர்', tm:'கடிகாரம் செய்பவர்', s:'Grandmother was advised to apprentice Newton to a <b><u>clockmaker</u></b>.', qS:'Grandmother was advised to apprentice Newton to a <b><u>________</u></b>.', qAns:'clockmaker', qTm:'கடிகாரம் செய்பவர்', qDistractors:['carpenter','blacksmith','tailor']},
         {w:'water', m:'water', p:'வாட்-டர்', tm:'தண்ணீர்', s:'Isaac made a clock, by the dropping of <b><u>water</u></b>.', qS:'Isaac made a clock, by the dropping of <b><u>________</u></b>.', qAns:'water', qTm:'தண்ணீர்', qDistractors:['sand','oil','mercury']},
+        {w:'Woolsthorpe (sun-dial)', m:'Woolsthorpe', p:'வூல்ஸ்-தார்ப்', tm:'வூல்ஸ்-தார்ப்', s:'The sun-dial made by Isaac is still in existence at <b><u>Woolsthorpe</u></b>.', qS:'The sun-dial made by Isaac is still in existence at <b><u>________</u></b>.', qAns:'Woolsthorpe', qTm:'வூல்ஸ்-தார்ப்', qDistractors:['London','Cambridge','Oxford']},
         {w:'windmill', m:'windmill', p:'வின்ட்-மில்', tm:'காற்றாலை', s:'Isaac constructed a model of the <b><u>windmill</u></b>.', qS:'Isaac constructed a model of the <b><u>________</u></b>.', qAns:'windmill', qTm:'காற்றாலை', qDistractors:['steam-engine','railroad','ship']}
       ]},
       { id:5, title:'Unit 5: When Instinct Works (Blanks)', words:[
@@ -495,6 +1023,46 @@ const TOPICS = [
         {w:'axe', m:'axe', p:'ஆக்ஸ்', tm:'கோடாரி', s:'Jack asked his Mom for an <b><u>axe</u></b>.', qS:'Jack asked his Mom for an <b><u>________</u></b>.', qAns:'axe', qTm:'கோடாரி', qDistractors:['Englishman','beanstalk','asleep']},
         {w:'beanstalk', m:'beanstalk', p:'பீன்-ஸ்டாக்', tm:'பீன்ஸ் கொடி', s:'Jack chopped down the <b><u>beanstalk</u></b>.', qS:'Jack chopped down the <b><u>________</u></b>.', qAns:'beanstalk', qTm:'பீன்ஸ் கொடி', qDistractors:['Englishman','axe','asleep']},
         {w:'asleep', m:'asleep', p:'அ-ஸ்லீப்', tm:'தூக்கத்தில்', s:'As soon as the giant was full, he fell fast <b><u>asleep</u></b>.', qS:'As soon as the giant was full, he fell fast <b><u>________</u></b>.', qAns:'asleep', qTm:'தூக்கத்தில்', qDistractors:['Englishman','axe','beanstalk']}
+      ]},
+      { id:12, title:'Unit 1: The Nose-Jewel (Blanks)', words:[
+        {w:'roof', m:'roof', p:'ரூஃப்', tm:'கூரை', s:'The sparrows built their nests in the <b><u>roof</u></b>.', qS:'The sparrows built their nests in the <b><u>________</u></b>.', qAns:'roof', qTm:'கூரை (roof of Ramayya’s house)', qDistractors:['tree top','muck-heap','window']},
+        {w:'muck-heap', m:'muck-heap', p:'மக்-ஹீப்', tm:'குப்பைக் குவியல்', s:'The diamond jewel was lying in the <b><u>muck-heap</u></b>.', qS:'The diamond jewel was lying in the <b><u>________</u></b>.', qAns:'muck-heap', qTm:'குப்பைக் குவியல்', qDistractors:['roof','nest','bathroom']},
+        {w:'Meenakshi Ammal’s daughter', m:'Meenakshi Ammal’s daughter', p:'மீனாட்சி அம்மாளின் மகள்', tm:'மீனாட்சி அம்மாளின் மகள்', s:'The diamond jewel belonged to <b><u>Meenakshi Ammal’s daughter</u></b>.', qS:'The diamond jewel belonged to <b><u>________</u></b>.', qAns:'Meenakshi Ammal’s daughter', qTm:'மீனாட்சி அம்மாளின் மகள்', qDistractors:['Ramayya’s wife','Kuppayi','the sparrow']},
+        {w:'Kuppayi', m:'Kuppayi', p:'குப்பாயி', tm:'குப்பாயி (பணிப்பெண்)', s:'<b><u>Kuppayi</u></b> was the maid-servant at Meenakshi Ammal’s place.', qS:'<b><u>________</u></b> was the maid-servant at Meenakshi Ammal’s place.', qAns:'Kuppayi', qTm:'குப்பாயி', qDistractors:['Meenakshi','Ramayya','Ramanatham']},
+        {w:'getting caught', m:'getting caught', p:'கெட்டிங் காட்', tm:'பிடிபடுவோமோ என்ற பயம்', s:'Ramayya and his wife lived with the fear of <b><u>getting caught</u></b>.', qS:'Ramayya and his wife lived with the fear of <b><u>________</u></b>.', qAns:'getting caught', qTm:'பிடிபடுவோமோ என்ற பயம்', qDistractors:['poverty','thieves','floods']}
+      ]},
+      { id:21, title:'Unit 2: A Hunter Turned Naturalist (Blanks)', words:[
+        {w:'19 April 1955', m:'19 April 1955', p:'19 ஏப்ரல் 1955', tm:'ஏப்ரல் 19, 1955', s:'Jim Corbett died on <b><u>19 April 1955</u></b>.', qS:'Jim Corbett died on <b><u>________</u></b>.', qAns:'19 April 1955', qTm:'ஏப்ரல் 19, 1955', qDistractors:['19 April 1957','19 May 1955','19 March 1950']},
+        {w:'cine film camera', m:'cine film camera', p:'சினி ஃபிலிம் கேமரா', tm:'சினிமா கேமரா', s:'Corbett shot wild animals in his <b><u>cine film camera</u></b>.', qS:'Corbett shot wild animals in his <b><u>________</u></b>.', qAns:'cine film camera', qTm:'சினிமா கேமரா', qDistractors:['rifle','bow and arrow','spear']},
+        {w:'The Champawat Tiger', m:'The Champawat Tiger', p:'சம்பாவத் புலி', tm:'சம்பாவத் புலி', s:'<b><u>The Champawat Tiger</u></b> was the first man-eater shot by Corbett.', qS:'<b><u>________</u></b> was the first man-eater shot by Corbett.', qAns:'The Champawat Tiger', qTm:'சம்பாவத் புலி', qDistractors:['The Kumaon Leopard','The Bengal Lion','The Rupal Bear']},
+        {w:'Chataar Bridge', m:'Chataar Bridge', p:'சதார் பாலம்', tm:'சதார் பாலம்', s:'Corbett shot the tigress dead near the <b><u>Chataar Bridge</u></b>.', qS:'Corbett shot the tigress dead near the <b><u>________</u></b>.', qAns:'Chataar Bridge', qTm:'சதார் பாலம்', qDistractors:['Hailey Park','Kumaon Hill','Rupal Village']}
+      ]},
+      { id:41, title:'Unit 4: My Reminiscence (Blanks)', words:[
+        {w:'Ganges', m:'Ganges', p:'கங்கை', tm:'கங்கை நதி', s:'The author speaks about the river <b><u>Ganges</u></b>.', qS:'The author speaks about the river <b><u>________</u></b>.', qAns:'Ganges', qTm:'கங்கை நதி', qDistractors:['Yamuna','Cauvery','Godavari']},
+        {w:'Jyotirindra', m:'Jyotirindra', p:'ஜோதிரிந்திரா', tm:'ஜோதிரிந்திரா', s:'The author’s brother’s name is <b><u>Jyotirindra</u></b>.', qS:'The author’s brother’s name is <b><u>________</u></b>.', qAns:'Jyotirindra', qTm:'ஜோதிரிந்திரா', qDistractors:['Rabindranath','Chandernagore','Satyendranath']},
+        {w:'moonlight', m:'moonlight', p:'மூன்-லைட்', tm:'நிலவொளி', s:'The <b><u>moonlight</u></b> glimmered over the smooth flowing stream.', qS:'The <b><u>________</u></b> glimmered over the smooth flowing stream.', qAns:'moonlight', qTm:'நிலவொளி', qDistractors:['starlight','sunlight','lantern']},
+        {w:'topmost', m:'topmost', p:'டாப்-மோஸ்ட்', tm:'மேல் அறை', s:'The <b><u>topmost</u></b> room of the house was in a round tower with windows opening to every side.', qS:'The <b><u>________</u></b> room of the house was in a round tower.', qAns:'topmost', qTm:'மேல் அறை', qDistractors:['lowest','middle','dining']}
+      ]},
+      { id:42, title:'Unit 4: Crossing the River (Blanks)', words:[
+        {w:'disciples, admirers', m:'disciples', p:'சீடர்கள்', tm:'சீடர்கள் மற்றும் அபிமானிகள்', s:'Pundit had many <b><u>disciples</u></b> and <b><u>admirers</u></b>.', qS:'Pundit had many <b><u>________</u></b> and admirers.', qAns:'disciples', qTm:'சீடர்கள்', qDistractors:['servants','soldiers','neighbours']},
+        {w:'milkmaid', m:'milkmaid', p:'மில்க்-மெய்ட்', tm:'பால் விற்கும் பெண்', s:'Moti is a poor <b><u>milkmaid</u></b>.', qS:'Moti is a poor <b><u>________</u></b>.', qAns:'milkmaid', qTm:'பால் விற்கும் பெண்', qDistractors:['farmer','weaver','cook']},
+        {w:'faithfully', m:'faithfully', p:'ஃபெய்த்-ஃபுல்-லி', tm:'நேர்மையாக', s:'The milkmaid discharged her duties <b><u>faithfully</u></b>.', qS:'The milkmaid discharged her duties <b><u>________</u></b>.', qAns:'faithfully', qTm:'நேர்மையாக', qDistractors:['carelessly','slowly','angrily']},
+        {w:'privilege', m:'privilege', p:'ப்ரி-வி-லெஜ்', tm:'பாக்கியம்', s:'Moti feels it as a <b><u>privilege</u></b> to serve the great pundit.', qS:'Moti feels it as a <b><u>________</u></b> to serve the great pundit.', qAns:'privilege', qTm:'பாக்கியம்', qDistractors:['burden','punishment','duty']},
+        {w:'eloquent', m:'eloquent', p:'எல்-லொ-க்வென்ட்', tm:'திறமையான பேச்சாளர்', s:'The pundit was an <b><u>eloquent</u></b> speaker.', qS:'The pundit was an <b><u>________</u></b> speaker.', qAns:'eloquent', qTm:'திறமையான பேச்சாளர்', qDistractors:['silent','shy','boring']},
+        {w:'every day', m:'every day', p:'எவ்ரி டே', tm:'தினமும்', s:'Moti assured to give the milk at the dawn <b><u>every day</u></b>.', qS:'Moti assured to give the milk at the dawn <b><u>________</u></b>.', qAns:'every day', qTm:'தினமும்', qDistractors:['once a week','every month','on Sundays']}
+      ]},
+      { id:52, title:'Unit 5: Being Safe — Sec. II (Blanks)', words:[
+        {w:'Neem tree', m:'Neem tree', p:'நீம் ட்ரீ', tm:'வேப்பமரம்', s:'They had come to play under the shade of big <b><u>Neem tree</u></b>.', qS:'They had come to play under the shade of big <b><u>________</u></b>.', qAns:'Neem tree', qTm:'வேப்பமரம்', qDistractors:['Banyan tree','Mango tree','Oak tree']},
+        {w:'sunscreen', m:'sunscreen', p:'சன்-ஸ்கிரீன்', tm:'சூரிய பாதுகாப்புக் களிம்பு', s:'We should put on <b><u>sunscreen</u></b> to avoid sun burn.', qS:'We should put on <b><u>________</u></b> to avoid sun burn.', qAns:'sunscreen', qTm:'சூரிய பாதுகாப்புக் களிம்பு', qDistractors:['sweater','raincoat','bandage']},
+        {w:'Sunstroke', m:'Sunstroke', p:'சன்-ஸ்ட்ரோக்', tm:'வெயில் தாக்குதல்', s:'<b><u>Sunstroke</u></b> is a more serious health related illness.', qS:'<b><u>________</u></b> is a more serious health related illness.', qAns:'Sunstroke', qTm:'வெயில் தாக்குதல்', qDistractors:['Cold','Cough','Bruise']},
+        {w:'10 A.M. and 3 P.M.', m:'10 A.M. and 3 P.M.', p:'10 AM – 3 PM', tm:'காலை 10 முதல் மாலை 3 வரை', s:'Mani’s mother had instructed him not to roam in the hot sun between <b><u>10 A.M. and 3 P.M.</u></b>', qS:'Mani’s mother instructed him not to roam in the sun between <b><u>________</u></b>.', qAns:'10 A.M. and 3 P.M.', qTm:'காலை 10 முதல் மாலை 3 வரை', qDistractors:['6 A.M. and 9 A.M.','4 P.M. and 6 P.M.','7 P.M. and 9 P.M.']}
+      ]},
+      { id:71, title:'Unit 7: The Mystery of the Cyber Friend (Blanks)', words:[
+        {w:'Katpadi Junction', m:'Katpadi Junction', p:'காட்பாடி ஜங்ஷன்', tm:'காட்பாடி ஜங்ஷன்', s:'Shree lives in <b><u>Katpadi Junction</u></b> town.', qS:'Shree lives in <b><u>________</u></b> town.', qAns:'Katpadi Junction', qTm:'காட்பாடி ஜங்ஷன்', qDistractors:['Chennai','Coimbatore','Madurai']},
+        {w:'thirteen', m:'thirteen', p:'தேர்ட்டீன்', tm:'பதின்மூன்று', s:'Shree celebrated her <b><u>thirteen</u></b> birthday.', qS:'Shree celebrated her <b><u>________</u></b> birthday.', qAns:'thirteen', qTm:'பதின்மூன்று', qDistractors:['twelve','fourteen','fifteen']},
+        {w:'film actress', m:'film actress', p:'ஃபிலிம் ஆக்ட்ரஸ்', tm:'திரைப்பட நடிகை', s:'Madhoo was <b><u>film actress</u></b>.', qS:'Madhoo was a <b><u>________</u></b>.', qAns:'film actress', qTm:'திரைப்பட நடிகை', qDistractors:['teacher','doctor','singer']},
+        {w:'the railway station', m:'the railway station', p:'ரயில் நிலையம்', tm:'ரயில் நிலையம்', s:'Chaitra finally asked her to come to <b><u>the railway station</u></b>.', qS:'Chaitra finally asked her to come to <b><u>________</u></b>.', qAns:'the railway station', qTm:'ரயில் நிலையம்', qDistractors:['the bus stand','the school','the park']},
+        {w:'the station master', m:'the station master', p:'ஸ்டேஷன் மாஸ்டர்', tm:'நிலைய அதிகாரி', s:'Akka went to <b><u>the station master</u></b> to get help.', qS:'Akka went to <b><u>________</u></b> to get help.', qAns:'the station master', qTm:'நிலைய அதிகாரி', qDistractors:['the policeman','the doctor','the neighbour']}
       ]}
     ]
   },
@@ -528,10 +1096,16 @@ const TOPICS = [
         {w:'The king and the hermit refused to help the wounded man.', m:'False', p:'ஃபால்ஸ் (தவறு)', tm:'தவறு — உதவி செய்தனர்.', s:'Statement: <b><u>The king and the hermit refused to help the wounded man.</u></b>', qS:'<b><u>The king and the hermit refused to help the wounded man.</u></b>', qAns:'False', qTm:'தவறு (False)', qPair:['False','True']}
       ]},
       { id:5, title:'Unit 5: Being Safe', words:[
+        {w:'Prasanth had gone to bring coffee for his friends.', m:'False', p:'ஃபால்ஸ் (தவறு)', tm:'தவறு (False)', s:'Statement: <b><u>Prasanth had gone to bring coffee for his friends.</u></b>', qS:'<b><u>Prasanth had gone to bring coffee for his friends.</u></b>', qAns:'False', qTm:'தவறு (False)', qPair:['False','True']},
+        {w:'Grandpa was so angry seeing Prasanth’s friends.', m:'False', p:'ஃபால்ஸ் (தவறு)', tm:'தவறு (False)', s:'Statement: <b><u>Grandpa was so angry seeing Prasanth’s friends.</u></b>', qS:'<b><u>Grandpa was so angry seeing Prasanth’s friends.</u></b>', qAns:'False', qTm:'தவறு (False)', qPair:['False','True']},
+        {w:'Prasanth’s friend came by walk.', m:'True', p:'ட்ரூ (சரி)', tm:'சரி (True)', s:'Statement: <b><u>Prasanth’s friend came by walk.</u></b>', qS:'<b><u>Prasanth’s friend came by walk.</u></b>', qAns:'True', qTm:'சரி (True)', qPair:['True','False']},
         {w:'Teacher had taught the children about road safety.', m:'True', p:'ட்ரூ (சரி)', tm:'சரி (True)', s:'Statement: <b><u>Teacher had taught the children about road safety.</u></b>', qS:'<b><u>Teacher had taught the children about road safety.</u></b>', qAns:'True', qTm:'சரி (True)', qPair:['True','False']}
       ]},
       { id:6, title:'Unit 6: Friendship', words:[
         {w:'Vetri lived in Keelakudi.', m:'True', p:'ட்ரூ (சரி)', tm:'சரி (True)', s:'Statement: <b><u>Vetri lived in Keelakudi.</u></b>', qS:'<b><u>Vetri lived in Keelakudi.</u></b>', qAns:'True', qTm:'சரி (True)', qPair:['True','False']},
+        {w:'There was a middle school in the middle of the village Keelakudi.', m:'False', p:'ஃபால்ஸ் (தவறு)', tm:'தவறு — கிராமத்தின் எல்லையில் (outskirts) இருந்தது.', s:'Statement: <b><u>There was a middle school in the middle of the village Keelakudi.</u></b>', qS:'<b><u>There was a middle school in the middle of the village Keelakudi.</u></b>', qAns:'False', qTm:'தவறு (False)', qPair:['False','True']},
+        {w:'Vetri and Asif were not so good in studies.', m:'False', p:'ஃபால்ஸ் (தவறு)', tm:'தவறு — படிப்பில் சிறந்தவர்களாக இருந்தனர்.', s:'Statement: <b><u>Vetri and Asif were not so good in studies.</u></b>', qS:'<b><u>Vetri and Asif were not so good in studies.</u></b>', qAns:'False', qTm:'தவறு (False)', qPair:['False','True']},
+        {w:'Vetri never visited Chennai.', m:'True', p:'ட்ரூ (சரி)', tm:'சரி (True)', s:'Statement: <b><u>Vetri never visited Chennai.</u></b>', qS:'<b><u>Vetri never visited Chennai.</u></b>', qAns:'True', qTm:'சரி (True)', qPair:['True','False']},
         {w:'Asif was a businessman.', m:'True', p:'ட்ரூ (சரி)', tm:'சரி (True)', s:'Statement: <b><u>Asif was a businessman.</u></b>', qS:'<b><u>Asif was a businessman.</u></b>', qAns:'True', qTm:'சரி (True)', qPair:['True','False']}
       ]},
       { id:8, title:'Unit 8: Jack and the Beanstalk', words:[
@@ -540,6 +1114,22 @@ const TOPICS = [
         {w:'Everything was big in the castle.', m:'True', p:'ட்ரூ (சரி)', tm:'சரி (True)', s:'Statement: <b><u>Everything was big in the castle.</u></b>', qS:'<b><u>Everything was big in the castle.</u></b>', qAns:'True', qTm:'சரி (True)', qPair:['True','False']},
         {w:'The hen laid a perfect iron egg.', m:'False', p:'ஃபால்ஸ் (தவறு)', tm:'தவறு — தங்க முட்டை இட்டது.', s:'Statement: <b><u>The hen laid a perfect iron egg.</u></b>', qS:'<b><u>The hen laid a perfect iron egg.</u></b>', qAns:'False', qTm:'தவறு (False)', qPair:['False','True']},
         {w:'Jack picked up the giant’s hen.', m:'True', p:'ட்ரூ (சரி)', tm:'சரி (True)', s:'Statement: <b><u>Jack picked up the giant’s hen.</u></b>', qS:'<b><u>Jack picked up the giant’s hen.</u></b>', qAns:'True', qTm:'சரி (True)', qPair:['True','False']}
+      ]},
+      { id:7, title:'Unit 7: Cyber Safety', words:[
+        {w:'Gladin’s mom knew how screw gauge works.', m:'False', p:'ஃபால்ஸ் (தவறு)', tm:'தவறு (False)', s:'Statement: <b><u>Gladin’s mom knew how screw gauge works.</u></b>', qS:'<b><u>Gladin’s mom knew how screw gauge works.</u></b>', qAns:'False', qTm:'தவறு (False)', qPair:['False','True']},
+        {w:'We use internet to gather information and gain knowledge.', m:'True', p:'ட்ரூ (சரி)', tm:'சரி (True)', s:'Statement: <b><u>We use internet to gather information and gain knowledge.</u></b>', qS:'<b><u>We use internet to gather information and gain knowledge.</u></b>', qAns:'True', qTm:'சரி (True)', qPair:['True','False']},
+        {w:'Rani was frightened of an online predator.', m:'True', p:'ட்ரூ (சரி)', tm:'சரி (True)', s:'Statement: <b><u>Rani was frightened of an online predator.</u></b>', qS:'<b><u>Rani was frightened of an online predator.</u></b>', qAns:'True', qTm:'சரி (True)', qPair:['True','False']},
+        {w:'Strangers never misuse your information.', m:'False', p:'ஃபால்ஸ் (தவறு)', tm:'தவறு (False)', s:'Statement: <b><u>Strangers never misuse your information.</u></b>', qS:'<b><u>Strangers never misuse your information.</u></b>', qAns:'False', qTm:'தவறு (False)', qPair:['False','True']},
+        {w:'Do not give your name, address, telephone number to the strangers.', m:'True', p:'ட்ரூ (சரி)', tm:'சரி (True)', s:'Statement: <b><u>Do not give your name, address, telephone number to the strangers.</u></b>', qS:'<b><u>Do not give your name, address, telephone number to the strangers.</u></b>', qAns:'True', qTm:'சரி (True)', qPair:['True','False']},
+        {w:'Too much of anything is good for nothing.', m:'True', p:'ட்ரூ (சரி)', tm:'சரி (True)', s:'Statement: <b><u>Too much of anything is good for nothing.</u></b>', qS:'<b><u>Too much of anything is good for nothing.</u></b>', qAns:'True', qTm:'சரி (True)', qPair:['True','False']}
+      ]},
+      { id:72, title:'Unit 7: The Mystery of the Cyber Friend', words:[
+        {w:'Shree spends most of the time on T.V.', m:'False', p:'ஃபால்ஸ் (தவறு)', tm:'தவறு — கணினியில் (computer) செலவிட்டாள்.', s:'Statement: <b><u>Shree spends most of the time on T.V.</u></b>', qS:'<b><u>Shree spends most of the time on T.V.</u></b>', qAns:'False', qTm:'தவறு (False)', qPair:['False','True']},
+        {w:'Shree’s aunt stays with them.', m:'True', p:'ட்ரூ (சரி)', tm:'சரி (True)', s:'Statement: <b><u>Shree’s aunt stays with them.</u></b>', qS:'<b><u>Shree’s aunt stays with them.</u></b>', qAns:'True', qTm:'சரி (True)', qPair:['True','False']},
+        {w:'Chaitra is Shree’s school friend.', m:'False', p:'ஃபால்ஸ் (தவறு)', tm:'தவறு (False)', s:'Statement: <b><u>Chaitra is Shree’s school friend.</u></b>', qS:'<b><u>Chaitra is Shree’s school friend.</u></b>', qAns:'False', qTm:'தவறு (False)', qPair:['False','True']},
+        {w:'Chaitra gifted Shree a new camera phone.', m:'False', p:'ஃபால்ஸ் (தவறு)', tm:'தவறு (False)', s:'Statement: <b><u>Chaitra gifted Shree a new camera phone.</u></b>', qS:'<b><u>Chaitra gifted Shree a new camera phone.</u></b>', qAns:'False', qTm:'தவறு (False)', qPair:['False','True']},
+        {w:'Shree went alone to the train station to meet Chaitra.', m:'False', p:'ஃபால்ஸ் (தவறு)', tm:'தவறு — அக்காவுடன் சென்றாள்.', s:'Statement: <b><u>Shree went alone to the train station to meet Chaitra.</u></b>', qS:'<b><u>Shree went alone to the train station to meet Chaitra.</u></b>', qAns:'False', qTm:'தவறு (False)', qPair:['False','True']},
+        {w:'A fraud middle aged man pretended to be Chaitra.', m:'True', p:'ட்ரூ (சரி)', tm:'சரி (True)', s:'Statement: <b><u>A fraud middle aged man pretended to be Chaitra.</u></b>', qS:'<b><u>A fraud middle aged man pretended to be Chaitra.</u></b>', qAns:'True', qTm:'சரி (True)', qPair:['True','False']}
       ]}
     ]
   },
@@ -559,9 +1149,9 @@ const TOPICS = [
         {w:'friend', m:'1 Syllable (Monosyllabic)', p:'friend (ஃப்ரெண்ட்)', tm:'1 அசை: friend', s:'Syllabify: <b><u>friend</u></b>', qDistractors:['2 Syllables (Disyllabic)','3 Syllables (Trisyllabic)','4 Syllables (Tetrasyllabic)'], vis:{type:'syllable', syls:['friend'], count:'1 Syllable'}},
         {w:'teacher', m:'2 Syllables (Disyllabic)', p:'teach-er (டீச்-சர்)', tm:'2 அசைகள்: teach-er', s:'Syllabify: <b><u>teacher</u></b>', qDistractors:['1 Syllable (Monosyllabic)','3 Syllables (Trisyllabic)','4 Syllables (Tetrasyllabic)'], vis:{type:'syllable', syls:['teach','er'], count:'2 Syllables'}},
         {w:'college', m:'2 Syllables (Disyllabic)', p:'col-lege (காலேஜ்)', tm:'2 அசைகள்: col-lege', s:'Syllabify: <b><u>college</u></b>', qDistractors:['1 Syllable (Monosyllabic)','3 Syllables (Trisyllabic)','4 Syllables (Tetrasyllabic)'], vis:{type:'syllable', syls:['col','lege'], count:'2 Syllables'}},
-        {w:'english', m:'2 Syllables (Disyllabic)', p:'eng-lish (இங்-லிஷ்)', tm:'2 அசைகள்: eng-lish', s:'Syllabify: <b><u>english</u></b>', qDistractors:['1 Syllable (Monosyllabic)','3 Syllables (Trisyllabic)','4 Syllables (Tetrasyllabic)'], vis:{type:'syllable', syls:['eng','lish'], count:'2 Syllables'}},
+        {w:'English', m:'2 Syllables (Disyllabic)', p:'Eng-lish (இங்-லிஷ்)', tm:'2 அசைகள்: Eng-lish', s:'Syllabify: <b><u>English</u></b>', qDistractors:['1 Syllable (Monosyllabic)','3 Syllables (Trisyllabic)','4 Syllables (Tetrasyllabic)'], vis:{type:'syllable', syls:['eng','lish'], count:'2 Syllables'}},
         {w:'education', m:'4 Syllables (Tetrasyllabic)', p:'ed-u-ca-tion (எ-டு-கே-ஷன்)', tm:'4 அசைகள்: ed-u-ca-tion', s:'Syllabify: <b><u>education</u></b>', qDistractors:['2 Syllables (Disyllabic)','3 Syllables (Trisyllabic)','5 Syllables (Pentasyllabic)'], vis:{type:'syllable', syls:['ed','u','ca','tion'], count:'4 Syllables'}},
-        {w:'laboratory', m:'4 Syllables (Tetrasyllabic)', p:'lab-o-ra-to-ry / la-bor-a-to-ry', tm:'4 அசைகள்', s:'Syllabify: <b><u>laboratory</u></b>', qDistractors:['2 Syllables (Disyllabic)','3 Syllables (Trisyllabic)','5 Syllables (Pentasyllabic)'], vis:{type:'syllable', syls:['la','bor','a','to','ry'], count:'4 Syllables'}},
+        {w:'laboratory', m:'5 Syllables (Pentasyllabic)', p:'la-bor-a-to-ry', tm:'5 அசைகள்: la-bor-a-to-ry', s:'Syllabify: <b><u>laboratory</u></b>', qDistractors:['2 Syllables (Disyllabic)','3 Syllables (Trisyllabic)','4 Syllables (Tetrasyllabic)'], vis:{type:'syllable', syls:['la','bor','a','to','ry'], count:'5 Syllables'}},
         {w:'opportunity', m:'5 Syllables (Pentasyllabic)', p:'op-por-tu-ni-ty', tm:'5 அசைகள்: op-por-tu-ni-ty', s:'Syllabify: <b><u>opportunity</u></b>', qDistractors:['3 Syllables (Trisyllabic)','4 Syllables (Tetrasyllabic)','6 Syllables (Polysyllabic)'], vis:{type:'syllable', syls:['op','por','tu','ni','ty'], count:'5 Syllables'}},
         {w:'beneficiary', m:'5 Syllables (Pentasyllabic)', p:'ben-e-fi-ciar-y', tm:'5 அசைகள்', s:'Syllabify: <b><u>beneficiary</u></b>', qDistractors:['3 Syllables (Trisyllabic)','4 Syllables (Tetrasyllabic)','6 Syllables (Polysyllabic)'], vis:{type:'syllable', syls:['ben','e','fi','ciar','y'], count:'5 Syllables'}},
         {w:'simultaneously', m:'6 Syllables (Polysyllabic)', p:'si-mul-ta-ne-ous-ly', tm:'6 அசைகள்', s:'Syllabify: <b><u>simultaneously</u></b>', qDistractors:['3 Syllables (Trisyllabic)','4 Syllables (Tetrasyllabic)','5 Syllables (Pentasyllabic)'], vis:{type:'syllable', syls:['si','mul','ta','ne','ous','ly'], count:'6 Syllables'}}
@@ -583,7 +1173,7 @@ const TOPICS = [
         {w:'match + box', m:'matchbox', p:'மேட்ச்-பாக்ஸ்', tm:'தீப்பெட்டி', s:'Join <b><u>match + box</u></b>', qS:'Match <b><u>match + ______</u></b> to form a compound word:', qAns:'box', qTm:'தீப்பெட்டி', qDistractors:['mark','cut','port']},
         {w:'air + port', m:'airport', p:'ஏர்-போர்ட்', tm:'விமான நிலையம்', s:'Join <b><u>air + port</u></b>', qS:'Match <b><u>air + ______</u></b> to form a compound word:', qAns:'port', qTm:'விமான நிலையம்', qDistractors:['mark','cut','box']},
         {w:'blood + bank', m:'blood bank', p:'ப்ளட் பேங்க்', tm:'இரத்த வங்கி', s:'Join <b><u>blood + bank</u></b>', qS:'Match <b><u>blood + ______</u></b> to form a compound word:', qAns:'bank', qTm:'இரத்த வங்கி', qDistractors:['mark','cut','port']},
-        {w:'Pop + corn', m:'popcorn', p:'பாப்-கார்ன்', tm:'பொரித்த சோளம்', s:'Join <b><u>Pop + corn</u></b>', qS:'Match <b><u>Pop + ______</u></b> to form a compound word:', qAns:'corn', qTm:'பாப்-கார்ன்', qDistractors:['blue','box','mark']},
+        {w:'pop + corn', m:'popcorn', p:'பாப்-கார்ன்', tm:'பொரித்த சோளம்', s:'Join <b><u>pop + corn</u></b>', qS:'Match <b><u>pop + ______</u></b> to form a compound word:', qAns:'corn', qTm:'பாப்-கார்ன்', qDistractors:['blue','box','mark']},
         {w:'sky + blue', m:'sky blue', p:'ஸ்கை ப்ளூ', tm:'வான நீலம்', s:'Join <b><u>sky + blue</u></b>', qS:'Match <b><u>sky + ______</u></b> to form a compound word:', qAns:'blue', qTm:'வான நீலம்', qDistractors:['mark','cut','port']},
         {w:'hair + cut', m:'haircut', p:'ஹேர்-கட்', tm:'முடி வெட்டுதல்', s:'Join <b><u>hair + cut</u></b>', qS:'Match <b><u>hair + ______</u></b> to form a compound word:', qAns:'cut', qTm:'முடி வெட்டுதல்', qDistractors:['mark','port','box']},
         {w:'book + mark', m:'bookmark', p:'புக்-மார்க்', tm:'புத்தகக் குறி', s:'Join <b><u>book + mark</u></b>', qS:'Match <b><u>book + ______</u></b> to form a compound word:', qAns:'mark', qTm:'புத்தகக் குறி', qDistractors:['cut','port','box']},
@@ -619,7 +1209,15 @@ const TOPICS = [
         {w:'SCERT', m:'State Council of Educational Research and Training', p:'எஸ்-சி-இ-ஆர்-டி', tm:'மாநிலக் கல்வியியல் ஆராய்ச்சி மற்றும் பயிற்சி நிறுவனம்', s:'Expand <b><u>SCERT</u></b>', qDistractors:['School Council of Education and Research','State Committee for Educational Training','State Centre for English Research']},
         {w:'UNICEF', m:'United Nations Children’s Fund', p:'யு-னி-செஃப்', tm:'ஐக்கிய நாடுகளின் சிறுவர் நிதியம்', s:'Expand <b><u>UNICEF</u></b>', qDistractors:['United Nations International Child Fund','Union of Nations Children Foundation','United National Children Forum']},
         {w:'UNESCO', m:'United Nations Educational, Scientific and Cultural Organization', p:'யு-னெஸ்-கோ', tm:'யுனெஸ்கோ', s:'Expand <b><u>UNESCO</u></b>', qDistractors:['United Nations Economic and Social Council','Union of Education, Science and Culture','United Nations Environment Society']},
-        {w:'FIR', m:'First Information Report', p:'எஃப்-ஐ-ஆர்', tm:'முதல் தகவல் அறிக்கை', s:'Expand <b><u>FIR</u></b>', qDistractors:['Final Investigation Report','First Inquiry Record','Federal Information Register']}
+        {w:'FIR', m:'First Information Report', p:'எஃப்-ஐ-ஆர்', tm:'முதல் தகவல் அறிக்கை', s:'Expand <b><u>FIR</u></b>', qDistractors:['Final Investigation Report','First Inquiry Record','Federal Information Register']},
+        {w:'ECG', m:'Electrocardiogram', p:'இ-சி-ஜி', tm:'இதய மின்வரைபடம்', s:'Expand <b><u>ECG</u></b>', qDistractors:['Electric Card Graph','Emergency Care Group','Electronic Control Gear']},
+        {w:'ILO', m:'International Labour Organization', p:'ஐ-எல்-ஓ', tm:'பன்னாட்டுத் தொழிலாளர் அமைப்பு', s:'Expand <b><u>ILO</u></b>', qDistractors:['Indian Labour Office','International Law Organization','Integrated Learning Option']},
+        {w:'IIT', m:'Indian Institute of Technology', p:'ஐ-ஐ-டி', tm:'இந்திய தொழில்நுட்பக் கழகம்', s:'Expand <b><u>IIT</u></b>', qDistractors:['International Institute of Teaching','Indian Information Trust','Institute of Industrial Training']},
+        {w:'NASA', m:'National Aeronautics and Space Administration', p:'நாசா', tm:'தேசிய வானூர்தியியல் மற்றும் விண்வெளி நிர்வாகம்', s:'Expand <b><u>NASA</u></b>', qDistractors:['National Aviation and Space Agency','North American Science Association','New Aerospace System Authority']},
+        {w:'AIDS', m:'Acquired Immune Deficiency Syndrome', p:'எய்ட்ஸ்', tm:'எய்ட்ஸ் நோய்', s:'Expand <b><u>AIDS</u></b>', qDistractors:['Acute Infection Disease System','Acquired Internal Disorder Syndrome','Auto Immune Disease Status']},
+        {w:'ADHD', m:'Attention Deficit Hyperactivity Disorder', p:'ஏ-டி-எச்-டி', tm:'கவனக்குறைவு மிகைச் செயல்பாடு கோளாறு', s:'Expand <b><u>ADHD</u></b>', qDistractors:['Active Development Health Disorder','Attention Disorder Hyper Diagnosis','Acute Deficit Health Disease']},
+        {w:'UFO', m:'Unidentified Flying Object', p:'யு-எஃப்-ஓ', tm:'அடையாளம் காணப்படாத பறக்கும் பொருள்', s:'Expand <b><u>UFO</u></b>', qDistractors:['Universal Flight Order','Unusual Floating Object','United Force Operation']},
+        {w:'FAQ', m:'Frequently Asked Questions', p:'எஃப்-ஏ-க்யூ', tm:'அடிக்கடி கேட்கப்படும் கேள்விகள்', s:'Expand <b><u>FAQ</u></b>', qDistractors:['Fast Answer Quiz','Formal Application Query','Frequent Activity Queue']}
       ]}
     ]
   },
@@ -635,19 +1233,26 @@ const TOPICS = [
     examInstruction:'Choose the suitable <b>prefix / suffix</b>.',
     lessons:[
       { id:31, title:'Unit 3: Prefixes (முன்னொட்டு)', words:[
-        {w:'un + lock', m:'un-', p:'அன்-', tm:'திறத்தல் / நீக்குதல்', s:'Prefix in <b><u>unlock</u></b>', qS:'Choose the prefix in <b><u>unlock</u></b>:', qAns:'un-', qTm:'Prefix: un-', qDistractors:['re-','dis-','mis-'], vis:{type:'affix', left:'un-', right:'lock', res:'unlock'}},
-        {w:'re + write', m:'re-', p:'ரீ-', tm:'மீண்டும்', s:'Prefix in <b><u>rewrite</u></b>', qS:'Choose the prefix in <b><u>rewrite</u></b>:', qAns:'re-', qTm:'Prefix: re- (மீண்டும்)', qDistractors:['un-','dis-','mis-'], vis:{type:'affix', left:'re-', right:'write', res:'rewrite'}},
-        {w:'dis + like', m:'dis-', p:'டிஸ்-', tm:'எதிர்மறை / இல்லை', s:'Prefix in <b><u>dislike</u></b>', qS:'Choose the prefix in <b><u>dislike</u></b>:', qAns:'dis-', qTm:'Prefix: dis-', qDistractors:['un-','re-','mis-'], vis:{type:'affix', left:'dis-', right:'like', res:'dislike'}},
-        {w:'mis + behave', m:'mis-', p:'மிஸ்-', tm:'தவறாக', s:'Prefix in <b><u>misbehave</u></b>', qS:'Choose the prefix in <b><u>misbehave</u></b>:', qAns:'mis-', qTm:'Prefix: mis- (தவறாக)', qDistractors:['un-','re-','dis-'], vis:{type:'affix', left:'mis-', right:'behave', res:'misbehave'}},
-        {w:'im + possible', m:'im-', p:'இம்-', tm:'முடியாத', s:'Prefix in <b><u>impossible</u></b>', qS:'Choose the prefix in <b><u>impossible</u></b>:', qAns:'im-', qTm:'Prefix: im-', qDistractors:['un-','re-','dis-'], vis:{type:'affix', left:'im-', right:'possible', res:'impossible'}},
-        {w:'sub + category', m:'sub-', p:'சப்-', tm:'துணைப் பிரிவு', s:'Complete <b><u>sub + category</u></b>', qS:'Add prefix from box to <b><u>____category</u></b>:', qAns:'sub-', qTm:'Prefix: sub-', qDistractors:['un-','re-','mis-'], vis:{type:'affix', left:'sub-', right:'category', res:'subcategory'}}
+        {w:'un + lock', m:'un-', p:'அன்-', tm:'திறத்தல் / நீக்குதல்', s:'Prefix in <b><u>unlock</u></b>', qS:'Add a suitable prefix (undo/open): <b><u>____lock</u></b>', qAns:'un-', qTm:'Prefix: un-', qDistractors:['re-','dis-','mis-'], vis:{type:'affix', left:'un-', right:'lock', res:'unlock'}},
+        {w:'re + write', m:'re-', p:'ரீ-', tm:'மீண்டும்', s:'Prefix in <b><u>rewrite</u></b>', qS:'Add a suitable prefix (write again): <b><u>____write</u></b>', qAns:'re-', qTm:'Prefix: re- (மீண்டும்)', qDistractors:['un-','dis-','mis-'], vis:{type:'affix', left:'re-', right:'write', res:'rewrite'}},
+        {w:'dis + like', m:'dis-', p:'டிஸ்-', tm:'எதிர்மறை / இல்லை', s:'Prefix in <b><u>dislike</u></b>', qS:'Add a suitable prefix (not like): <b><u>____like</u></b>', qAns:'dis-', qTm:'Prefix: dis-', qDistractors:['un-','re-','mis-'], vis:{type:'affix', left:'dis-', right:'like', res:'dislike'}},
+        {w:'mis + behave', m:'mis-', p:'மிஸ்-', tm:'தவறாக', s:'Prefix in <b><u>misbehave</u></b>', qS:'Add a suitable prefix (behave badly): <b><u>____behave</u></b>', qAns:'mis-', qTm:'Prefix: mis- (தவறாக)', qDistractors:['un-','re-','dis-'], vis:{type:'affix', left:'mis-', right:'behave', res:'misbehave'}},
+        {w:'im + possible', m:'im-', p:'இம்-', tm:'முடியாத', s:'Prefix in <b><u>impossible</u></b>', qS:'Add a suitable prefix (not possible): <b><u>____possible</u></b>', qAns:'im-', qTm:'Prefix: im-', qDistractors:['un-','re-','dis-'], vis:{type:'affix', left:'im-', right:'possible', res:'impossible'}},
+        {w:'sub + category', m:'sub-', p:'சப்-', tm:'துணைப் பிரிவு', s:'Complete <b><u>sub + category</u></b>', qS:'Add prefix from box to <b><u>____category</u></b>:', qAns:'sub-', qTm:'Prefix: sub-', qDistractors:['un-','re-','mis-'], vis:{type:'affix', left:'sub-', right:'category', res:'subcategory'}},
+        {w:'re + call', m:'re-', p:'ரீ-', tm:'மீண்டும் அழைத்தல் / நினைவுகூருதல்', s:'Complete <b><u>re + call</u></b>', qS:'Add prefix from box to <b><u>____call</u></b>:', qAns:'re-', qTm:'Prefix: re-', qDistractors:['sub-','im-','tri-'], vis:{type:'affix', left:'re-', right:'call', res:'recall'}},
+        {w:'im + proper', m:'im-', p:'இம்-', tm:'தகாத / முறையற்ற', s:'Complete <b><u>im + proper</u></b>', qS:'Add prefix from box to <b><u>____proper</u></b>:', qAns:'im-', qTm:'Prefix: im-', qDistractors:['re-','sub-','tri-'], vis:{type:'affix', left:'im-', right:'proper', res:'improper'}},
+        {w:'mis + understand', m:'mis-', p:'மிஸ்-', tm:'தவறாகப் புரிந்துகொள்ளுதல்', s:'Complete <b><u>mis + understand</u></b>', qS:'Add prefix from box to <b><u>____understand</u></b>:', qAns:'mis-', qTm:'Prefix: mis-', qDistractors:['re-','sub-','im-'], vis:{type:'affix', left:'mis-', right:'understand', res:'misunderstand'}},
+        {w:'tri + colour', m:'tri-', p:'ட்ரை-', tm:'மூவர்ண', s:'Complete <b><u>tri + colour</u></b>', qS:'Add prefix from box to <b><u>____colour</u></b>:', qAns:'tri-', qTm:'Prefix: tri-', qDistractors:['re-','sub-','mis-'], vis:{type:'affix', left:'tri-', right:'colour', res:'tricolour'}}
       ]},
       { id:32, title:'Unit 3: Suffixes (பின்னொட்டு)', words:[
-        {w:'happy + ness', m:'-ness', p:'-னெஸ்', tm:'மகிழ்ச்சி', s:'Suffix in <b><u>happiness</u></b>', qS:'Choose the suffix in <b><u>happiness</u></b>:', qAns:'-ness', qTm:'Suffix: -ness', qDistractors:['-ful','-ship','-able'], vis:{type:'affix', left:'happi', right:'-ness', res:'happiness'}},
-        {w:'colour + ful', m:'-ful', p:'-ஃபுல்', tm:'நிறைந்த / வண்ணமயமான', s:'Suffix in <b><u>colourful</u></b>', qS:'Choose the suffix in <b><u>colourful</u></b>:', qAns:'-ful', qTm:'Suffix: -ful', qDistractors:['-ness','-ship','-able'], vis:{type:'affix', left:'colour', right:'-ful', res:'colourful'}},
-        {w:'friend + ship', m:'-ship', p:'-ஷிப்', tm:'நட்பு', s:'Suffix in <b><u>friendship</u></b>', qS:'Choose the suffix in <b><u>friendship</u></b>:', qAns:'-ship', qTm:'Suffix: -ship', qDistractors:['-ness','-ful','-able'], vis:{type:'affix', left:'friend', right:'-ship', res:'friendship'}},
+        {w:'happy + ness', m:'-ness', p:'-னெஸ்', tm:'மகிழ்ச்சி', s:'Suffix in <b><u>happiness</u></b>', qS:'Add a suitable suffix (noun form): <b><u>happi____</u></b>', qAns:'-ness', qTm:'Suffix: -ness', qDistractors:['-ful','-ship','-able'], vis:{type:'affix', left:'happi', right:'-ness', res:'happiness'}},
+        {w:'colour + ful', m:'-ful', p:'-ஃபுல்', tm:'நிறைந்த / வண்ணமயமான', s:'Suffix in <b><u>colourful</u></b>', qS:'Add a suitable suffix (full of colour): <b><u>colour____</u></b>', qAns:'-ful', qTm:'Suffix: -ful', qDistractors:['-ness','-ship','-able'], vis:{type:'affix', left:'colour', right:'-ful', res:'colourful'}},
+        {w:'friend + ship', m:'-ship', p:'-ஷிப்', tm:'நட்பு', s:'Suffix in <b><u>friendship</u></b>', qS:'Add a suitable suffix (bond between friends): <b><u>friend____</u></b>', qAns:'-ship', qTm:'Suffix: -ship', qDistractors:['-ness','-ful','-able'], vis:{type:'affix', left:'friend', right:'-ship', res:'friendship'}},
         {w:'comfort + able', m:'-able', p:'-ஏ-பிள்', tm:'வசதியான', s:'Complete <b><u>comfort + able</u></b>', qS:'Add suffix from box to <b><u>comfort + ____</u></b>:', qAns:'-able', qTm:'Suffix: -able', qDistractors:['-ful','-ly','-ion'], vis:{type:'affix', left:'comfort', right:'-able', res:'comfortable'}},
-        {w:'construct + ion', m:'-ion', p:'-ஷன்', tm:'கட்டுமானம்', s:'Complete <b><u>construct + ion</u></b>', qS:'Add suffix from box to <b><u>construct + ____</u></b>:', qAns:'-ion', qTm:'Suffix: -ion', qDistractors:['-ful','-ly','-able'], vis:{type:'affix', left:'construct', right:'-ion', res:'construction'}}
+        {w:'construct + ion', m:'-ion', p:'-ஷன்', tm:'கட்டுமானம்', s:'Complete <b><u>construct + ion</u></b>', qS:'Add suffix from box to <b><u>construct + ____</u></b>:', qAns:'-ion', qTm:'Suffix: -ion', qDistractors:['-ful','-ly','-able'], vis:{type:'affix', left:'construct', right:'-ion', res:'construction'}},
+        {w:'equal + ly', m:'-ly', p:'-லி', tm:'சமமாக', s:'Complete <b><u>equal + ly</u></b>', qS:'Add suffix from box to <b><u>equal + ____</u></b>:', qAns:'-ly', qTm:'Suffix: -ly', qDistractors:['-able','-ful','-ion'], vis:{type:'affix', left:'equal', right:'-ly', res:'equally'}},
+        {w:'success + ful', m:'-ful', p:'-ஃபுல்', tm:'வெற்றிகரமான', s:'Complete <b><u>success + ful</u></b>', qS:'Add suffix from box to <b><u>success + ____</u></b>:', qAns:'-ful', qTm:'Suffix: -ful', qDistractors:['-able','-ly','-ion'], vis:{type:'affix', left:'success', right:'-ful', res:'successful'}},
+        {w:'new + ly', m:'-ly', p:'-லி', tm:'புதிதாக', s:'Complete <b><u>new + ly</u></b>', qS:'Add suffix from box to <b><u>new + ____</u></b>:', qAns:'-ly', qTm:'Suffix: -ly', qDistractors:['-able','-ful','-ion'], vis:{type:'affix', left:'new', right:'-ly', res:'newly'}}
       ]}
     ]
   },
@@ -669,8 +1274,10 @@ const TOPICS = [
         {w:'thesis', m:'theses', p:'தீ-சிஸ் → தீ-சீஸ்', tm:'ஆய்வேடு (-is → -es)', s:'Plural of <b><u>thesis</u></b>', qDistractors:['thesises','thesisi','thesa'], vis:{type:'plural', stem:'thes', oldEnd:'is', newEnd:'es', res:'theses'}},
         {w:'cattle', m:'cattle', p:'கேட்-டில் → கேட்-டில்', tm:'கால்நடைகள் (மாறா வடிவம்)', s:'Plural of <b><u>cattle</u></b>', qDistractors:['cattles','cattlen','cattlies'], vis:{type:'plural', stem:'cattle', oldEnd:'', newEnd:' (Same)', res:'cattle'}},
         {w:'commander-in-chief', m:'commanders-in-chief', p:'கமாண்டர்ஸ்-இன்-சீஃப்', tm:'தளபதிகள்', s:'Plural of <b><u>commander-in-chief</u></b>', qDistractors:['commander-in-chiefs','commanders-in-chiefs','commander-ins-chief'], vis:{type:'plural', stem:'commander', oldEnd:'', newEnd:'s-in-chief', res:'commanders-in-chief'}},
-        {w:'governor - general', m:'governors - general', p:'கவர்னர்ஸ் - ஜெனரல்', tm:'கவர்னர் ஜெனரல்கள்', s:'Plural of <b><u>governor - general</u></b>', qDistractors:['governor - generals','governors - generals','governor-generals'], vis:{type:'plural', stem:'governor', oldEnd:'', newEnd:'s - general', res:'governors - general'}},
-        {w:'forum', m:'fora', p:'ஃபோ-ரம் → ஃபோ-ரா', tm:'மன்றம் → மன்றங்கள் (-um → -a)', s:'Plural of <b><u>forum</u></b>', qDistractors:['forums','fori','forumses'], vis:{type:'plural', stem:'for', oldEnd:'um', newEnd:'a', res:'fora'}}
+        {w:'governor-general', m:'governors-general', p:'கவர்னர்ஸ்-ஜெனரல்', tm:'கவர்னர் ஜெனரல்கள்', s:'Plural of <b><u>governor-general</u></b>', qDistractors:['governor-generals','governors-generals','governor-general'], vis:{type:'plural', stem:'governor', oldEnd:'', newEnd:'s-general', res:'governors-general'}},
+        {w:'forum', m:'fora', p:'ஃபோ-ரம் → ஃபோ-ரா', tm:'மன்றம் → மன்றங்கள் (-um → -a)', s:'Plural of <b><u>forum</u></b>', qDistractors:['forums','fori','forumses'], vis:{type:'plural', stem:'for', oldEnd:'um', newEnd:'a', res:'fora'}},
+        {w:'food', m:'food', p:'ஃபூட் → ஃபூட்', tm:'உணவு (மாறா வடிவம்)', s:'Plural of <b><u>food</u></b>', qDistractors:['foodes','feod','fooden'], vis:{type:'plural', stem:'food', oldEnd:'', newEnd:'', res:'food'}},
+        {w:'genius', m:'geniuses', p:'ஜீனியஸ் → ஜீனியசஸ்', tm:'மேதை → மேதைகள்', s:'Plural of <b><u>genius</u></b>', qDistractors:['geniae','genium','geniees'], vis:{type:'plural', stem:'genius', oldEnd:'', newEnd:'es', res:'geniuses'}}
       ]}
     ]
   },
@@ -687,7 +1294,7 @@ const TOPICS = [
     lessons:[
       { id:51, title:'Unit 5: Tenses (Book-Back)', words:[
         {w:'remains', m:'remains', p:'ரி-மெயின்ஸ்', tm:'Simple Present: remains', s:'The climate of the city <b><u>remains</u></b> mild and pleasant.', qS:'The climate of the city <b><u>________</u></b> mild and pleasant most of the time.', qAns:'remains', qTm:'Simple Present: remains', qDistractors:['is remaining','was remaining','is remained']},
-        {w:'booked', m:'booked', p:'புக்ட்', tm:'Simple Past: booked', s:'He <b><u>booked</u></b> a hotel in Ooty.', qS:'He <b><u>________</u></b> a hotel in Ooty, a beautiful city in Tamilnadu.', qAns:'booked', qTm:'Simple Past: booked', qDistractors:['booking','was booking','had booked']},
+        {w:'booked', m:'booked', p:'புக்ட்', tm:'Simple Past: booked', s:'He <b><u>booked</u></b> a hotel in Ooty.', qS:'He <b><u>________</u></b> a hotel in Ooty, a beautiful city in Tamil Nadu.', qAns:'booked', qTm:'Simple Past: booked', qDistractors:['booking','was booking','had booked']},
         {w:'get', m:'get', p:'கெட்', tm:'Simple Future: will get', s:'You will certainly <b><u>get</u></b> rewards for what you are doing.', qS:'You will certainly <b><u>________</u></b> rewards for what you are doing.', qAns:'get', qTm:'will + get', qDistractors:['had got','was getting','be getting']},
         {w:'remember', m:'remember', p:'ரி-மெம்-பர்', tm:'Do you remember...?', s:'Do you <b><u>remember</u></b> the day we moved the piano upstairs?', qS:'Do you <b><u>________</u></b> the day we moved the piano upstairs?', qAns:'remember', qTm:'Do you remember...?', qDistractors:['remembered','are remembering','had remembered']},
         {w:'spoilt', m:'spoilt', p:'ஸ்பாயில்ட்', tm:'Past tense: spoilt', s:'The rain completely <b><u>spoilt</u></b> our day.', qS:'The rain completely <b><u>________</u></b> our day.', qAns:'spoilt', qTm:'Past tense: spoilt', qDistractors:['is spoiling','was spoilt','is spoilt']},
@@ -700,10 +1307,93 @@ const TOPICS = [
         {w:'have', m:'have', p:'ஹேவ்', tm:'Type I: will come if I have', s:'I will come if I <b><u>have</u></b> time.', qS:'I will come if I <b><u>________</u></b> time.', qAns:'have', qTm:'Type I: if I have', qDistractors:['had','will have']},
         {w:'will start', m:'will start', p:'வில் ஸ்டார்ட்', tm:'Type I: if he is late, we will start', s:'If he is late, we <b><u>will start</u></b> without him.', qS:'If he is late, we <b><u>________</u></b> without him.', qAns:'will start', qTm:'Type I: we will start', qDistractors:['would start','would have started']},
         {w:'asked', m:'asked', p:'ஆஸ்க்ட்', tm:'Type II: If you asked me, I would tell you', s:'If you <b><u>asked</u></b> me, I would tell you.', qS:'If you <b><u>________</u></b> me, I would tell you.', qAns:'asked', qTm:'Type II: If you asked', qDistractors:['will ask','had asked']},
+        {w:'bring', m:'bring', p:'ப்ரிங்', tm:'Type I: Will it be all right if I bring', s:'Will it be all right if I <b><u>bring</u></b> a friend tonight?', qS:'Will it be all right if I <b><u>________</u></b> a friend tonight?', qAns:'bring', qTm:'Type I: bring', qDistractors:['had brought','brought']},
         {w:'want', m:'want', p:'வான்ட்', tm:'Type I: If you want to learn', s:'If you <b><u>want</u></b> to learn a musical instrument, you have to practice.', qS:'If you <b><u>________</u></b> to learn a musical instrument, you have to practice.', qAns:'want', qTm:'Type I: If you want', qDistractors:['wants','wanted']},
         {w:'go, will watch', m:'go, will watch', p:'கோ, வில் வாட்ச்', tm:'Type I: If you go, I will watch', s:'If you <b><u>go</u></b> out with your friends tonight, I <b><u>will watch</u></b> the football match on TV.', qS:'If you <b><u>________</u></b> out with your friends tonight, I <b><u>________</u></b> the football match on TV.', qAns:'go, will watch', qTm:'Type I: go, will watch', qDistractors:['go, would watch','go, have watched']},
         {w:'tried, would reach', m:'tried, would reach', p:'ட்ரைட், வுட் ரீச்', tm:'Type II: If he tried, he would reach', s:'If he <b><u>tried</u></b> harder, he <b><u>would reach</u></b> his goals.', qS:'If he <b><u>________</u></b> harder, he <b><u>________</u></b> his goals.', qAns:'tried, would reach', qTm:'Type II: tried, would reach', qDistractors:['tries, would reach','tried, will reach']},
-        {w:'listen, will know', m:'listen, will know', p:'லிசன், வில் நோ', tm:'Type I: If we listen, we will know', s:'If we <b><u>listen</u></b> to the radio, we <b><u>will know</u></b> the news.', qS:'If we <b><u>________</u></b> to the radio, we <b><u>________</u></b> the news.', qAns:'listen, will know', qTm:'Type I: listen, will know', qDistractors:['listen, would know','had listen, will know']}
+        {w:'listen, will know', m:'listen, will know', p:'லிசன், வில் நோ', tm:'Type I: If we listen, we will know', s:'If we <b><u>listen</u></b> to the radio, we <b><u>will know</u></b> the news.', qS:'If we <b><u>________</u></b> to the radio, we <b><u>________</u></b> the news.', qAns:'listen, will know', qTm:'Type I: listen, will know', qDistractors:['listen, would know','had listened, will know']}
+      ]},
+      { id:11, title:'Unit 1: Collective Nouns (p. 19)', words:[
+        {w:'herd', m:'herd', p:'ஹெர்ட்', tm:'பசுக்களின் கூட்டம்', s:'a <b><u>herd</u></b> of cows', qS:'a <b><u>________</u></b> of cows', qAns:'herd', qTm:'herd of cows', qDistractors:['flock','choir','swarm']},
+        {w:'flock', m:'flock', p:'ஃப்ளாக்', tm:'பறவைக் கூட்டம்', s:'a <b><u>flock</u></b> of birds', qS:'a <b><u>________</u></b> of birds', qAns:'flock', qTm:'flock of birds', qDistractors:['herd','pack','bunch']},
+        {w:'choir', m:'choir', p:'க்வயர்', tm:'பாடகர் குழு', s:'a <b><u>choir</u></b> of singers', qS:'a <b><u>________</u></b> of singers', qAns:'choir', qTm:'choir of singers', qDistractors:['swarm','herd','flock']},
+        {w:'bottle', m:'bottle', p:'பாட்டில்', tm:'ஒரு பாட்டில் பால்', s:'a <b><u>bottle</u></b> of milk', qS:'a <b><u>________</u></b> of milk', qAns:'bottle', qTm:'bottle of milk', qDistractors:['pair','bunch','swarm']},
+        {w:'cup', m:'cup', p:'கப்', tm:'ஒரு கோப்பை தேநீர்', s:'a <b><u>cup</u></b> of tea', qS:'a <b><u>________</u></b> of tea', qAns:'cup', qTm:'cup of tea', qDistractors:['pair','herd','shower']},
+        {w:'swarm', m:'swarm', p:'ஸ்வார்ம்', tm:'எறும்புக் கூட்டம்', s:'a <b><u>swarm</u></b> of ants', qS:'a <b><u>________</u></b> of ants', qAns:'swarm', qTm:'swarm of ants', qDistractors:['choir','flock','pair']},
+        {w:'bunch', m:'bunch', p:'பஞ்ச்', tm:'திராட்சைக் கொத்து', s:'a <b><u>bunch</u></b> of grapes', qS:'a <b><u>________</u></b> of grapes', qAns:'bunch', qTm:'bunch of grapes', qDistractors:['herd','bowl','shower']},
+        {w:'bowl', m:'bowl', p:'பௌல்', tm:'ஒரு கிண்ணம் சாதம்', s:'a <b><u>bowl</u></b> of rice', qS:'a <b><u>________</u></b> of rice', qAns:'bowl', qTm:'bowl of rice', qDistractors:['pair','flock','choir']},
+        {w:'pair', m:'pair', p:'பேர்', tm:'ஒரு ஜோடி காலணிகள்', s:'a <b><u>pair</u></b> of shoes', qS:'a <b><u>________</u></b> of shoes', qAns:'pair', qTm:'pair of shoes', qDistractors:['bunch','herd','swarm']},
+        {w:'shower', m:'shower', p:'ஷவர்', tm:'மழைத் தூறல்', s:'a <b><u>shower</u></b> of rain', qS:'a <b><u>________</u></b> of rain', qAns:'shower', qTm:'shower of rain', qDistractors:['bowl','pair','flock']}
+      ]},
+      { id:12, title:'Unit 1: Pronouns (p. 20)', words:[
+        {w:'him', m:'him', p:'ஹிம்', tm:'அவனுக்கு (Object Pronoun)', s:'I saw Mr. Balu this morning and gave <b><u>him</u></b> my homework.', qS:'I saw Mr. Balu this morning and gave <b><u>________</u></b> my homework.', qAns:'him', qTm:'Object Pronoun: him', qDistractors:['he','her','them']},
+        {w:'them', m:'them', p:'தெம்', tm:'அவற்றை (Object Pronoun)', s:'Muthu likes computer games, but he doesn’t play <b><u>them</u></b> very often.', qS:'Muthu likes computer games, but he doesn’t play <b><u>________</u></b> very often.', qAns:'them', qTm:'Object Pronoun: them', qDistractors:['it','him','her']},
+        {w:'she', m:'she', p:'ஷீ', tm:'அவள் (Subject Pronoun)', s:'My aunt lives in Trichy but <b><u>she</u></b> often comes to visit my family.', qS:'My aunt lives in Trichy but <b><u>________</u></b> often comes to visit my family.', qAns:'she', qTm:'Subject Pronoun: she', qDistractors:['her','he','it']},
+        {w:'He', m:'He', p:'ஹீ', tm:'அவர் (Subject Pronoun)', s:'Neil Armstrong was born in 1930. <b><u>He</u></b> landed on the moon in 1969.', qS:'Neil Armstrong was born in 1930. <b><u>________</u></b> landed on the moon in 1969.', qAns:'He', qTm:'Subject Pronoun: He', qDistractors:['Him','She','Them']},
+        {w:'her', m:'her', p:'ஹர்', tm:'அவளுக்கு (Object Pronoun)', s:'He helped the old lady. He gave <b><u>her</u></b> some food.', qS:'He helped the old lady. He gave <b><u>________</u></b> some food.', qAns:'her', qTm:'Object Pronoun: her', qDistractors:['she','him','them']}
+      ]},
+      { id:31, title:'Unit 3: Prepositions of Time (p. 76)', words:[
+        {w:'on (Mondays)', m:'on', p:'ஆன்', tm:'கிழமைகளுக்கு முன்: on', s:'We go to school <b><u>on</u></b> Mondays, but not on Sunday.', qS:'We go to school <b><u>________</u></b> Mondays, but not on Sunday.', qAns:'on', qTm:'on Mondays', qDistractors:['in','at','by']},
+        {w:'on (25th December)', m:'on', p:'ஆன்', tm:'தேதிகளுக்கு முன்: on', s:'Christmas falls <b><u>on</u></b> 25th December.', qS:'Christmas falls <b><u>________</u></b> 25th December.', qAns:'on', qTm:'on 25th December', qDistractors:['in','at','from']},
+        {w:'on (my birthday)', m:'on', p:'ஆன்', tm:'சிறப்பு நாட்களுக்கு முன்: on', s:'My friend gave me a gift <b><u>on</u></b> my birthday.', qS:'My friend gave me a gift <b><u>________</u></b> my birthday.', qAns:'on', qTm:'on my birthday', qDistractors:['in','at','to']},
+        {w:'at (night)', m:'at', p:'அட்', tm:'இரவுப் பொழுது: at night', s:'I am more active <b><u>at</u></b> night.', qS:'I am more active <b><u>________</u></b> night.', qAns:'at', qTm:'at night', qDistractors:['on','in','by']},
+        {w:'at (7 p.m.)', m:'at', p:'அட்', tm:'குறிப்பிட்ட நேரம்: at 7 p.m.', s:'Her shift gets over <b><u>at</u></b> 7 p.m.', qS:'Her shift gets over <b><u>________</u></b> 7 p.m.', qAns:'at', qTm:'at 7 p.m.', qDistractors:['on','in','from']}
+      ]},
+      { id:32, title:'Unit 3: Modals — Polite Requests (p. 78)', words:[
+        {w:'Could you (close)', m:'Could you', p:'குட் யூ', tm:'பணிவான வேண்டுகோள்', s:'<b><u>Could you</u></b> please close the door?', qS:'<b><u>________</u></b> please close the door?', qAns:'Could you', qTm:'Could you', qPair:['Could you','Would you']},
+        {w:'Could you (lights)', m:'Could you', p:'குட் யூ', tm:'பணிவான வேண்டுகோள்', s:'<b><u>Could you</u></b> put out the lights?', qS:'<b><u>________</u></b> put out the lights?', qAns:'Could you', qTm:'Could you', qPair:['Could you','Would you']},
+        {w:'Would you (mind)', m:'Would you', p:'வுட் யூ', tm:'“Would you mind...” அமைப்பு', s:'<b><u>Would you</u></b> mind going to the back bench?', qS:'<b><u>________</u></b> mind going to the back bench?', qAns:'Would you', qTm:'Would you mind', qPair:['Would you','Could you']},
+        {w:'Could you (water)', m:'Could you', p:'குட் யூ', tm:'பணிவான வேண்டுகோள்', s:'<b><u>Could you</u></b> please bring some water for me?', qS:'<b><u>________</u></b> please bring some water for me?', qAns:'Could you', qTm:'Could you', qPair:['Could you','Would you']}
+      ]},
+      { id:41, title:'Unit 4: Conjunctions (p. 105)', words:[
+        {w:'after', m:'after', p:'ஆஃப்டர்', tm:'பிறகு', s:'I returned home <b><u>after</u></b> the bus had started.', qS:'I returned home <b><u>________</u></b> the bus had started.', qAns:'after', qTm:'after (பிறகு)', qDistractors:['if','and','till']},
+        {w:'but', m:'but', p:'பட்', tm:'ஆனால்', s:'I respect him <b><u>but</u></b> he is very strict.', qS:'I respect him <b><u>________</u></b> he is very strict.', qAns:'but', qTm:'but (ஆனால்)', qDistractors:['and','if','because']},
+        {w:'if', m:'if', p:'இஃப்', tm:'என்றால்', s:'Sudharshan will succeed <b><u>if</u></b> he works hard.', qS:'Sudharshan will succeed <b><u>________</u></b> he works hard.', qAns:'if', qTm:'if (என்றால்)', qDistractors:['but','till','and']},
+        {w:'and', m:'and', p:'அண்ட்', tm:'மற்றும்', s:'Aravinth <b><u>and</u></b> Arun are classmates from their childhood.', qS:'Aravinth <b><u>________</u></b> Arun are classmates from their childhood.', qAns:'and', qTm:'and (மற்றும்)', qDistractors:['but','if','after']},
+        {w:'till', m:'till', p:'டில்', tm:'வரை', s:'You can’t have these fruits <b><u>till</u></b> they are ripe.', qS:'You can’t have these fruits <b><u>________</u></b> they are ripe.', qAns:'till', qTm:'till (வரை)', qDistractors:['and','if','but']},
+        {w:'because', m:'because', p:'பிகாஸ்', tm:'ஏனெனில்', s:'Everyone likes him <b><u>because</u></b> he is very helpful.', qS:'Everyone likes him <b><u>________</u></b> he is very helpful.', qAns:'because', qTm:'because', qPair:['because','for']},
+        {w:'As', m:'As', p:'ஆஸ்', tm:'இருந்ததால்', s:'<b><u>As</u></b> it was cloudy, we decided to take an umbrella.', qS:'<b><u>________</u></b> it was cloudy, we decided to take an umbrella.', qAns:'As', qTm:'As', qPair:['As','So']},
+        {w:'where', m:'where', p:'வேர்', tm:'எங்கே / இடத்தில்', s:'Rathi found her watch <b><u>where</u></b> she had left it.', qS:'Rathi found her watch <b><u>________</u></b> she had left it.', qAns:'where', qTm:'where', qPair:['where','wherever']},
+        {w:'whether', m:'whether', p:'வெதர்', tm:'ஆ அல்லது இல்லையா', s:'I don’t know <b><u>whether</u></b> I can afford to buy a new dress or not.', qS:'I don’t know <b><u>________</u></b> I can afford to buy a new dress or not.', qAns:'whether', qTm:'whether... or not', qPair:['whether','why']},
+        {w:'Though', m:'Though', p:'தோ', tm:'இருப்பினும் / என்றாலும்', s:'<b><u>Though</u></b> he was ill, he went to the doctor.', qS:'<b><u>________</u></b> he was ill, he went to the doctor.', qAns:'Though', qTm:'Though', qPair:['Though','As']}
+      ]},
+      { id:42, title:'Unit 4: Sentence Pattern (p. 107)', words:[
+        {w:'The wall collapsed.', m:'SV', p:'எஸ்-வி', tm:'எழுவாய் + பயனிலை', s:'The wall collapsed. → <b><u>SV</u></b>', qS:'Identify the sentence pattern: The wall collapsed.', qAns:'SV', qTm:'SV (Subject + Verb)', qDistractors:['SVO','SVIODO']},
+        {w:'During the war, many people lost their homes.', m:'ASVO', p:'ஏ-எஸ்-வி-ஓ', tm:'Adjunct + Subject + Verb + Object', s:'During the war, many people lost their homes. → <b><u>ASVO</u></b>', qS:'Identify the sentence pattern: During the war, many people lost their homes.', qAns:'ASVO', qTm:'ASVO', qDistractors:['SVO','SVIODO']},
+        {w:'I promised the children a trip to the zoo.', m:'SVIODO', p:'எஸ்-வி-ஐஓ-டிஓ', tm:'Indirect Object + Direct Object', s:'I promised the children a trip to the zoo. → <b><u>SVIODO</u></b>', qS:'Identify the sentence pattern: I promised the children a trip to the zoo.', qAns:'SVIODO', qTm:'SVIODO', qDistractors:['SVO','SVDOIO']},
+        {w:'In 1998, Frank moved to London.', m:'ASVA', p:'ஏ-எஸ்-வி-ஏ', tm:'Adjunct + Subject + Verb + Adjunct', s:'In 1998, Frank moved to London. → <b><u>ASVA</u></b>', qS:'Identify the sentence pattern: In 1998, Frank moved to London.', qAns:'ASVA', qTm:'ASVA', qDistractors:['ASVO','SVIODO']},
+        {w:'Pooja hired a bicycle.', m:'SVO', p:'எஸ்-வி-ஓ', tm:'Subject + Verb + Object', s:'Pooja hired a bicycle. → <b><u>SVO</u></b>', qS:'Identify the sentence pattern: Pooja hired a bicycle.', qAns:'SVO', qTm:'SVO', qDistractors:['SV','SVA']}
+      ]},
+      { id:61, title:'Unit 6: Commonly Confused Words (p. 157)', words:[
+        {w:'effect (sugar)', m:'effect', p:'இ-ஃபெக்ட்', tm:'விளைவு (noun)', s:'The sugar had a negative <b><u>effect</u></b> on the science experiment.', qS:'The sugar had a negative <b><u>________</u></b> on the science experiment.', qAns:'effect', qTm:'effect (noun)', qPair:['effect','affect']},
+        {w:'lie (down)', m:'lie', p:'லை', tm:'படுத்துக்கொள்', s:'I am going to <b><u>lie</u></b> down for an hour.', qS:'I am going to <b><u>________</u></b> down for an hour.', qAns:'lie', qTm:'lie', qPair:['lie','lay']},
+        {w:'rise (prices)', m:'rise', p:'ரைஸ்', tm:'உயர்கிறது', s:'The gas prices continue to <b><u>rise</u></b>.', qS:'The gas prices continue to <b><u>________</u></b>.', qAns:'rise', qTm:'rise', qPair:['rise','raise']},
+        {w:'advice (good)', m:'advice', p:'அட்-வைஸ்', tm:'அறிவுரை (noun)', s:'She always gives me good <b><u>advice</u></b>.', qS:'She always gives me good <b><u>________</u></b>.', qAns:'advice', qTm:'advice (noun)', qPair:['advice','advise']},
+        {w:'effect (war)', m:'effect', p:'இ-ஃபெக்ட்', tm:'தாக்கம் / விளைவு (noun)', s:'The war had no <b><u>effect</u></b> on oil prices.', qS:'The war had no <b><u>________</u></b> on oil prices.', qAns:'effect', qTm:'effect (noun)', qPair:['effect','affect']}
+      ]},
+      { id:71, title:'Unit 7: Question Tags (p. 196)', words:[
+        {w:'He is still sleeping,', m:"isn't he?", p:'இஸ்ன்ட் ஹி?', tm:'நேர்மறை → எதிர்மறை tag', s:"He is still sleeping, <b><u>isn't he?</u></b>", qS:"He is still sleeping, <b><u>________</u></b>", qAns:"isn't he?", qTm:"isn't he?", qDistractors:['is not he?',"wasn't he?"]},
+        {w:'You go to school,', m:"don't you?", p:'டோன்ட் யூ?', tm:'Simple Present → don’t', s:"You go to school, <b><u>don't you?</u></b>", qS:"You go to school, <b><u>________</u></b>", qAns:"don't you?", qTm:"don't you?", qDistractors:['do you?',"aren't you?"]},
+        {w:"Let's go for a walk,", m:'shall we?', p:'ஷால் வி?', tm:"Let's → shall we?", s:"Let's go for a walk, <b><u>shall we?</u></b>", qS:"Let's go for a walk, <b><u>________</u></b>", qAns:'shall we?', qTm:'shall we?', qDistractors:["shan't we?",'will we?']},
+        {w:"We won't be late,", m:'will we?', p:'வில் வி?', tm:'எதிர்மறை → நேர்மறை tag', s:"We won't be late, <b><u>will we?</u></b>", qS:"We won't be late, <b><u>________</u></b>", qAns:'will we?', qTm:'will we?', qDistractors:["won't we?",'are we?']},
+        {w:'Nobody called,', m:'did they?', p:'டிட் தே?', tm:'Nobody → நேர்மறை plural', s:'Nobody called, <b><u>did they?</u></b>', qS:'Nobody called, <b><u>________</u></b>', qAns:'did they?', qTm:'did they?', qDistractors:['do they?',"didn't they?"]},
+        {w:'They will wash the car,', m:"won't they?", p:'வோன்ட் தே?', tm:"will → won't", s:"They will wash the car, <b><u>won't they?</u></b>", qS:"They will wash the car, <b><u>________</u></b>", qAns:"won't they?", qTm:"won't they?", qDistractors:['will it?',"wouldn't they?"]},
+        {w:'We must lock the doors,', m:"mustn't we?", p:'மஸ்ட்ன்ட் வி?', tm:"must → mustn't", s:"We must lock the doors, <b><u>mustn't we?</u></b>", qS:"We must lock the doors, <b><u>________</u></b>", qAns:"mustn't we?", qTm:"mustn't we?", qDistractors:["mustn't they?","shouldn't we?"]},
+        {w:"I'm right,", m:"aren't I?", p:'ஆரென்ட் ஐ?', tm:"I'm → aren't I?", s:"I'm right, <b><u>aren't I?</u></b>", qS:"I'm right, <b><u>________</u></b>", qAns:"aren't I?", qTm:"aren't I?", qDistractors:["amn't I?",'am not I?']},
+        {w:'So you bought a car,', m:'did you?', p:'டிட் யூ?', tm:'வியப்பு / உறுதிப்படுத்தல்: did you?', s:'So you bought a car, <b><u>did you?</u></b>', qS:'So you bought a car, <b><u>________</u></b>', qAns:'did you?', qTm:'did you?', qDistractors:["haven't you?","weren't you?"]},
+        {w:"You wouldn't like to invite my Dad,", m:'would you?', p:'வுட் யூ?', tm:"wouldn't → would you?", s:"You wouldn't like to invite my Dad, <b><u>would you?</u></b>", qS:"You wouldn't like to invite my Dad, <b><u>________</u></b>", qAns:'would you?', qTm:'would you?', qDistractors:['did you?',"won't you?"]}
+      ]},
+      { id:72, title:'Unit 7: Compound & Complex Sentences (p. 198)', words:[
+        {w:'Though he was poor, he was honest.', m:'Complex', p:'காம்ப்ளக்ஸ்', tm:'Though → Complex sentence', s:'Though he was poor, he was honest. → <b><u>Complex</u></b>', qS:'Identify sentence type: Though he was poor, he was honest.', qAns:'Complex', qTm:'Complex (Though)', qPair:['Complex','Compound']},
+        {w:'I went because I was invited.', m:'Complex', p:'காம்ப்ளக்ஸ்', tm:'because → Complex sentence', s:'I went because I was invited. → <b><u>Complex</u></b>', qS:'Identify sentence type: I went because I was invited.', qAns:'Complex', qTm:'Complex (because)', qPair:['Complex','Compound']},
+        {w:'Jancy returned home because she was tired.', m:'Complex', p:'காம்ப்ளக்ஸ்', tm:'because → Complex sentence', s:'Jancy returned home because she was tired. → <b><u>Complex</u></b>', qS:'Identify sentence type: Jancy returned home because she was tired.', qAns:'Complex', qTm:'Complex (because)', qPair:['Complex','Compound']},
+        {w:'Whatever you do, do well.', m:'Complex', p:'காம்ப்ளக்ஸ்', tm:'Whatever → Complex sentence', s:'Whatever you do, do well. → <b><u>Complex</u></b>', qS:'Identify sentence type: Whatever you do, do well.', qAns:'Complex', qTm:'Complex (Whatever)', qPair:['Complex','Compound']},
+        {w:'Listen carefully and take notes.', m:'Compound', p:'காம்பவுண்ட்', tm:'and → Compound sentence', s:'Listen carefully and take notes. → <b><u>Compound</u></b>', qS:'Identify sentence type: Listen carefully and take notes.', qAns:'Compound', qTm:'Compound (and)', qPair:['Compound','Complex']},
+        {w:'I called him, but he gave me no answer.', m:'Compound', p:'காம்பவுண்ட்', tm:'but → Compound sentence', s:'I called him, but he gave me no answer. → <b><u>Compound</u></b>', qS:'Identify sentence type: I called him, but he gave me no answer.', qAns:'Compound', qTm:'Compound (but)', qPair:['Compound','Complex']},
+        {w:'The town in which I live is very large.', m:'Complex', p:'காம்ப்ளக்ஸ்', tm:'in which → Complex sentence', s:'The town in which I live is very large. → <b><u>Complex</u></b>', qS:'Identify sentence type: The town in which I live is very large.', qAns:'Complex', qTm:'Complex (relative clause)', qPair:['Complex','Compound']},
+        {w:'They always talk who never think.', m:'Complex', p:'காம்ப்ளக்ஸ்', tm:'who → Complex sentence', s:'They always talk who never think. → <b><u>Complex</u></b>', qS:'Identify sentence type: They always talk who never think.', qAns:'Complex', qTm:'Complex (who)', qPair:['Complex','Compound']},
+        {w:'We must eat to live, but we should not live to eat.', m:'Compound', p:'காம்பவுண்ட்', tm:'but → Compound sentence', s:'We must eat to live, but we should not live to eat. → <b><u>Compound</u></b>', qS:'Identify sentence type: We must eat to live, but we should not live to eat.', qAns:'Compound', qTm:'Compound (but)', qPair:['Compound','Complex']},
+        {w:'Govern your passions or they will govern you.', m:'Compound', p:'காம்பவுண்ட்', tm:'or → Compound sentence', s:'Govern your passions or they will govern you. → <b><u>Compound</u></b>', qS:'Identify sentence type: Govern your passions or they will govern you.', qAns:'Compound', qTm:'Compound (or)', qPair:['Compound','Complex']}
       ]}
     ]
   },
@@ -720,35 +1410,35 @@ const TOPICS = [
     lessons:[
       { id:81, title:'Unit 8: Ending Punctuation Marks (Section B)', words:[
         {w:'Where is the park__', m:'?', p:'Question Mark (?)', tm:'கேள்விக்குறி (?) — நேரடி வினா', s:'Where is the park<b><u>?</u></b>',
-         qS:'Use the appropriate punctuation mark: Where is the park<b><u>____</u></b>', qAns:'?', qTm:'கேள்விக்குறி (?)', qDistractors:['.','!',',']},
+         qS:'Use the appropriate punctuation mark: Where is the park <b><u>____</u></b>', qAns:'?', qTm:'கேள்விக்குறி (?)', qDistractors:['.','!',',']},
         {w:'Make sure to complete all your homework on time__', m:'.', p:'Full Stop (.)', tm:'முற்றுப்புள்ளி (.) — கட்டளை வாக்கியம்', s:'Make sure to complete all your homework on time<b><u>.</u></b>',
-         qS:'Use the appropriate punctuation mark: Make sure to complete all your homework on time<b><u>____</u></b>', qAns:'.', qTm:'முற்றுப்புள்ளி (.)', qDistractors:['?','!',';']},
+         qS:'Use the appropriate punctuation mark: Make sure to complete all your homework on time <b><u>____</u></b>', qAns:'.', qTm:'முற்றுப்புள்ளி (.)', qDistractors:['?','!',';']},
         {w:'Priya asked, "When are we going on a vacation__"', m:'?', p:'Question Mark (?)', tm:'கேள்விக்குறி (?) — வினா', s:'Priya asked, "When are we going on a vacation<b><u>?</u></b>"',
-         qS:'Use the appropriate punctuation mark: Priya asked, "When are we going on a vacation<b><u>____</u></b>"', qAns:'?', qTm:'கேள்விக்குறி (?)', qDistractors:['.','!',':']},
+         qS:'Use the appropriate punctuation mark: Priya asked, "When are we going on a vacation <b><u>____</u></b>"', qAns:'?', qTm:'கேள்விக்குறி (?)', qDistractors:['.','!',':']},
         {w:'Terry, Sam and Jeremy went to the movies together__', m:'.', p:'Full Stop (.)', tm:'முற்றுப்புள்ளி (.) — செய்தி வாக்கியம்', s:'Terry, Sam and Jeremy went to the movies together<b><u>.</u></b>',
-         qS:'Use the appropriate punctuation mark: Terry, Sam and Jeremy went to the movies together<b><u>____</u></b>', qAns:'.', qTm:'முற்றுப்புள்ளி (.)', qDistractors:['?','!',',']},
+         qS:'Use the appropriate punctuation mark: Terry, Sam and Jeremy went to the movies together <b><u>____</u></b>', qAns:'.', qTm:'முற்றுப்புள்ளி (.)', qDistractors:['?','!',',']},
         {w:'Wow__ What a wonderful event!', m:'!', p:'Exclamation Mark (!)', tm:'வியப்புக்குறி (!) — உணர்ச்சிச் சொல்', s:'Wow<b><u>!</u></b> What a wonderful event!',
-         qS:'Use the appropriate punctuation mark: Wow<b><u>____</u></b> What a wonderful event!', qAns:'!', qTm:'வியப்புக்குறி (!)', qDistractors:['?','.',',']},
+         qS:'Use the appropriate punctuation mark: Wow <b><u>____</u></b> What a wonderful event!', qAns:'!', qTm:'வியப்புக்குறி (!)', qDistractors:['?','.',',']},
         {w:'I am so excited to see my family on Christmas__', m:'!', p:'Exclamation Mark (!)', tm:'வியப்புக்குறி (!) — மகிழ்ச்சி உணர்ச்சி', s:'I am so excited to see my family on Christmas<b><u>!</u></b>',
-         qS:'Use the appropriate punctuation mark: I am so excited to see my family on Christmas<b><u>____</u></b>', qAns:'!', qTm:'வியப்புக்குறி (!)', qDistractors:['?','-',';']},
+         qS:'Use the appropriate punctuation mark: I am so excited to see my family on Christmas <b><u>____</u></b>', qAns:'!', qTm:'வியப்புக்குறி (!)', qDistractors:['?','-',';']},
         {w:'What day of the week is your favourite__', m:'?', p:'Question Mark (?)', tm:'கேள்விக்குறி (?) — நேரடி வினா', s:'What day of the week is your favourite<b><u>?</u></b>',
-         qS:'Use the appropriate punctuation mark: What day of the week is your favourite<b><u>____</u></b>', qAns:'?', qTm:'கேள்விக்குறி (?)', qDistractors:['.','!',',']},
+         qS:'Use the appropriate punctuation mark: What day of the week is your favourite <b><u>____</u></b>', qAns:'?', qTm:'கேள்விக்குறி (?)', qDistractors:['.','!',',']},
         {w:'You need to do your homework right after dinner__', m:'.', p:'Full Stop (.)', tm:'முற்றுப்புள்ளி (.)', s:'You need to do your homework right after dinner<b><u>.</u></b>',
-         qS:'Use the appropriate punctuation mark: You need to do your homework right after dinner<b><u>____</u></b>', qAns:'.', qTm:'முற்றுப்புள்ளி (.)', qDistractors:['?','!',';']},
+         qS:'Use the appropriate punctuation mark: You need to do your homework right after dinner <b><u>____</u></b>', qAns:'.', qTm:'முற்றுப்புள்ளி (.)', qDistractors:['?','!',';']},
         {w:'Please take out the trash when you get home__', m:'.', p:'Full Stop (.)', tm:'முற்றுப்புள்ளி (.) — வேண்டுகோள் வாக்கியம்', s:'Please take out the trash when you get home<b><u>.</u></b>',
-         qS:'Use the appropriate punctuation mark: Please take out the trash when you get home<b><u>____</u></b>', qAns:'.', qTm:'முற்றுப்புள்ளி (.)', qDistractors:['?','!',':']},
+         qS:'Use the appropriate punctuation mark: Please take out the trash when you get home <b><u>____</u></b>', qAns:'.', qTm:'முற்றுப்புள்ளி (.)', qDistractors:['?','!',':']},
         {w:'My favourite team won the game__', m:'!', p:'Exclamation Mark (!)', tm:'வியப்புக்குறி (!) — வெற்றி மகிழ்ச்சி', s:'My favourite team won the game<b><u>!</u></b>',
-         qS:'Use the appropriate punctuation mark: My favourite team won the game<b><u>____</u></b>', qAns:'!', qTm:'வியப்புக்குறி (!)', qDistractors:['?','-',';']},
+         qS:'Use the appropriate punctuation mark: My favourite team won the game <b><u>____</u></b>', qAns:'!', qTm:'வியப்புக்குறி (!)', qDistractors:['?','-',';']},
         {w:'What do you want to eat for lunch__', m:'?', p:'Question Mark (?)', tm:'கேள்விக்குறி (?)', s:'What do you want to eat for lunch<b><u>?</u></b>',
-         qS:'Use the appropriate punctuation mark: What do you want to eat for lunch<b><u>____</u></b>', qAns:'?', qTm:'கேள்விக்குறி (?)', qDistractors:['.','!',',']},
+         qS:'Use the appropriate punctuation mark: What do you want to eat for lunch <b><u>____</u></b>', qAns:'?', qTm:'கேள்விக்குறி (?)', qDistractors:['.','!',',']},
         {w:'I had a great time at your party__', m:'.', p:'Full Stop (.)', tm:'முற்றுப்புள்ளி (.)', s:'I had a great time at your party<b><u>.</u></b>',
-         qS:'Use the appropriate punctuation mark: I had a great time at your party<b><u>____</u></b>', qAns:'.', qTm:'முற்றுப்புள்ளி (.)', qDistractors:['?','-',';']},
+         qS:'Use the appropriate punctuation mark: I had a great time at your party <b><u>____</u></b>', qAns:'.', qTm:'முற்றுப்புள்ளி (.)', qDistractors:['?','-',';']},
         {w:'Do you know what time it is__', m:'?', p:'Question Mark (?)', tm:'கேள்விக்குறி (?)', s:'Do you know what time it is<b><u>?</u></b>',
-         qS:'Use the appropriate punctuation mark: Do you know what time it is<b><u>____</u></b>', qAns:'?', qTm:'கேள்விக்குறி (?)', qDistractors:['.','!',',']},
+         qS:'Use the appropriate punctuation mark: Do you know what time it is <b><u>____</u></b>', qAns:'?', qTm:'கேள்விக்குறி (?)', qDistractors:['.','!',',']},
         {w:'How do we get to the amusement park__', m:'?', p:'Question Mark (?)', tm:'கேள்விக்குறி (?)', s:'How do we get to the amusement park<b><u>?</u></b>',
-         qS:'Use the appropriate punctuation mark: How do we get to the amusement park<b><u>____</u></b>', qAns:'?', qTm:'கேள்விக்குறி (?)', qDistractors:['.','!',':']},
+         qS:'Use the appropriate punctuation mark: How do we get to the amusement park <b><u>____</u></b>', qAns:'?', qTm:'கேள்விக்குறி (?)', qDistractors:['.','!',':']},
         {w:'I can’t wait to go on summer vacation__', m:'!', p:'Exclamation Mark (!)', tm:'வியப்புக்குறி (!)', s:'I can’t wait to go on summer vacation<b><u>!</u></b>',
-         qS:'Use the appropriate punctuation mark: I can’t wait to go on summer vacation<b><u>____</u></b>', qAns:'!', qTm:'வியப்புக்குறி (!)', qDistractors:['?','-',';']}
+         qS:'Use the appropriate punctuation mark: I can’t wait to go on summer vacation <b><u>____</u></b>', qAns:'!', qTm:'வியப்புக்குறி (!)', qDistractors:['?','-',';']}
       ]},
       { id:82, title:'Unit 8: Punctuate the Sentences (Section A)', words:[
         {w:'i like playing with my friends sandy sunny sameer',
@@ -847,17 +1537,17 @@ const TOPICS = [
            'Akbar the greatest of the Mughal emperors ruled wisely?',
            'Akbar, the greatest of the mughal emperors ruled wisely!'
          ]},
-        {w:'tanya said to rahul is a nice guy',
+        {w:'tanya said to rahul he is a nice guy',
          m:'Tanya said to Rahul, "He is a nice guy."',
          p:'Inverted Commas for Direct Speech', tm:'நேர்க்கூற்றுக்கு மேற்கோள் குறி ("...")',
          s:'<b><u>Tanya said to Rahul, "He is a nice guy."</u></b>',
-         qS:'Choose the correctly punctuated sentence: <b><u>tanya said to rahul is a nice guy</u></b>',
+         qS:'Choose the correctly punctuated sentence: <b><u>tanya said to rahul he is a nice guy</u></b>',
          qAns:'Tanya said to Rahul, "He is a nice guy."',
          qTm:'Tanya, Rahul + quotation marks.',
          qDistractors:[
-           'tanya said to rahul is a nice guy.',
-           'Tanya said to Rahul is a nice guy?',
-           'Tanya, said to Rahul "is a nice guy"'
+           'tanya said to rahul, he is a nice guy.',
+           'Tanya said to Rahul he is a nice guy?',
+           'Tanya, said to Rahul "he is a nice guy".'
          ]},
         {w:'when is your birthday',
          m:'When is your birthday?',
@@ -871,6 +1561,138 @@ const TOPICS = [
            'When is your birthday.',
            'When is your birthday!'
          ]}
+      ]}
+    ]
+  }
+,
+  /* 13. CLIPPED WORDS — Unit 4 (p. 96) */
+  {
+    id:'clipped',
+    order:13,
+    title:'13. Clipped Words',
+    tamilTitle:'சுருக்கச் சொற்கள் (Unit 4)',
+    sign:'→',
+    connector:'clips to',
+    examInstruction:'Choose the correct <b>clipped word</b> for each given word.',
+    lessons:[
+      { id:4, title:'Unit 4: Clipped Words (p. 96)', words:[
+        {w:'aeroplane', m:'plane', p:'ப்ளேன்', tm:'விமானம்', s:'Clipped form of <b><u>aeroplane</u></b> is <b><u>plane</u></b>.', qDistractors:['aero','roplane','aerop']},
+        {w:'microphone', m:'mic', p:'மைக்', tm:'ஒலிவாங்கி', s:'Clipped form of <b><u>microphone</u></b> is <b><u>mic</u></b>.', qDistractors:['phone','micro','cro']},
+        {w:'refrigerator', m:'fridge', p:'ஃப்ரிட்ஜ்', tm:'குளிர்சாதனப் பெட்டி', s:'Clipped form of <b><u>refrigerator</u></b> is <b><u>fridge</u></b>.', qDistractors:['frige','refer','gerator']},
+        {w:'kilogram', m:'kilo', p:'கிலோ', tm:'கிலோகிராம்', s:'Clipped form of <b><u>kilogram</u></b> is <b><u>kilo</u></b>.', qDistractors:['gram','kgram','kil']},
+        {w:'cafeteria', m:'cafe', p:'கேஃபே', tm:'சிற்றுண்டிச்சாலை', s:'Clipped form of <b><u>cafeteria</u></b> is <b><u>cafe</u></b>.', qDistractors:['teria','cafet','cater']}
+      ]}
+    ]
+  },
+  /* 14. BLENDS — Unit 4 (p. 97) */
+  {
+    id:'blends',
+    order:14,
+    title:'14. Blended Words',
+    tamilTitle:'கலப்புச் சொற்கள் (Unit 4)',
+    sign:'=',
+    connector:'blends to',
+    examInstruction:'Choose the correct <b>blended word</b> formed from the given words.',
+    lessons:[
+      { id:4, title:'Unit 4: Blends (p. 97)', words:[
+        {w:'international + police', m:'Interpol', p:'இன்டர்போல்', tm:'பன்னாட்டுக் காவல்துறை', s:'<b><u>international + police</u></b> = <b><u>Interpol</u></b>', qDistractors:['interice','intpol','natpolice']},
+        {w:'helicopter + pad', m:'helipad', p:'ஹெலிபேட்', tm:'ஹெலிகாப்டர் இறங்குதளம்', s:'<b><u>helicopter + pad</u></b> = <b><u>helipad</u></b>', qDistractors:['helip','copad','helicpad']},
+        {w:'motor + hotel', m:'motel', p:'மோட்டல்', tm:'நெடுஞ்சாலை விடுதி', s:'<b><u>motor + hotel</u></b> = <b><u>motel</u></b>', qDistractors:['mohot','motelot','hotor']},
+        {w:'education + satellite', m:'edusat', p:'எடுசாட்', tm:'கல்விச் செயற்கைக்கோள்', s:'<b><u>education + satellite</u></b> = <b><u>edusat</u></b>', qDistractors:['edsate','educsat','satell']},
+        {w:'electronic + commerce', m:'e-commerce', p:'இ-காமர்ஸ்', tm:'மின்னணு வணிகம்', s:'<b><u>electronic + commerce</u></b> = <b><u>e-commerce</u></b>', qDistractors:['elcom','ecoms','eleccom']}
+      ]}
+    ]
+  },
+  /* 15. IDIOMS MATCH — Unit 4 (p. 99) */
+  {
+    id:'idioms',
+    order:15,
+    isMatchTopic:true,
+    title:'15. Idioms Match',
+    tamilTitle:'மரபுத்தொடர்கள் — பொருத்துக (Unit 4)',
+    sign:'↔',
+    connector:'means',
+    examInstruction:'Match each <b>idiom</b> with its correct meaning.',
+    lessons:[
+      { id:4, title:'Unit 4: Idioms (p. 99)', words:[
+        {w:'A piece of cake', m:'easy task', p:'எளிதான செயல்', tm:'மிகவும் எளிதான வேலை', s:'<b><u>A piece of cake</u></b> means an <b><u>easy task</u></b>.'},
+        {w:'On cloud nine', m:'blissfully happy', p:'மிக மகிழ்ச்சி', tm:'மிகுந்த மகிழ்ச்சியில் இருத்தல்', s:'<b><u>On cloud nine</u></b> means <b><u>blissfully happy</u></b>.'},
+        {w:'Perfect ten', m:'completely perfect', p:'முற்றிலும் சரியானது', tm:'குறையற்ற முழுமையான சிறப்பு', s:'<b><u>Perfect ten</u></b> means <b><u>completely perfect</u></b>.'},
+        {w:'At a snail’s pace', m:'moving very slowly', p:'மிக மெதுவாக', tm:'நத்தை வேகத்தில் மிக மெதுவாக நகர்தல்', s:'<b><u>At a snail’s pace</u></b> means <b><u>moving very slowly</u></b>.'},
+        {w:'Apple of my eye', m:'someone who is cherished above all others', p:'மிகப் பிரியமானவர்', tm:'எல்லோரையும் விட மிகவும் அன்பானவர்', s:'<b><u>Apple of my eye</u></b> means <b><u>someone cherished above all others</u></b>.'}
+      ]}
+    ]
+  },
+  /* 16. BRITISH & AMERICAN ENGLISH — Unit 7 (pp. 187–188) */
+  {
+    id:'brit_am',
+    order:16,
+    title:'16. British & American English',
+    tamilTitle:'பிரிட்டிஷ் & அமெரிக்க ஆங்கிலம் (Unit 7)',
+    sign:'↔',
+    connector:'in American English is',
+    examInstruction:'Choose the matching <b>American English</b> word or spelling.',
+    lessons:[
+      { id:71, title:'Unit 7: Vocabulary Pairs (p. 187)', words:[
+        {w:'Flat', m:'Apartment', p:'அப்பார்ட்மெண்ட்', tm:'அடுக்குமாடிக் குடியிருப்பு', s:'British: Flat → American: <b><u>Apartment</u></b>', qDistractors:['Elevator','Truck','Gas']},
+        {w:'Lift', m:'Elevator', p:'எலிவேட்டர்', tm:'மின்தூக்கி', s:'British: Lift → American: <b><u>Elevator</u></b>', qDistractors:['Apartment','Flashlight','Vacation']},
+        {w:'Petrol', m:'Gas / Gasoline', p:'கேஸ் / கேசோலின்', tm:'பெட்ரோல்', s:'British: Petrol → American: <b><u>Gas / Gasoline</u></b>', qDistractors:['Cookie','Truck','Elevator']},
+        {w:'Chips (British)', m:'French fries', p:'ஃப்ரெஞ்ச் ஃப்ரைஸ்', tm:'உருளைக்கிழங்கு வறுவல்', s:'British: Chips → American: <b><u>French fries</u></b>', qDistractors:['Cookie','Trash can','Flat']},
+        {w:'Biscuit', m:'Cookie', p:'குக்கி', tm:'பிஸ்கட்', s:'British: Biscuit → American: <b><u>Cookie</u></b>', qDistractors:['French fries','Vacation','Truck']},
+        {w:'Holiday', m:'Vacation', p:'வெக்கேஷன்', tm:'விடுமுறை', s:'British: Holiday → American: <b><u>Vacation</u></b>', qDistractors:['Cell phone','Flashlight','Apartment']}
+      ]},
+      { id:72, title:'Unit 7: Spelling Differences (p. 188)', words:[
+        {w:'Apologise', m:'Apologize', p:'அப்பாலஜைஸ்', tm:'மன்னிப்புக் கேட்டல் (-ise → -ize)', s:'British: Apologise → American: <b><u>Apologize</u></b>', qDistractors:['Apologys','Apolozise','Appologize']},
+        {w:'Judgement', m:'Judgment', p:'ஜட்ஜ்மென்ட்', tm:'தீர்ப்பு', s:'British: Judgement → American: <b><u>Judgment</u></b>', qDistractors:['Judgmint','Judgemente','Jujment']},
+        {w:'Neighbour', m:'Neighbor', p:'நெய்பர்', tm:'அண்டை வீட்டார் (-our → -or)', s:'British: Neighbour → American: <b><u>Neighbor</u></b>', qDistractors:['Neigbour','Naybor','Neiber']},
+        {w:'Dreamt', m:'Dreamed', p:'ட்ரீம்ட்', tm:'கனவு கண்டான்', s:'British: Dreamt → American: <b><u>Dreamed</u></b>', qDistractors:['Dreammt','Dreemed','Dreamd']},
+        {w:'Aeroplane', m:'Airplane', p:'ஏர்ப்ளேன்', tm:'விமானம்', s:'British: Aeroplane → American: <b><u>Airplane</u></b>', qDistractors:['Aerplane','Airplain','Areoplane']},
+        {w:'Plough', m:'Plow', p:'ப்ளௌ', tm:'உழவு', s:'British: Plough → American: <b><u>Plow</u></b>', qDistractors:['Plogh','Plowe','Plou']}
+      ]}
+    ]
+  },
+  /* 17. PROSE & SUPPLEMENTARY CHOOSE / CHARACTER (Units 1, 5, 6) */
+  {
+    id:'comprehension',
+    order:17,
+    title:'17. Choose & Identify Character',
+    tamilTitle:'சரியான விடை & கதாபாத்திரம் (Units 1, 5, 6)',
+    sign:'→',
+    connector:'is',
+    examInstruction:'Choose the best answer or identify the speaker/character.',
+    lessons:[
+      { id:11, title:'Unit 1: The Woman on Platform 8 (Choose, pp. 31–32)', words:[
+        {w:"Satish's mother handed to her son ________.", m:'big box of chocolates', p:'சாக்லேட் பெட்டி', tm:'பெரிய சாக்லேட் பெட்டி', s:"Satish's mother handed a <b><u>big box of chocolates</u></b> to her son.", qDistractors:['bag of pencil','bag of vegetables','cricket ball']},
+        {w:'The train was due at ________.', m:'twelve o’ clock', p:'பன்னிரண்டு மணி', tm:'நள்ளிரவு 12 மணி', s:'The train was due at <b><u>twelve o’ clock</u></b>.', qDistractors:['one o’ clock','two o’ clock','eleven o’ clock']},
+        {w:'The strange lady gave ________ to Arun.', m:'tea and samosas', p:'தேநீர் & சமோசா', tm:'தேநீர் மற்றும் சமோசா', s:'The strange lady gave <b><u>tea and samosas</u></b> to Arun.', qDistractors:['coffee and vadai','tea and bajji','black tea and cake']},
+        {w:'Arun was sitting on platform ________.', m:'no. 8', p:'நடைமேடை 8', tm:'நடைமேடை எண் 8', s:'Arun was sitting on platform <b><u>no. 8</u></b>.', qDistractors:['no. 7','no. 4','no. 3']},
+        {w:'Satish and Arun were ________ year old boys.', m:'12', p:'பன்னிரண்டு', tm:'12 வயது', s:'Satish and Arun were <b><u>12</u></b> year old boys.', qDistractors:['11','13','10']}
+      ]},
+      { id:12, title:'Unit 1: Identify the Character (p. 32)', words:[
+        {w:'"I am glad to know that."', m:"Satish's mother", p:'சதீஷின் தாய்', tm:'சதீஷின் அம்மா', s:'"I am glad to know that." — <b><u>Satish’s mother</u></b>', qDistractors:['Woman in white','Arun','Satish']},
+        {w:'"Are you all alone, my son?"', m:'Woman in white', p:'வெள்ளைச் சேலைப் பெண்மணி', tm:'அந்நியப் பெண்மணி', s:'"Are you all alone, my son?" — <b><u>Woman in white</u></b>', qDistractors:["Satish's mother",'Arun','Satish']},
+        {w:'"Yes, I am going to school."', m:'Arun', p:'அருண்', tm:'அருண்', s:'"Yes, I am going to school." — <b><u>Arun</u></b>', qDistractors:['Satish','Woman in white',"Satish's mother"]},
+        {w:'"He is one of my friends."', m:'Satish', p:'சதீஷ்', tm:'சதீஷ்', s:'"He is one of my friends." — <b><u>Satish</u></b>', qDistractors:['Arun','Woman in white',"Satish's mother"]},
+        {w:'"Goodbye mother."', m:'Arun', p:'அருண்', tm:'அருண்', s:'"Goodbye mother." — <b><u>Arun</u></b>', qDistractors:['Satish','Woman in white',"Satish's mother"]}
+      ]},
+      { id:51, title:'Unit 5: Being Safe — Sec. III (Choose, p. 124)', words:[
+        {w:'Children should not play with ________.', m:'knives, scissors', p:'கத்தி, கத்தரிக்கோல்', tm:'கத்திகள் மற்றும் கத்தரிக்கோல்', s:'Children should not play with <b><u>knives, scissors</u></b>.', qDistractors:['bat, ball','play station, computers']},
+        {w:'Grandpa got a call from ________.', m:'his old friend', p:'பழைய நண்பர்', tm:'பழைய நண்பர் (ரகு)', s:'Grandpa got a call from <b><u>his old friend</u></b>.', qDistractors:['his son','wife']},
+        {w:'Medicine should be kept in ________.', m:'locked cabinet', p:'பூட்டிய அலமாரி', tm:'பூட்டிய அலமாரியில்', s:'Medicine should be kept in <b><u>locked cabinet</u></b>.', qDistractors:['fridge','kitchen table']},
+        {w:'________ automotive and gardening products should be secured.', m:'hazardous', p:'அபாயகரமான', tm:'ஆபத்தான பொருட்கள்', s:'<b><u>Hazardous</u></b> automotive and gardening products should be secured.', qDistractors:['gardening products','medicine']},
+        {w:'Every household should have a ________.', m:'First aid kit', p:'முதலுதவிப் பெட்டி', tm:'முதலுதவிப் பெட்டி', s:'Every household should have a <b><u>First aid kit</u></b>.', qDistractors:['an injection','an ambulance']}
+      ]},
+      { id:52, title:'Unit 5: When Instinct Works (Choose, p. 146)', words:[
+        {w:'The season mentioned in the story is ________.', m:'autumn', p:'ஆட்டம் (இலையுதிர் காலம்)', tm:'இலையுதிர் காலம்', s:'The season mentioned in the story is <b><u>autumn</u></b>.', qDistractors:['spring','summer','winter']},
+        {w:"In one low part of the road the ________ was halfway up to Black Beauty's knees.", m:'water', p:'தண்ணீர்', tm:'தண்ணீர்', s:"The <b><u>water</u></b> was halfway up to Black Beauty's knees.", qDistractors:['the river','dust','leaves']},
+        {w:'The bridge was broken in the ________.', m:'middle', p:'நடுவில்', tm:'பாலத்தின் நடுவில்', s:'The bridge was broken in the <b><u>middle</u></b>.', qDistractors:['front','rear','up']},
+        {w:'The instinct in ________ had often saved the lives of men.', m:'animals', p:'விலங்குகள்', tm:'விலங்குகளின் உள்ளுணர்வு', s:'The instinct in <b><u>animals</u></b> had often saved the lives of men.', qDistractors:['girls','birds','boys']},
+        {w:'Black Beauty dared not move even to the sharp snap of the ________.', m:'whip', p:'சாட்டை', tm:'சாட்டையடி', s:'Black Beauty dared not move even to the sharp snap of the <b><u>whip</u></b>.', qDistractors:['stick','thread','kick']}
+      ]},
+      { id:61, title:'Unit 6: Friendship — Sec. III (Choose, p. 155)', words:[
+        {w:"Vetri went to Asif's ________.", m:'office', p:'அலுவலகம்', tm:'ஆசிஃபின் அலுவலகம்', s:"Vetri went to Asif's <b><u>office</u></b>.", qDistractors:['home','room']},
+        {w:'Vetri came to Chennai to visit his ________.', m:'friend', p:'நண்பன்', tm:'நண்பனைப் பார்க்க', s:'Vetri came to Chennai to visit his <b><u>friend</u></b>.', qDistractors:['father','brother']},
+        {w:'Asif saw his friend on the ________.', m:'CCTV', p:'சிசிடிவி', tm:'கண்காணிப்பு கேமரா', s:'Asif saw his friend on the <b><u>CCTV</u></b>.', qDistractors:['window','glass']}
       ]}
     ]
   }
@@ -891,8 +1713,13 @@ let state = {
   typedPracticeVal: '',
   practiceStartTime: Date.now(),
   homeMoreOpen: false,
+  topicSearch: '',
   twoOptionMode: true,
-  speechRate: 0.85,
+  speechRate: parseFloat(safeGet('tn8_bb_lms_rate') || '0.85') || 0.85,
+  fontScale: parseInt(safeGet('tn8_bb_lms_scale') || '100', 10) || 100,
+  darkMode: safeGet('tn8_bb_lms_dark') === '1',
+  soundOn: safeGet('tn8_bb_lms_sound') !== '0',
+  wordBankOn: safeGet('tn8_bb_lms_wb') !== '0',
   qIdx: 0,
   score: 0,
   missed: [],
@@ -922,6 +1749,36 @@ let state = {
   mixedMatchMistakes: 0
 };
 if(state.name) state.screen = 'home';
+function applyA11yPrefs(){
+  document.documentElement.style.setProperty('--font-scale', state.fontScale + '%');
+  if(state.darkMode) document.documentElement.setAttribute('data-theme','dark');
+  else document.documentElement.removeAttribute('data-theme');
+}
+applyA11yPrefs();
+function renderRollBoxes(){
+  const r = (getRollNo() || '').replace(/\s+/g,'').padEnd(4,' ').slice(0,4);
+  return r.split('').map(ch=>`<span>${ch===' '?'&nbsp;':escapeHtml(ch)}</span>`).join('');
+}
+function getTaskLabel(tid){
+  const map = {
+    synonyms:'Synonym', antonyms:'Antonym', supp_match:'Match', blanks:'Fill in the Blank',
+    truefalse:'True or False', syllables:'Syllabification', compound:'Compound Word',
+    abbreviations:'Abbreviation', affixes:'Prefix / Suffix', plural:'Plural Form',
+    grammar:'Grammar', punctuation:'Punctuation', clipped:'Clipped Word', blends:'Blended Word', idioms:'Idiom', brit_am:'British / American', comprehension:'Choose / Speaker'
+  };
+  return map[tid] || '';
+}
+function getWordBankForItem(item, lesson){
+  if(Array.isArray(item.qPair) && item.qPair.length >= 2) return shuffle(item.qPair);
+  const ans = getQuizAnswer(item);
+  const pool = [];
+  if(lesson && Array.isArray(lesson.words)){
+    lesson.words.forEach(w=>{ const a=getQuizAnswer(w); if(a && !pool.includes(a)) pool.push(a); });
+  }
+  if(pool.length >= 2) return shuffle(pool);
+  if(Array.isArray(item.qDistractors)) return shuffle([ans, ...item.qDistractors]);
+  return [ans];
+}
 
 function currentTopic(){ return TOPICS.find(t=>t.id===state.topicId) || TOPICS[0]; }
 function currentLesson(){
@@ -932,11 +1789,11 @@ function currentLesson(){
 function activeWords(lesson){
   const all = lesson.words || [];
   if(all.length <= 6) return all;
-  return all.slice(state.chunkIdx*3, state.chunkIdx*3 + 3);
+  return all.slice(state.chunkIdx*5, state.chunkIdx*5 + 5);
 }
 function totalChunks(lesson){
   const all = lesson.words || [];
-  return all.length <= 6 ? 1 : Math.ceil(all.length/3);
+  return all.length <= 6 ? 1 : Math.ceil(all.length/5);
 }
 
 function progressKey(tid, lid){ return `tn8_bb_lms_${tid}_prog_${lid}`; }
@@ -971,6 +1828,104 @@ function firstUnfinishedChunk(tid, lesson){
   return 0;
 }
 function calcStars(p){ return (p.learnDone?1:0) + (p.practiceDone?1:0) + (p.examDone?1:0); }
+function wrapExamWords(html){
+  // Wrap visible words (outside HTML tags and blank slots) so tapping any word reads it aloud
+  let inBlankSlot = false;
+  return String(html || '').split(/(<[^>]+>)/g).map(part => {
+    if(!part) return part;
+    if(part.startsWith('<')){
+      if(/class="blank-slot/.test(part)) inBlankSlot = true;
+      else if(part === '</span>' && inBlankSlot) inBlankSlot = false;
+      return part;
+    }
+    if(inBlankSlot) return part;
+    return part.replace(/([A-Za-z][A-Za-z0-9'’-]*)/g, w => {
+      const safe = w.replace(/"/g, '&quot;');
+      return `<span class="ep-word" data-eword="${safe}">${w}</span>`;
+    });
+  }).join('');
+}
+function penMarkSvg(kind){
+  if(kind === 'ok'){
+    return `<svg class="ep-pen" viewBox="0 0 36 32" fill="none" aria-hidden="true"><path d="M5 17 L13 25 L31 6" stroke="#15803d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/></svg>`;
+  }
+  if(kind === 'no'){
+    return `<svg class="ep-pen" viewBox="0 0 36 32" fill="none" aria-hidden="true"><path d="M7 7 L27 25 M27 7 L7 25" stroke="#dc2626" stroke-width="2.8" stroke-linecap="round" opacity="0.88"/></svg>`;
+  }
+  return '';
+}
+function bindExamWordTap(root){
+  root.querySelectorAll('[data-eword]').forEach(sp => {
+    sp.onclick = e => {
+      e.stopPropagation();
+      root.querySelectorAll('.ep-word.speaking').forEach(x => x.classList.remove('speaking'));
+      speakText(sp.dataset.eword, sp);
+      setTimeout(() => sp.classList.remove('speaking'), 1100);
+    };
+  });
+}
+function getMasteryInfo(p){
+  const pct = (typeof p?.bestExamPct === 'number')
+    ? p.bestExamPct
+    : (typeof p?.lastScore === 'number' ? p.lastScore : null);
+  if(pct === null && !p?.learnDone && !p?.practiceDone && !p?.examDone){
+    return { cls:'m-new', label:'New', pct:null };
+  }
+  if(pct !== null && pct >= 80){
+    return { cls:'done m-master', label:`Mastered ✓ · ${pct}%`, pct };
+  }
+  if(pct !== null){
+    return { cls:'m-learn', label:`Learning · ${pct}%`, pct };
+  }
+  return { cls:'m-learn', label:'Learning', pct:null };
+}
+let _audioCtx = null;
+function playSfx(kind){
+  if(!state.soundOn) return;
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    if(!_audioCtx) _audioCtx = new AC();
+    if(_audioCtx.state === 'suspended') _audioCtx.resume();
+    const now = _audioCtx.currentTime;
+    const tone = (freq, start, dur, type, vol)=>{
+      const osc = _audioCtx.createOscillator();
+      const gain = _audioCtx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, now + start);
+      gain.gain.setValueAtTime(vol || 0.14, now + start);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+      osc.connect(gain); gain.connect(_audioCtx.destination);
+      osc.start(now + start); osc.stop(now + start + dur + 0.02);
+    };
+    if(kind === 'ok'){
+      tone(587.33, 0, 0.12, 'triangle', 0.15);
+      tone(880, 0.09, 0.18, 'triangle', 0.14);
+    } else if(kind === 'err'){
+      tone(220, 0, 0.14, 'sawtooth', 0.08);
+      tone(185, 0.08, 0.16, 'sawtooth', 0.07);
+    } else if(kind === 'win'){
+      tone(523.25, 0, 0.14, 'triangle', 0.15);
+      tone(659.25, 0.11, 0.14, 'triangle', 0.15);
+      tone(783.99, 0.22, 0.28, 'triangle', 0.16);
+    }
+  }catch(e){}
+}
+function launchConfetti(){
+  try{
+    const colors = ['#ffe66d','#34d399','#60a5fa','#fb7185','#a78bfa','#f97316'];
+    for(let i=0;i<26;i++){
+      const el = document.createElement('span');
+      el.className = 'confetti-piece';
+      el.style.left = (Math.random()*98) + 'vw';
+      el.style.background = colors[i % colors.length];
+      el.style.animationDelay = (Math.random()*0.25) + 's';
+      el.style.animationDuration = (1.05 + Math.random()*0.6) + 's';
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(), 1800);
+    }
+  }catch(e){}
+}
 function calcOverallCourseProgress(){
   let earned=0, total=0;
   TOPICS.forEach(t=>t.lessons.forEach(l=>{ earned+=calcStars(getProgress(t.id,l.id)); total+=3; }));
@@ -1087,7 +2042,77 @@ function updateSyncStatusBadge(){
   }
 }
 
+function showProfileModal(){
+  const prevFocus = document.activeElement;
+  const overall = calcOverallCourseProgress();
+  const hardCount = getMistakeBank().length;
+  const curRoll = getRollNo();
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-bg';
+  overlay.innerHTML = `
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="profTitle" style="text-align:left;">
+      <h2 id="profTitle" style="text-align:center;margin-bottom:6px;">👤 Student Profile</h2>
+      <div class="stat-grid">
+        <div class="stat-box"><div class="n">${overall.pct}%</div><div class="l">Complete</div></div>
+        <div class="stat-box"><div class="n">${overall.earned}/${overall.total}</div><div class="l">Stars ★</div></div>
+        <div class="stat-box"><div class="n">${hardCount}</div><div class="l">Hard Items</div></div>
+      </div>
+      <label for="profNameIn" style="display:block;font-size:.8rem;font-weight:700;margin-top:8px;">Student Name / <span class="tamil" lang="ta">மாணவர் பெயர்</span></label>
+      <input type="text" class="clean-input" id="profNameIn" value="${escapeHtml(state.name)}" placeholder="Enter student name" style="margin-bottom:10px;">
+      <label for="profRollIn" style="display:block;font-size:.8rem;font-weight:700;">Roll No. (shown on Exam Papers)</label>
+      <input type="text" class="clean-input" id="profRollIn" value="${escapeHtml(curRoll)}" placeholder="e.g., 0801" style="margin-bottom:14px;">
+      <button class="btn-main btn-success" id="saveProfBtn" style="margin-bottom:8px;">Save Profile</button>
+      <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+        <button class="nav-pill" id="exportProgBtn" style="flex:1;">📥 Export Progress</button>
+        <button class="nav-pill" id="resetProgBtn" style="flex:1;color:var(--danger);border-color:var(--danger);">🗑 Reset Progress</button>
+      </div>
+      <button class="btn-ghost" id="closeProfBtn">Close</button>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+  const closeModal = ()=>{
+    document.removeEventListener('keydown', onEsc);
+    overlay.remove();
+    if(prevFocus && typeof prevFocus.focus === 'function'){ try{ prevFocus.focus(); }catch(e){} }
+  };
+  const onEsc = e=>{ if(e.key==='Escape') closeModal(); };
+  document.addEventListener('keydown', onEsc);
+  overlay.addEventListener('click', e=>{ if(e.target===overlay) closeModal(); });
+  overlay.querySelector('#closeProfBtn').onclick = closeModal;
+  overlay.querySelector('#saveProfBtn').onclick = ()=>{
+    const nextName = overlay.querySelector('#profNameIn').value.trim();
+    if(!nextName){ overlay.querySelector('#profNameIn').focus(); return; }
+    state.name = nextName;
+    safeSet('tn8_bb_lms_name', state.name);
+    setRollNo(overlay.querySelector('#profRollIn').value);
+    closeModal();
+    render();
+  };
+  overlay.querySelector('#exportProgBtn').onclick = ()=>{
+    const data = { name: state.name, rollNo: getRollNo(), exportedAt: new Date().toISOString(), progress: {}, mistakes: getMistakeBank() };
+    TOPICS.forEach(t=>t.lessons.forEach(l=>{ data.progress[`${t.id}_${l.id}`] = getProgress(t.id, l.id); }));
+    const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `tn8-eng-${(state.name||'student').toLowerCase().replace(/[^a-z0-9]+/g,'-')}.json`;
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+  };
+  overlay.querySelector('#resetProgBtn').onclick = ()=>{
+    if(!confirm('Reset ALL stars, exam scores, and hard items for this device? This cannot be undone.')) return;
+    TOPICS.forEach(t=>t.lessons.forEach(l=>{
+      try{ localStorage.removeItem(progressKey(t.id, l.id)); }catch(e){}
+      delete _mem[progressKey(t.id, l.id)];
+    }));
+    safeSet('tn8_bb_lms_mistakes', '[]');
+    closeModal();
+    render();
+  };
+  setTimeout(()=>{ try{ overlay.querySelector('#profNameIn').focus(); }catch(e){} }, 30);
+}
+
 function showSheetsModal(){
+  const prevFocus = document.activeElement;
   const overlay = document.createElement('div');
   overlay.className = 'modal-bg';
   const curUrl = getSheetsUrl();
@@ -1190,19 +2215,33 @@ function updateStudentSummary(sheet, a) {
     </div>
   `;
   document.body.appendChild(overlay);
-  overlay.addEventListener('click', e=>{ if(e.target===overlay) overlay.remove(); });
-  overlay.querySelector('#closeSheetsBtn').onclick = ()=> overlay.remove();
+  const closeModal = ()=>{
+    document.removeEventListener('keydown', onEsc);
+    overlay.remove();
+    if(prevFocus && typeof prevFocus.focus === 'function'){ try{ prevFocus.focus(); }catch(e){} }
+  };
+  const onEsc = e=>{ if(e.key==='Escape') closeModal(); };
+  document.addEventListener('keydown', onEsc);
+  overlay.addEventListener('click', e=>{ if(e.target===overlay) closeModal(); });
+  overlay.querySelector('#closeSheetsBtn').onclick = closeModal;
   overlay.querySelector('#saveSheetsCfgBtn').onclick = ()=>{
     setRollNo(overlay.querySelector('#sheetsRollInput').value);
     setSheetsUrl(overlay.querySelector('#sheetsUrlInput').value);
     flushSheetsQueue();
     updateSyncStatusBadge();
-    overlay.remove();
+    closeModal();
   };
   overlay.querySelector('#copyScriptBtn').onclick = ()=>{
-    try{ navigator.clipboard.writeText(appsScriptCode); }catch(e){}
-    overlay.querySelector('#copyScriptBtn').textContent = 'Copied!';
+    const btn = overlay.querySelector('#copyScriptBtn');
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(appsScriptCode)
+        .then(()=>{ btn.textContent = 'Copied!'; })
+        .catch(()=>{ btn.textContent = 'Select & Copy Manually'; });
+    } else {
+      btn.textContent = 'Select & Copy Manually';
+    }
   };
+  setTimeout(()=>{ try{ overlay.querySelector('#sheetsRollInput').focus(); }catch(e){} }, 30);
 }
 
 /* Audio */
@@ -1232,7 +2271,23 @@ function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, c=>({'&':'&amp;
 function stripTags(h){ const d=document.createElement('div'); d.innerHTML=h; return d.textContent||''; }
 function cleanForSpeech(h){ return stripTags(h).replace(/_+/g,' blank '); }
 function fmtHighlight(h){ return h.replace(/<b><u>(.*?)<\/u><\/b>/gi, '<span class="hl-word">$1</span>'); }
-function getQuizSentence(it){ return it.qS || it.s; }
+function getQuizSentence(it, tid){
+  const id = tid || it.topicId || it._topicId || state.topicId;
+  if(it.qS) return it.qS;
+  if(id==='abbreviations') return `Expand the abbreviation: <b><u>${escapeHtml(it.w)}</u></b>`;
+  if(id==='clipped') return `Choose the clipped word for <b><u>${escapeHtml(it.w)}</u></b>:`;
+  if(id==='blends') return `Choose the blended word for <b><u>${escapeHtml(it.w)}</u></b>:`;
+  if(id==='brit_am') return `Choose the American English equivalent for <b><u>${escapeHtml(it.w)}</u></b>:`;
+  if(id==='syllables') return `How many syllables are in <b><u>${escapeHtml(it.w)}</u></b>?`;
+  if(id==='plural') return `Choose the plural form of <b><u>${escapeHtml(it.w)}</u></b>:`;
+  if(id==='comprehension'){
+    const raw = String(it.w||'');
+    if(raw.includes('________')) return escapeHtml(raw).replace(/_{3,}/g, '<b><u>________</u></b>');
+    const cleanQ = raw.replace(/^"+|"+$/g,'');
+    return `Who said this line?<br><span style="display:inline-block;margin-top:6px;">&ldquo;<b><u>${escapeHtml(cleanQ)}</u></b>&rdquo;</span>`;
+  }
+  return it.s;
+}
 function getQuizAnswer(it){ return it.qAns || it.m; }
 
 function normalizeTyped(s){
@@ -1251,16 +2306,28 @@ function getExamSentence(item, tid){
   const id = tid || item.topicId || item._topicId || state.topicId;
   if(id==='blanks') return getQuizSentence(item);
   if(id==='syllables') return `How many syllables are in "<b><u>${escapeHtml(item.w)}</u></b>"?`;
-  if(id==='compound' && item.w.includes('+')){
-    const p = item.w.split('+').map(s=>s.trim());
-    return `Complete the compound word: <b><u>${escapeHtml(p[0])} + ______</u></b> (${escapeHtml(item.m)})`;
+  if(id==='compound'){
+    if(item.qS) return item.qS;
+    if(item.w.includes('+')){
+      const p = item.w.split('+').map(s=>s.trim());
+      return `Complete the compound word: <b><u>${escapeHtml(p[0])} + ______</u></b>`;
+    }
   }
   if(id==='abbreviations') return `Expand: "<b><u>${escapeHtml(item.w)}</u></b>"`;
-  if(id==='affixes' && item.vis){
-    if(item.vis.left && item.vis.left.endsWith('-')) return `Choose the prefix for "<b><u>${escapeHtml(item.vis.right)}</u></b>" &rarr; <b>${escapeHtml(item.vis.res)}</b>`;
-    if(item.vis.right && item.vis.right.startsWith('-')) return `Choose the suffix for "<b><u>${escapeHtml(item.vis.left)}</u></b>" &rarr; <b>${escapeHtml(item.vis.res)}</b>`;
+  if(id==='affixes'){
+    if(item.qS) return item.qS;
   }
   if(id==='plural') return `Choose the plural form of "<b><u>${escapeHtml(item.w)}</u></b>".`;
+  if(id==='abbreviations') return `Expand: "<b><u>${escapeHtml(item.w)}</u></b>"`;
+  if(id==='clipped') return `Choose the clipped word for "<b><u>${escapeHtml(item.w)}</u></b>".`;
+  if(id==='blends') return `Choose the blended word formed from: <b><u>${escapeHtml(item.w)}</u></b>`;
+  if(id==='brit_am') return `Choose the American English equivalent for "<b><u>${escapeHtml(item.w)}</u></b>".`;
+  if(id==='comprehension'){
+    const raw = String(item.w||'');
+    if(raw.includes('________')) return escapeHtml(raw).replace(/_{3,}/g, '<b><u>________</u></b>');
+    const cleanQ = raw.replace(/^"+|"+$/g,'');
+    return `Identify the character / speaker: &ldquo;<b><u>${escapeHtml(cleanQ)}</u></b>&rdquo;`;
+  }
   return getQuizSentence(item);
 }
 
@@ -1313,8 +2380,47 @@ function render(){
   const examTotalCount = state.mixedQuestions.length + state.mixedMatchLeft.length;
   bar.innerHTML = `
     <div class="brand"><span class="brand-dot"></span>${state.screen==='mixed_exam' ? `Exam Paper (${examTotalCount} Marks)` : 'Class 8 English'}</div>
-    ${showBack ? `<button class="nav-pill" id="backNav">&larr; Home</button>` : (state.name ? `<span style="font-size:.82rem;color:var(--muted);font-weight:600;">${escapeHtml(state.name)}</span>` : '')}
+    <div class="a11y-bar">
+      <button class="a11y-pill" id="fontDownBtn" title="Smaller text" aria-label="Decrease text size">A-</button>
+      <button class="a11y-pill" id="fontUpBtn" title="Larger text" aria-label="Increase text size">A+</button>
+      <button class="a11y-pill" id="rateBtn" title="Audio speed" aria-label="Change speech speed">${state.speechRate}x</button>
+      <button class="a11y-pill" id="soundBtn" title="Toggle sound effects" aria-label="Toggle sound effects">${state.soundOn?'🔊':'🔇'}</button>
+      <button class="a11y-pill" id="darkBtn" title="Toggle dark mode" aria-label="Toggle dark mode">${state.darkMode?'☀️':'🌙'}</button>
+      ${state.screen!=='onboard' ? `<button class="profile-chip" id="profileChip" title="Edit student name & roll no.">👤 ${escapeHtml(state.name || 'Student')}</button>` : ''}
+      ${showBack ? `<button class="nav-pill" id="backNav">&larr; Home</button>` : ''}
+    </div>
   `;
+  bar.querySelector('#fontDownBtn').onclick = ()=>{
+    state.fontScale = Math.max(85, state.fontScale - 10);
+    safeSet('tn8_bb_lms_scale', String(state.fontScale));
+    applyA11yPrefs();
+  };
+  bar.querySelector('#fontUpBtn').onclick = ()=>{
+    state.fontScale = Math.min(135, state.fontScale + 10);
+    safeSet('tn8_bb_lms_scale', String(state.fontScale));
+    applyA11yPrefs();
+  };
+  bar.querySelector('#rateBtn').onclick = ()=>{
+    const rates = [0.7, 0.85, 1.0];
+    const next = rates[(rates.indexOf(state.speechRate)+1) % rates.length] || 0.85;
+    state.speechRate = next;
+    safeSet('tn8_bb_lms_rate', String(next));
+    bar.querySelector('#rateBtn').textContent = next + 'x';
+  };
+  const pChip = bar.querySelector('#profileChip');
+  if(pChip) pChip.onclick = showProfileModal;
+  bar.querySelector('#soundBtn').onclick = ()=>{
+    state.soundOn = !state.soundOn;
+    safeSet('tn8_bb_lms_sound', state.soundOn ? '1' : '0');
+    bar.querySelector('#soundBtn').textContent = state.soundOn ? '🔊' : '🔇';
+    if(state.soundOn) playSfx('ok');
+  };
+  bar.querySelector('#darkBtn').onclick = ()=>{
+    state.darkMode = !state.darkMode;
+    safeSet('tn8_bb_lms_dark', state.darkMode ? '1' : '0');
+    applyA11yPrefs();
+    bar.querySelector('#darkBtn').textContent = state.darkMode ? '☀️' : '🌙';
+  };
   if(showBack) bar.querySelector('#backNav').onclick = ()=>{
     if(state.screen==='lesson' && currentTopic().lessons.length > 1 && state.topicId!=='mistakes') state.screen='lessons';
     else state.screen='home';
@@ -1326,6 +2432,25 @@ function render(){
   box.className = 'screen';
   app.appendChild(box);
 
+  if(state.screen!=='onboard'){
+    const mnav = document.createElement('nav');
+    mnav.className = 'mobile-nav';
+    mnav.setAttribute('aria-label','Quick navigation');
+    const isHome = state.screen==='home';
+    const isExam = state.screen==='mixed_exam';
+    const isHard = state.screen==='lesson' && state.topicId==='mistakes';
+    mnav.innerHTML = `
+      <button class="mnav-btn ${isHome?'active':''}" id="mnHome"><span class="mi">&#127968;</span><span>Topics</span></button>
+      <button class="mnav-btn ${isExam?'active':''}" id="mnExam"><span class="mi">&#128221;</span><span>Exam</span></button>
+      <button class="mnav-btn ${isHard?'active':''}" id="mnHard"><span class="mi">&#9888;&#65039;</span><span>Hard</span></button>
+      <button class="mnav-btn" id="mnProf"><span class="mi">&#128100;</span><span>Profile</span></button>
+    `;
+    app.insertBefore(mnav, box);
+    mnav.querySelector('#mnHome').onclick = ()=>{ state.screen='home'; render(); window.scrollTo(0,0); };
+    mnav.querySelector('#mnExam').onclick = ()=>{ if(typeof startMixedExam==='function') startMixedExam(); };
+    mnav.querySelector('#mnHard').onclick = ()=>{ state.topicId='mistakes'; state.lessonId=1; state.mode='learn'; state.cardIdx=0; state.screen='lesson'; render(); window.scrollTo(0,0); };
+    mnav.querySelector('#mnProf').onclick = ()=>{ if(typeof showProfileModal==='function') showProfileModal(); };
+  }
   if(state.screen==='onboard') return renderOnboard(box);
   if(state.screen==='home') return renderHome(box);
   if(state.screen==='lessons') return renderLessons(box);
@@ -1337,11 +2462,11 @@ function render(){
 function renderOnboard(box){
   box.innerHTML = `
     <div class="card" style="margin-top:8vh;">
-      <h1 class="serif" style="font-size:1.45rem;color:var(--primary);margin-bottom:6px;">Welcome &bull; வணக்கம்</h1>
+      <h1 class="serif" style="font-size:1.45rem;color:var(--primary);margin-bottom:6px;">Welcome &bull; <span class="tamil" lang="ta">வணக்கம்</span></h1>
       <p style="color:var(--muted);font-size:.92rem;margin-bottom:18px;">Step-by-step Learn, Practice, and Exam preparation for Class 8 English book-back questions.</p>
-      <label style="font-size:.85rem;font-weight:700;">Your Name / உங்கள் பெயர்</label>
+      <label for="nameIn" style="font-size:.85rem;font-weight:700;">Your Name / <span class="tamil" lang="ta">உங்கள் பெயர்</span></label>
       <input class="clean-input" id="nameIn" type="text" placeholder="Enter your name" value="${escapeHtml(state.name)}">
-      <button class="btn-main" id="goBtn" style="margin-top:16px;" ${state.name.trim()?'':'disabled'}}>Start Learning &rarr;</button>
+      <button class="btn-main" id="goBtn" style="margin-top:16px;" ${state.name.trim()?'':'disabled'}>Start Learning &rarr;</button>
     </div>
   `;
   const inp = box.querySelector('#nameIn');
@@ -1388,7 +2513,8 @@ function renderHome(box){
       </div>
     ` : ''}
 
-    <div class="section-label">Choose a Topic (1 to 12)</div>
+    <input type="search" class="search-in" id="topicSearchIn" placeholder="Search topics or units (e.g., Unit 5, Tenses, Punctuation)..." value="${escapeHtml(state.topicSearch)}">
+    <div class="section-label">Choose a Topic (1 to 17)</div>
     <div class="topic-list" id="topicList"></div>
   `;
 
@@ -1415,36 +2541,102 @@ function renderHome(box){
     box.querySelector('#btnExam20').onclick = ()=>{ state.mixedCountTarget=20; buildMixedExam(); state.screen='mixed_exam'; render(); };
     box.querySelector('#btnHard').onclick = ()=>{ state.topicId='mistakes'; state.lessonId=1; state.chunkIdx=0; state.cardIdx=0; state.mode='learn'; state.screen='lesson'; render(); };
     box.querySelector('#btnSheets').onclick = showSheetsModal;
-    box.querySelector('#btnEditName').onclick = ()=>{ state.screen='onboard'; render(); };
+    box.querySelector('#btnEditName').onclick = showProfileModal;
   }
 
-  const list = box.querySelector('#topicList');
-  TOPICS.forEach(t=>{
-    let stars=0, max=0;
-    t.lessons.forEach(l=>{ stars+=calcStars(getProgress(t.id,l.id)); max+=3; });
-    const done = stars===max && max>0;
-    const row = document.createElement('button');
-    row.className = 'topic-row';
-    row.innerHTML = `
-      <div>
-        <div class="t-title">${escapeHtml(t.title)}</div>
-        <div class="t-ta tamil">${escapeHtml(t.tamilTitle)}</div>
-      </div>
-      <span class="t-badge ${done?'done':''}">${done ? 'Done ✓' : `${stars}/${max} ★`}</span>
-    `;
-    row.onclick = ()=>{
-      state.topicId = t.id;
-      if(t.lessons.length === 1){
-        state.lessonId = t.lessons[0].id;
-        state.chunkIdx = firstUnfinishedChunk(t.id, t.lessons[0]); state.cardIdx = 0; state.mode = 'learn'; state.learnRevealHelp = false;
-        state.screen = 'lesson';
-      } else {
-        state.screen = 'lessons';
-      }
-      render();
+  const searchIn = box.querySelector('#topicSearchIn');
+  const drawTopics = (q)=>{
+    const list = box.querySelector('#topicList');
+    if(!list) return;
+    list.innerHTML = '';
+    const needle = String(q || '').trim().toLowerCase();
+    const filtered = TOPICS.filter(t=>{
+      if(!needle) return true;
+      if(t.title.toLowerCase().includes(needle) || t.tamilTitle.toLowerCase().includes(needle)) return true;
+      return t.lessons.some(l=>l.title.toLowerCase().includes(needle));
+    });
+    if(!filtered.length){
+      list.innerHTML = '<div style="padding:14px;color:var(--muted);font-size:.9rem;text-align:center;">No matching topics found.</div>';
+      return;
+    }
+    const topicMeta = {
+      synonyms:['📖','grp-v'], antonyms:['🔄','grp-v'], compound:['🧩','grp-v'],
+      abbreviations:['🔠','grp-v'], affixes:['➕','grp-v'], plural:['🔢','grp-v'],
+      clipped:['✂️','grp-v'], blends:['🧪','grp-v'], idioms:['💬','grp-v'], brit_am:['🌍','grp-v'],
+      grammar:['⚙️','grp-g'], punctuation:['❗','grp-g'],
+      supp_match:['🤝','grp-p'], blanks:['✏️','grp-p'], truefalse:['✅','grp-p'], comprehension:['🎭','grp-p'],
+      syllables:['🔊','grp-ph']
     };
-    list.appendChild(row);
-  });
+    const makeRow = (t)=>{
+      let mastered=0, started=0, pctSum=0, pctCount=0;
+      t.lessons.forEach(l=>{
+        const m = getMasteryInfo(getProgress(t.id,l.id));
+        if(m.cls.includes('m-master')) mastered++;
+        if(m.cls !== 'm-new') started++;
+        if(m.pct !== null){ pctSum += m.pct; pctCount++; }
+      });
+      const avgPct = pctCount ? Math.round(pctSum/pctCount) : null;
+      let bCls = 'm-new', bLbl = 'New';
+      if(t.lessons.length > 0 && mastered === t.lessons.length){
+        bCls = 'done m-master'; bLbl = `Mastered ✓ · ${avgPct !== null ? avgPct : 100}%`;
+      } else if(started > 0){
+        bCls = 'm-learn'; bLbl = avgPct !== null ? `Learning · ${avgPct}%` : 'Learning';
+      }
+      const [ico, gcls] = topicMeta[t.id] || ['📚','grp-v'];
+      const shortTitle = t.title.replace(/^\d+\.\s*/, '');
+      const row = document.createElement('button');
+      row.className = `topic-row ${gcls}`;
+      row.innerHTML = `
+        <div class="tr-top">
+          <span class="tr-ico" aria-hidden="true">${ico}</span>
+          <span class="t-badge ${bCls}">${bLbl}</span>
+        </div>
+        <div>
+          <div class="t-title">${escapeHtml(shortTitle)}</div>
+          <div class="t-ta tamil" lang="ta">${escapeHtml(t.tamilTitle)}</div>
+        </div>
+      `;
+      row.onclick = ()=>{
+        state.topicId = t.id;
+        if(t.lessons.length === 1){
+          state.lessonId = t.lessons[0].id;
+          state.mode = 'learn'; state.chunkIdx = 0; state.cardIdx = 0;
+          state.screen = 'lesson';
+        } else {
+          state.screen = 'lessons';
+        }
+        render(); window.scrollTo(0,0);
+      };
+      return row;
+    };
+    if(needle){
+      filtered.forEach(t=>list.appendChild(makeRow(t)));
+    } else {
+      const groups = [
+        {label:'Vocabulary & Word Skills', ids:['synonyms','antonyms','compound','abbreviations','affixes','plural','clipped','blends','idioms','brit_am']},
+        {label:'Grammar & Writing', ids:['grammar','punctuation']},
+        {label:'Prose & Supplementary', ids:['supp_match','blanks','truefalse','comprehension']},
+        {label:'Phonetics', ids:['syllables']}
+      ];
+      groups.forEach(g=>{
+        const items = filtered.filter(t=>g.ids.includes(t.id));
+        if(!items.length) return;
+        const hdr = document.createElement('div');
+        hdr.className = 'group-hdr';
+        hdr.innerHTML = `<span>${g.label}</span><span class="g-cnt">${items.length}</span>`;
+        hdr.style.gridColumn = '1 / -1';
+        list.appendChild(hdr);
+        items.forEach(t=>list.appendChild(makeRow(t)));
+      });
+    }
+  };
+  drawTopics(state.topicSearch);
+  if(searchIn){
+    searchIn.oninput = ()=>{
+      state.topicSearch = searchIn.value;
+      drawTopics(state.topicSearch);
+    };
+  }
 }
 
 /* 3. UNIT PICKER (Every Unit Separate!) */
@@ -1452,12 +2644,12 @@ function renderLessons(box){
   const t = currentTopic();
   box.innerHTML = `
     <h2 class="serif" style="font-size:1.2rem;color:var(--primary);margin-bottom:4px;">${escapeHtml(t.title)}</h2>
-    <p class="tamil" style="font-size:.85rem;color:var(--muted);margin-bottom:14px;">${escapeHtml(t.tamilTitle)}</p>
+    <p class="tamil" lang="ta" style="font-size:.85rem;color:var(--muted);margin-bottom:14px;">${escapeHtml(t.tamilTitle)}</p>
     <div class="topic-list" id="uList"></div>
   `;
   const list = box.querySelector('#uList');
   t.lessons.forEach(l=>{
-    const stars = calcStars(getProgress(t.id, l.id));
+    const m = getMasteryInfo(getProgress(t.id, l.id));
     const row = document.createElement('button');
     row.className = 'topic-row';
     row.innerHTML = `
@@ -1465,7 +2657,7 @@ function renderLessons(box){
         <div class="t-title">${escapeHtml(l.title)}</div>
         <div class="t-ta">${l.words.length} items</div>
       </div>
-      <span class="t-badge ${stars===3?'done':''}">${stars===3 ? 'Done ✓' : `${stars}/3 ★`}</span>
+      <span class="t-badge ${m.cls}">${m.label}</span>
     `;
     row.onclick = ()=>{
       state.lessonId = l.id; state.chunkIdx = firstUnfinishedChunk(t.id, l); state.cardIdx = 0; state.mode = 'learn'; state.learnRevealHelp = false;
@@ -1578,14 +2770,14 @@ function renderLearnStep(area, topic, lesson){
       <button class="btn-ghost" id="sayBtn" style="margin-bottom:10px;">&#128266; Listen Aloud</button>
 
       <button class="disclose-btn" id="helpToggle">
-        <span>Need Help? (தமிழ் Meaning &amp; Example)</span>
+        <span>Need Help? (<span class="tamil" lang="ta">தமிழ்</span> Meaning &amp; Example)</span>
         <span>${state.learnRevealHelp ? 'Hide ▲' : 'Show ▼'}</span>
       </button>
 
       ${state.learnRevealHelp ? `
         <div class="disclose-panel">
           ${w.p ? `<div><span style="font-size:.74rem;color:var(--muted);font-weight:700;">Pronunciation:</span> <b class="tamil">${escapeHtml(w.p)}</b></div>` : ''}
-          <div><span style="font-size:.74rem;color:var(--muted);font-weight:700;">Tamil Meaning:</span> <b class="tamil">${escapeHtml(w.tm || w.m)}</b></div>
+          <div><span style="font-size:.74rem;color:var(--muted);font-weight:700;">Tamil Meaning:</span> <b class="tamil" lang="ta">${escapeHtml(w.tm || w.m)}</b></div>
           <div style="font-family:'Lora',serif;font-size:.98rem;padding-top:6px;border-top:1px solid var(--border);">${fmtHighlight(w.s)}</div>
           <button class="nav-pill" id="saySentBtn" style="width:fit-content;">&#128266; Listen Sentence</button>
         </div>
@@ -1651,11 +2843,11 @@ function renderMatchStep(area, topic, lesson, isExam){
     if(isExam){
       const prev = getProgress(state.topicId, lesson.id);
       saveProgress(state.topicId, lesson.id, { examDone:true, bestExam:Math.max(scoreVal, prev.bestExam||0) });
-      logAttemptToSheets('Unit Exam (Match)', scoreVal, tot, (Date.now()-state.practiceStartTime)/1000, getMistakeBank().slice(-state.matchMistakesCount));
+      logAttemptToSheets('Unit Exam (Match)', scoreVal, tot, (Date.now()-state.practiceStartTime)/1000, (state.matchMistakesCount > 0 ? getMistakeBank().slice(-state.matchMistakesCount) : []));
     } else {
       markChunkCompleted(state.topicId, lesson.id, 'practice', state.chunkIdx, totalChunks(lesson));
       saveProgress(state.topicId, lesson.id, { lastScore:pct });
-      logAttemptToSheets('Match Practice', scoreVal, tot, (Date.now()-state.practiceStartTime)/1000, getMistakeBank().slice(-state.matchMistakesCount));
+      logAttemptToSheets('Match Practice', scoreVal, tot, (Date.now()-state.practiceStartTime)/1000, (state.matchMistakesCount > 0 ? getMistakeBank().slice(-state.matchMistakesCount) : []));
     }
     area.innerHTML = `
       <div class="card" style="text-align:center;">
@@ -1702,7 +2894,7 @@ function renderMatchStep(area, topic, lesson, isExam){
           <span class="ep-live-pill">Matched: ${state.matchMatchedIds.length} / ${tot}</span>
           <div class="ep-roll-wrap">
             <span>Roll No.</span>
-            <div class="ep-roll-boxes"><span>0</span><span>8</span><span>2</span><span>6</span></div>
+            <div class="ep-roll-boxes">${renderRollBoxes()}</div>
           </div>
         </div>
         <div class="ep-banner">
@@ -1766,14 +2958,32 @@ function buildPracticeQueue(){
 function prepPracticeQ(){
   if(state.qIdx >= state.practiceQueue.length) return;
   const q = state.practiceQueue[state.qIdx];
-  state.currentChoices = buildChoices(q, 2, q.topicId || state.topicId);
+  state.currentChoices = buildChoices(q, 4, q.topicId || state.topicId);
   state.wrongTried = [];
   state.answered = false;
   state.practiceRevealHint = false;
   state.practiceRevealLetter = false;
   state.typedPracticeVal = '';
+  state.punctTokens = [];
+  state.punctSel = 0;
+  if(q && (q.topicId||state.topicId)==='punctuation' && currentLesson() && currentLesson().id===82){
+    state.punctTokens = String(q.w||'').trim().split(/\s+/).map(tok=>({txt:tok, cap:false, openQ:false, closeQ:false, trail:''}));
+  }
 }
 
+function buildPunctSentence(toks){
+  return toks.map(t=>{
+    let s = t.txt;
+    if(t.cap && s.length>0) s = s[0].toUpperCase() + s.slice(1);
+    if(t.openQ) s = '"' + s;
+    if(t.trail) s = s + t.trail;
+    if(t.closeQ) s = s + '"';
+    return s;
+  }).join(' ').replace(/-\s+/g,'-').replace(/\s+-/g,'-');
+}
+function normPunct(s){
+  return String(s||'').trim().replace(/[“”]/g,'"').replace(/\s+/g,' ');
+}
 function renderPracticeStep(area, topic, lesson){
   if(state.qIdx >= state.practiceQueue.length){
     const tot = state.practiceQueue.length;
@@ -1781,6 +2991,7 @@ function renderPracticeStep(area, topic, lesson){
     markChunkCompleted(state.topicId, lesson.id, 'practice', state.chunkIdx, totalChunks(lesson));
     saveProgress(state.topicId, lesson.id, { lastScore:pct });
     logAttemptToSheets('Practice Set', state.score, tot, (Date.now()-state.practiceStartTime)/1000, state.missed);
+    if(pct >= 80){ playSfx('win'); launchConfetti(); } else { playSfx('ok'); }
 
     const moreSets = state.chunkIdx < totalChunks(lesson) - 1;
     area.innerHTML = `
@@ -1801,6 +3012,92 @@ function renderPracticeStep(area, topic, lesson){
 
   const q = state.practiceQueue[state.qIdx];
   const ans = getQuizAnswer(q);
+  const isPunctBuilder = (topic.id==='punctuation' && lesson.id===82 && Array.isArray(state.punctTokens) && state.punctTokens.length>0);
+  if(isPunctBuilder){
+    const built = buildPunctSentence(state.punctTokens);
+    const selIdx = Math.min(state.punctSel||0, state.punctTokens.length-1);
+    const okMatch = normPunct(built) === normPunct(ans);
+    area.innerHTML = `
+      <div style="font-size:.82rem;color:var(--muted);font-weight:600;margin-bottom:6px;">Question ${state.qIdx+1} of ${state.practiceQueue.length} &bull; Tap-to-Punctuate</div>
+      <div class="progress-track"><div class="progress-fill" style="width:${Math.round(((state.qIdx)/state.practiceQueue.length)*100)}%"></div></div>
+      <div class="card">
+        <div style="font-size:.86rem;color:var(--muted);margin-bottom:8px;">Tap a word chip below, then capitalize or add punctuation:</div>
+        <div class="punct-preview" id="punctPreview">${escapeHtml(built)}</div>
+        <div class="punct-tokens" id="punctToks">
+          ${state.punctTokens.map((t,i)=>{
+            let lbl = t.txt;
+            if(t.cap && lbl.length>0) lbl = lbl[0].toUpperCase()+lbl.slice(1);
+            if(t.openQ) lbl = '"'+lbl;
+            if(t.trail) lbl = lbl+t.trail;
+            if(t.closeQ) lbl = lbl+'"';
+            return `<button type="button" class="p-tok ${i===selIdx?'sel':''} ${t.cap?'cap':''}" data-pi="${i}" ${state.answered?'disabled':''}>${escapeHtml(lbl)}</button>`;
+          }).join('')}
+        </div>
+        <div class="punct-tools">
+          <button type="button" class="ptool-btn" data-pt="cap" ${state.answered?'disabled':''}>Aa Cap</button>
+          <button type="button" class="ptool-btn" data-pt="," ${state.answered?'disabled':''}>,</button>
+          <button type="button" class="ptool-btn" data-pt="." ${state.answered?'disabled':''}>.</button>
+          <button type="button" class="ptool-btn" data-pt="?" ${state.answered?'disabled':''}>?</button>
+          <button type="button" class="ptool-btn" data-pt="!" ${state.answered?'disabled':''}>!</button>
+          <button type="button" class="ptool-btn" data-pt="-" ${state.answered?'disabled':''}>-</button>
+          <button type="button" class="ptool-btn" data-pt="openQ" ${state.answered?'disabled':''}>&ldquo; Start</button>
+          <button type="button" class="ptool-btn" data-pt="closeQ" ${state.answered?'disabled':''}>End &rdquo;</button>
+          <button type="button" class="ptool-btn" data-pt="clr" ${state.answered?'disabled':''}>Clear Word</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <button type="button" class="btn-ghost" id="ptHint" style="width:auto;min-height:42px;padding:8px 14px;">&#128161; Hint</button>
+          <button type="button" class="btn-ghost" id="ptReset" style="width:auto;min-height:42px;padding:8px 14px;" ${state.answered?'disabled':''}>&#8635; Reset</button>
+        </div>
+        ${state.practiceRevealHint ? `<div class="disclose-panel" style="margin-bottom:10px;font-size:.9rem;"><span class="tamil" lang="ta">${escapeHtml(q.qTm||q.tm||'')}</span><div style="color:var(--muted);margin-top:4px;">${escapeHtml(q.p||'')}</div></div>`:''}
+        ${!state.answered
+          ? `<button type="button" class="btn-main" id="ptCheck">Check Punctuation</button>`
+          : `<div class="fb-box ${okMatch?'ok':'no'}" style="margin-bottom:12px;">
+               <div>${okMatch ? '&#10003; Exact match!' : '&#10007; Correct sentence:'}</div>
+               ${okMatch ? '' : `<div style="width:100%;margin-top:6px;font-family:'Lora',serif;font-size:1rem;">${escapeHtml(ans)}</div>`}
+             </div>
+             <button type="button" class="btn-main btn-success" id="ptNext">${state.qIdx+1<state.practiceQueue.length?'Next Sentence &rarr;':'Finish Practice'}</button>`
+        }
+        <div class="kb-hint">Tip: Use Tab / Enter on a classroom computer, or tap chips directly on phone/projector.</div>
+      </div>`;
+    area.querySelectorAll('[data-pi]').forEach(btn=>{
+      btn.onclick = ()=>{ state.punctSel = parseInt(btn.getAttribute('data-pi'),10); renderPracticeStep(area, topic, lesson); };
+    });
+    area.querySelectorAll('[data-pt]').forEach(btn=>{
+      btn.onclick = ()=>{
+        const act = btn.getAttribute('data-pt');
+        const tok = state.punctTokens[selIdx];
+        if(!tok) return;
+        if(act==='cap') tok.cap = !tok.cap;
+        else if(act==='openQ') tok.openQ = !tok.openQ;
+        else if(act==='closeQ') tok.closeQ = !tok.closeQ;
+        else if(act==='clr'){ tok.cap=false; tok.openQ=false; tok.closeQ=false; tok.trail=''; }
+        else { tok.trail = (tok.trail === act ? '' : act); }
+        renderPracticeStep(area, topic, lesson);
+      };
+    });
+    const hb = area.querySelector('#ptHint');
+    if(hb) hb.onclick = ()=>{ state.practiceRevealHint = !state.practiceRevealHint; renderPracticeStep(area, topic, lesson); };
+    const rb = area.querySelector('#ptReset');
+    if(rb) rb.onclick = ()=>{ state.punctTokens = String(q.w||'').trim().split(/\s+/).map(tok=>({txt:tok, cap:false, openQ:false, closeQ:false, trail:''})); state.punctSel=0; renderPracticeStep(area, topic, lesson); };
+    const cb = area.querySelector('#ptCheck');
+    if(cb) cb.onclick = ()=>{
+      const res = normPunct(buildPunctSentence(state.punctTokens)) === normPunct(ans);
+      if(res){
+        state.answered = true;
+        if(state.wrongTried.length===0){ state.score++; if(state.topicId==='mistakes') removeMistake(q); }
+      } else {
+        state.wrongTried.push(buildPunctSentence(state.punctTokens));
+        recordMistake(q);
+        if(!state.missed.some(x=>x.w===q.w)) state.missed.push(q);
+        state.practiceRevealHint = true;
+        if(state.wrongTried.length >= 2) state.answered = true;
+      }
+      renderPracticeStep(area, topic, lesson);
+    };
+    const nb = area.querySelector('#ptNext');
+    if(nb) nb.onclick = ()=>{ state.qIdx++; prepPracticeQ(); renderPracticeStep(area, topic, lesson); };
+    return;
+  }
 
   const isBlankPrac = (topic.id === 'blanks');
   const wasFirstTry = state.wrongTried.length === 0;
@@ -1808,12 +3105,13 @@ function renderPracticeStep(area, topic, lesson){
   area.innerHTML = `
     <div style="font-size:.82rem;color:var(--muted);font-weight:600;margin-bottom:8px;">Question ${state.qIdx+1} of ${state.practiceQueue.length}</div>
     <div class="card">
-      <div class="q-prompt" id="qBox">${fmtHighlight(getQuizSentence(q))}</div>
+      <div class="q-prompt" id="qBox">${fmtHighlight(getQuizSentence(q, q.topicId || state.topicId))}</div>
 
       <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
         <button class="nav-pill" id="listenQ">&#128266; Listen</button>
         <button class="nav-pill" id="hintQ">&#128161; ${state.practiceRevealHint ? 'Hide Tamil Hint' : 'Tamil Hint'}</button>
-        ${isBlankPrac ? `<button class="nav-pill" id="clueQ">&#128273; ${state.practiceRevealLetter ? 'Hide Clue' : 'First Letter Clue'}</button>` : ''}
+        ${isBlankPrac ? `<button class="nav-pill ${state.wordBankOn?'is-on':''}" id="wbToggleBtn">${state.wordBankOn ? 'Word Bank: ON' : 'Word Bank: OFF'}</button>` : ''}
+        ${(isBlankPrac && !state.wordBankOn) ? `<button class="nav-pill" id="clueQ">&#128273; ${state.practiceRevealLetter ? 'Hide Clue' : 'First Letter Clue'}</button>` : ''}
       </div>
 
       ${state.practiceRevealHint ? `
@@ -1828,38 +3126,55 @@ function renderPracticeStep(area, topic, lesson){
         </div>
       ` : ''}
 
-      ${isBlankPrac ? `
+      ${isBlankPrac ? (state.wordBankOn ? `
+        <div style="font-size:.82rem;color:var(--muted);font-weight:700;margin-top:4px;">${Array.isArray(q.qPair)?'Tap the correct choice:':'Tap a word to fill in the blank:'}</div>
+        <div class="wb-grid">
+          ${getWordBankForItem(q, lesson).map(wb=>{
+            const isAns = normalizeTyped(wb) === normalizeTyped(ans);
+            const tried = state.wrongTried.some(x=>normalizeTyped(x)===normalizeTyped(wb));
+            let cls = 'wb-chip-lg';
+            if(state.answered && isAns) cls += ' is-correct';
+            else if(tried) cls += ' is-wrong';
+            const ico = (state.answered && isAns) ? ' ✓' : (tried ? ' ✗' : '');
+            return `<button type="button" class="${cls}" data-wb="${escapeHtml(wb)}" ${(state.answered||tried)?'disabled':''}>${escapeHtml(wb)}${ico}</button>`;
+          }).join('')}
+        </div>
+      ` : `
         <div class="type-blank-row">
-          <input type="text" class="type-blank-input ${state.answered ? (wasFirstTry ? 'is-correct' : 'is-wrong') : ''}" id="pracTypeIn" placeholder="Type the missing word..." value="${escapeHtml(state.typedPracticeVal)}" ${state.answered ? 'disabled' : ''} autocomplete="off" autocapitalize="none">
+          <input type="text" class="type-blank-input ${state.answered ? (wasFirstTry ? 'is-correct' : 'is-wrong') : ''}" id="pracTypeIn" placeholder="Type your answer..." value="${escapeHtml(state.typedPracticeVal)}" ${state.answered ? 'disabled' : ''} autocomplete="off" autocapitalize="none">
           ${!state.answered ? `<button class="btn-main" id="checkTypeBtn" style="width:auto;padding:12px 20px;min-height:48px;">Check</button>` : ''}
         </div>
-      ` : `<div class="opt-stack" id="opts"></div>`}
+      `) : `<div class="opt-stack" id="opts"></div>`}
 
       <div id="fbArea"></div>
     </div>
   `;
 
-  area.querySelector('#listenQ').onclick = ()=> speakText(cleanForSpeech(getQuizSentence(q)), area.querySelector('#qBox'));
+  area.querySelector('#listenQ').onclick = ()=> speakText(cleanForSpeech(getQuizSentence(q, q.topicId || state.topicId)), area.querySelector('#qBox'));
   area.querySelector('#hintQ').onclick = ()=>{ state.practiceRevealHint = !state.practiceRevealHint; renderPracticeStep(area, topic, lesson); };
+  const wbTgl = area.querySelector('#wbToggleBtn');
+  if(wbTgl) wbTgl.onclick = ()=>{
+    state.wordBankOn = !state.wordBankOn;
+    safeSet('tn8_bb_lms_wb', state.wordBankOn ? '1' : '0');
+    renderPracticeStep(area, topic, lesson);
+  };
   const clueBtn = area.querySelector('#clueQ');
   if(clueBtn) clueBtn.onclick = ()=>{ state.practiceRevealLetter = !state.practiceRevealLetter; renderPracticeStep(area, topic, lesson); };
 
   if(isBlankPrac){
-    const tInp = area.querySelector('#pracTypeIn');
-    const cBtn = area.querySelector('#checkTypeBtn');
-    const submitTypedPrac = ()=>{
-      if(state.answered || !tInp) return;
-      const typed = tInp.value;
-      state.typedPracticeVal = typed;
-      if(!typed.trim()) return;
-      if(normalizeTyped(typed) === normalizeTyped(ans)){
+    const evalBlank = (val)=>{
+      if(state.answered || !val || !val.trim()) return;
+      state.typedPracticeVal = val;
+      if(normalizeTyped(val) === normalizeTyped(ans)){
         state.answered = true;
+        playSfx('ok');
         if(state.wrongTried.length===0){
           state.score++;
           if(state.topicId==='mistakes') removeMistake(q);
         }
       } else {
-        state.wrongTried.push(typed);
+        state.wrongTried.push(val);
+        playSfx('err');
         recordMistake(q);
         if(!state.missed.some(x=>x.w===q.w)) state.missed.push(q);
         state.practiceRevealHint = true;
@@ -1869,10 +3184,15 @@ function renderPracticeStep(area, topic, lesson){
       }
       renderPracticeStep(area, topic, lesson);
     };
-    if(cBtn) cBtn.onclick = submitTypedPrac;
+    area.querySelectorAll('[data-wb]').forEach(ch=>{
+      ch.onclick = ()=>{ if(!state.answered && !ch.disabled) evalBlank(ch.dataset.wb); };
+    });
+    const tInp = area.querySelector('#pracTypeIn');
+    const cBtn = area.querySelector('#checkTypeBtn');
+    if(cBtn) cBtn.onclick = ()=>{ if(tInp) evalBlank(tInp.value); };
     if(tInp){
       tInp.oninput = ()=>{ state.typedPracticeVal = tInp.value; };
-      tInp.onkeydown = e=>{ if(e.key==='Enter') submitTypedPrac(); };
+      tInp.onkeydown = e=>{ if(e.key==='Enter') evalBlank(tInp.value); };
       if(!state.answered) setTimeout(()=>{ try{ tInp.focus(); }catch(e){} }, 40);
     }
   } else {
@@ -1888,17 +3208,22 @@ function renderPracticeStep(area, topic, lesson){
         btn.classList.add('wrong');
         btn.disabled = true;
       }
-      btn.innerHTML = `<span>${escapeHtml(c)}</span>`;
+      let icon = '';
+      if(state.answered && c === ans) icon = '<span>✓</span>';
+      else if(state.wrongTried.includes(c)) icon = '<span>✗</span>';
+      btn.innerHTML = `<span>${escapeHtml(c)}</span>${icon}`;
       btn.onclick = ()=>{
         if(state.answered || btn.disabled) return;
         if(c === ans){
           state.answered = true;
+          playSfx('ok');
           if(state.wrongTried.length===0){
             state.score++;
             if(state.topicId==='mistakes') removeMistake(q);
           }
         } else {
           state.wrongTried.push(c);
+          playSfx('err');
           recordMistake(q);
           if(!state.missed.some(x=>x.w===q.w)) state.missed.push(q);
           state.practiceRevealHint = true;
@@ -1957,14 +3282,24 @@ function renderExamStep(area, topic, lesson){
       else if(q.raw) recordMistake(q.raw);
     });
     const prev = getProgress(state.topicId, lesson.id);
-    saveProgress(state.topicId, lesson.id, { examDone:true, bestExam:Math.max(sc, prev.bestExam||0) });
+    const examPct = tot ? Math.round((sc/tot)*100) : 0;
+    const passed = examPct >= 80;
+    saveProgress(state.topicId, lesson.id, { examDone: prev.examDone || (sc >= Math.ceil(tot * 0.5)), bestExam:Math.max(sc, prev.bestExam||0), bestExamPct:Math.max(examPct, prev.bestExamPct||0) });
+    if(passed){ playSfx('win'); launchConfetti(); } else { playSfx('ok'); }
     const missedQ = state.examQuestions.filter((q,i)=>normalizeTyped(state.examAnswers[i])!==normalizeTyped(q.ans)).map(q=>q.w);
     logAttemptToSheets('Unit Exam', sc, tot, (Date.now()-state.practiceStartTime)/1000, missedQ);
+    const reviewHtml = state.examQuestions.map((q,i)=>{
+      const given = state.examAnswers[i];
+      const ok = normalizeTyped(given) === normalizeTyped(q.ans);
+      return `<div class="review-item ${ok?'ok':'no'}"><b>${i+1}.</b> ${ok?'✓':'✗'} ${q.s}<br><span style="font-size:.82rem;">Your answer: <b>${escapeHtml(given || '(Unanswered)')}</b>${ok?'':` &bull; Correct: <b>${escapeHtml(q.ans)}</b>`}</span></div>`;
+    }).join('');
 
     area.innerHTML = `
       <div class="card" style="text-align:center;">
         <h2 class="serif" style="color:var(--primary);margin-bottom:6px;">Unit Exam Result</h2>
-        <p style="font-size:1.35rem;font-weight:700;color:var(--success);margin-bottom:14px;">${sc} / ${tot}</p>
+        <p style="font-size:1.35rem;font-weight:700;color:${passed?'var(--success)':'var(--warn)'};margin-bottom:6px;">${sc} / ${tot}</p>
+        <p style="font-size:.86rem;color:var(--muted);margin-bottom:10px;">${passed ? '★ Exam star earned!' : `Score at least ${Math.ceil(tot*0.5)}/${tot} (50%) to earn the Exam star.`}</p>
+        <div class="review-list">${reviewHtml}</div>
         <button class="btn-main btn-success" id="doneBack" style="margin-bottom:10px;">Back to Topics &rarr;</button>
         <button class="btn-ghost" id="retryChk">Retake Unit Exam</button>
       </div>
@@ -1985,7 +3320,7 @@ function renderExamStep(area, topic, lesson){
         <span class="ep-live-pill">Score: ${liveScore} / ${tot}</span>
         <div class="ep-roll-wrap">
           <span>Roll No.</span>
-          <div class="ep-roll-boxes"><span>0</span><span>8</span><span>2</span><span>6</span></div>
+          <div class="ep-roll-boxes">${renderRollBoxes()}</div>
         </div>
       </div>
       <div class="ep-banner">
@@ -2001,7 +3336,7 @@ function renderExamStep(area, topic, lesson){
         <div style="font-weight:700;">${tot} Marks</div>
       </div>
       <div id="qStack"></div>
-      <button class="btn-main" id="subExam" style="margin-top:16px;">Submit Exam Paper</button>
+      <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;"><button class="btn-main" id="subExam" style="flex:2;min-width:180px;">Submit Exam Paper</button><button class="btn-ghost" id="printUnitBtn" style="flex:1;min-width:110px;">🖨 Print</button></div>
     </div>
   `;
 
@@ -2021,23 +3356,29 @@ function renderExamStep(area, topic, lesson){
     row.innerHTML = `
       <div class="ep-q-head">
         <span class="ep-q-num">${idx+1}.</span>
-        <span class="ep-q-text">${promptHtml}</span>
-        <button class="nav-pill" data-spk="${idx}" style="padding:4px 9px;min-height:32px;font-family:'Inter',sans-serif;">&#128266;</button>
+        <span class="ep-q-text">${wrapExamWords(promptHtml)}</span>
+        <button class="nav-pill" data-spk="${idx}" title="Read full sentence aloud" style="padding:4px 9px;min-height:32px;font-family:'Inter',sans-serif;">&#128266;</button>
       </div>
       ${isItemBlank ? `
+        <div class="wb-strip" style="margin-left:24px;">
+          <span class="wb-label">${Array.isArray(q.raw?.qPair)?'Pair:':'Word Bank:'}</span>
+          ${getWordBankForItem(q.raw || q, lesson).map(wb=>`<button type="button" class="wb-chip" data-ewb="${idx}" data-wbv="${escapeHtml(wb)}" ${done?'disabled':''}>${escapeHtml(wb)}</button>`).join('')}
+        </div>
         <div class="type-blank-row" style="padding-left:24px;">
-          <input type="text" class="ep-type-input ${done ? (isRight ? 'is-correct' : 'is-wrong') : ''}" data-et-in="${idx}" placeholder="Type missing word..." value="${escapeHtml(chosen||'')}" ${done?'disabled':''} autocomplete="off" autocapitalize="none">
+          <input type="text" class="ep-type-input ${done ? (isRight ? 'is-correct' : 'is-wrong') : ''}" data-et-in="${idx}" placeholder="Type or tap a word above..." value="${escapeHtml(chosen||'')}" ${done?'disabled':''} autocomplete="off" autocapitalize="none">
           ${!done ? `<button class="nav-pill" data-et-btn="${idx}" style="background:var(--primary);color:#fff;border-color:var(--primary);">Enter</button>` : ''}
         </div>
       ` : `
-        <div class="ep-opts-grid">
-          ${q.choices.map(c=>{
+        <div class="ep-opts-grid ${q.choices.length===3?'cols-3':''}">
+          ${q.choices.map((c, ci)=>{
+            const ltr = String.fromCharCode(65 + ci) + ')';
             let cls = 'ep-opt';
+            let mark = '';
             if(done){
-              if(c===q.ans) cls += ' correct';
-              else if(c===chosen) cls += ' wrong';
+              if(c===q.ans){ cls += ' correct'; mark = penMarkSvg('ok'); }
+              else if(c===chosen){ cls += ' wrong'; mark = penMarkSvg('no'); }
             }
-            return `<button class="${cls}" data-q="${idx}" data-v="${escapeHtml(c)}" ${done?'disabled':''}>${escapeHtml(c)}</button>`;
+            return `<button class="${cls}" data-q="${idx}" data-v="${escapeHtml(c)}" ${done?'disabled':''}><span class="ep-lbl">${ltr}${mark}</span><span>${escapeHtml(c)}</span></button>`;
           }).join('')}
         </div>
       `}
@@ -2046,6 +3387,7 @@ function renderExamStep(area, topic, lesson){
     stack.appendChild(row);
   });
 
+  bindExamWordTap(area);
   area.querySelectorAll('[data-spk]').forEach(b=>{
     b.onclick = ()=> speakText(cleanForSpeech(state.examQuestions[parseInt(b.dataset.spk,10)].s));
   });
@@ -2078,7 +3420,18 @@ function renderExamStep(area, topic, lesson){
       }
     };
   });
+  area.querySelectorAll('[data-ewb]').forEach(ch=>{
+    ch.onclick = ()=>{
+      const qi = parseInt(ch.dataset.ewb,10);
+      if(state.examAnswers[qi]!==undefined) return;
+      const inp = area.querySelector(`[data-et-in="${qi}"]`);
+      if(inp){ inp.value = ch.dataset.wbv; inp.focus(); }
+    };
+  });
+  const prU=area.querySelector('#printUnitBtn'); if(prU) prU.onclick=()=>window.print();
   area.querySelector('#subExam').onclick = ()=>{
+    const unans = state.examQuestions.filter((_,i)=>state.examAnswers[i]===undefined).length;
+    if(unans > 0 && !confirm(`You have ${unans} unanswered question(s). Submit anyway?`)) return;
     state.examSubmitted = true;
     renderExamStep(area, topic, lesson);
     window.scrollTo({top:0, behavior:'smooth'});
@@ -2140,11 +3493,18 @@ function renderMixedExam(box){
     });
     const missedM = state.mixedQuestions.filter((q,i)=>normalizeTyped(state.mixedAnswers[i])!==normalizeTyped(q.ans)).map(q=>q.w);
     logAttemptToSheets(grandTot===10 ? '10-Mark Exam Paper' : '20-Mark Exam Paper', totalScore, grandTot, (Date.now()-state.practiceStartTime)/1000, missedM);
+    if(grandTot > 0 && (totalScore / grandTot) >= 0.8){ playSfx('win'); launchConfetti(); }
 
+    const mRev = state.mixedQuestions.map((q,i)=>{
+      const given = state.mixedAnswers[i];
+      const ok = normalizeTyped(given) === normalizeTyped(q.ans);
+      return `<div class="review-item ${ok?'ok':'no'}"><b>${i+1}.</b> ${ok?'✓':'✗'} [${escapeHtml(getTaskLabel(q.topicId))}] ${q.s}<br><span style="font-size:.82rem;">Your answer: <b>${escapeHtml(given || '(Unanswered)')}</b>${ok?'':` &bull; Correct: <b>${escapeHtml(q.ans)}</b>`}</span></div>`;
+    }).join('');
     box.innerHTML = `
       <div class="card" style="text-align:center;">
         <h2 class="serif" style="color:var(--primary);margin-bottom:6px;">Exam Paper Result</h2>
-        <p style="font-size:1.45rem;font-weight:700;color:var(--success);margin-bottom:14px;">${totalScore} / ${grandTot}</p>
+        <p style="font-size:1.45rem;font-weight:700;color:var(--success);margin-bottom:10px;">${totalScore} / ${grandTot}</p>
+        <div class="review-list">${mRev}</div>
         <button class="btn-main btn-success" id="mHome" style="margin-bottom:10px;">Back to Home &rarr;</button>
         <button class="btn-ghost" id="mAgain">Generate New Exam Paper</button>
       </div>
@@ -2161,7 +3521,7 @@ function renderMixedExam(box){
         <span class="ep-live-pill">Score: ${totalScore} / ${grandTot}</span>
         <div class="ep-roll-wrap">
           <span>Roll No.</span>
-          <div class="ep-roll-boxes"><span>0</span><span>8</span><span>2</span><span>6</span></div>
+          <div class="ep-roll-boxes">${renderRollBoxes()}</div>
         </div>
       </div>
       <div class="ep-banner">
@@ -2173,15 +3533,11 @@ function renderMixedExam(box){
         <span>Maximum Marks: ${grandTot}</span>
       </div>
 
-      <div class="ep-section-bar">
-        <div><b>Section A:</b> Choose the correct answer / fill in the blanks.</div>
-        <div style="font-weight:700;">${objTot} &times; 1 = ${objTot}</div>
-      </div>
       <div id="mStack"></div>
 
-      <div class="ep-section-bar">
-        <div><b>Section B:</b> Match the following supplementary pairs.</div>
-        <div style="font-weight:700;">${matchTot} &times; 1 = ${matchTot}</div>
+      <div class="ep-part-hdr">
+        <span>PART IV &mdash; Match the Following (Supplementary)</span>
+        <span>${matchTot} &times; 1 = ${matchTot}</span>
       </div>
       <div class="match-cols">
         <div>
@@ -2202,12 +3558,27 @@ function renderMixedExam(box){
         </div>
       </div>
 
-      <button class="btn-main" id="subMixed" style="margin-top:18px;">Submit Exam Paper</button>
+      <div style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap;"><button class="btn-main" id="subMixed" style="flex:2;min-width:180px;">Submit Exam Paper</button><button class="btn-ghost" id="printMixedBtn" style="flex:1;min-width:110px;">🖨 Print</button></div>
     </div>
   `;
 
   const stack = box.querySelector('#mStack');
-  state.mixedQuestions.forEach((q,idx)=>{
+  const vocabIds = ['synonyms','antonyms','compound','abbreviations','affixes','plural','clipped','blends','idioms','brit_am','syllables'];
+  const partDefs = [
+    { label: 'PART I — Vocabulary', match: q => vocabIds.includes(q.topicId) },
+    { label: 'PART II — Grammar & Punctuation', match: q => !vocabIds.includes(q.topicId) && q.topicId !== 'blanks' },
+    { label: 'PART III — Fill in the Blanks', match: q => q.topicId === 'blanks' }
+  ];
+  let paperQNo = 0;
+  partDefs.forEach(part => {
+    const group = state.mixedQuestions.map((q, idx) => ({ q, idx })).filter(x => part.match(x.q));
+    if(!group.length) return;
+    const hdr = document.createElement('div');
+    hdr.className = 'ep-part-hdr';
+    hdr.innerHTML = `<span>${part.label}</span><span>${group.length} &times; 1 = ${group.length}</span>`;
+    stack.appendChild(hdr);
+    group.forEach(({q, idx}) => {
+      paperQNo++;
     const chosen = state.mixedAnswers[idx];
     const done = chosen !== undefined;
     const isRight = done && (normalizeTyped(chosen) === normalizeTyped(q.ans));
@@ -2219,33 +3590,42 @@ function renderMixedExam(box){
     const row = document.createElement('div');
     row.className = 'ep-q-item';
     row.innerHTML = `
+      <div style="padding-left:24px;"><span class="task-tag">${escapeHtml(getTaskLabel(q.topicId))}</span></div>
       <div class="ep-q-head">
-        <span class="ep-q-num">${idx+1}.</span>
-        <span class="ep-q-text">${promptHtml}</span>
-        <button class="nav-pill" data-mspk="${idx}" style="padding:4px 9px;min-height:32px;font-family:'Inter',sans-serif;">&#128266;</button>
+        <span class="ep-q-num">${paperQNo}.</span>
+        <span class="ep-q-text">${wrapExamWords(promptHtml)}</span>
+        <button class="nav-pill" data-mspk="${idx}" title="Read full sentence aloud" style="padding:4px 9px;min-height:32px;font-family:'Inter',sans-serif;">&#128266;</button>
       </div>
       ${q.topicId==='blanks' ? `
+        <div class="wb-strip" style="margin-left:24px;">
+          <span class="wb-label">${Array.isArray(q.raw?.qPair)?'Choose one:':'Word Bank:'}</span>
+          ${getWordBankForItem(q.raw || q, null).map(wb=>`<button type="button" class="wb-chip" data-mwb="${idx}" data-wbv="${escapeHtml(wb)}" ${done?'disabled':''}>${escapeHtml(wb)}</button>`).join('')}
+        </div>
         <div class="type-blank-row" style="padding-left:24px;">
-          <input type="text" class="ep-type-input ${done ? (isRight ? 'is-correct' : 'is-wrong') : ''}" data-mt-in="${idx}" placeholder="Type missing word..." value="${escapeHtml(chosen||'')}" ${done?'disabled':''} autocomplete="off" autocapitalize="none">
+          <input type="text" class="ep-type-input ${done ? (isRight ? 'is-correct' : 'is-wrong') : ''}" data-mt-in="${idx}" placeholder="Type or tap a word above..." value="${escapeHtml(chosen||'')}" ${done?'disabled':''} autocomplete="off" autocapitalize="none">
           ${!done ? `<button class="nav-pill" data-mt-btn="${idx}" style="background:var(--primary);color:#fff;border-color:var(--primary);">Enter</button>` : ''}
         </div>
       ` : `
-        <div class="ep-opts-grid">
-          ${q.choices.map(c=>{
+        <div class="ep-opts-grid ${q.choices.length===3?'cols-3':''}">
+          ${q.choices.map((c, ci)=>{
+            const ltr = String.fromCharCode(65 + ci) + ')';
             let cls = 'ep-opt';
+            let mark = '';
             if(done){
-              if(c===q.ans) cls += ' correct';
-              else if(c===chosen) cls += ' wrong';
+              if(c===q.ans){ cls += ' correct'; mark = penMarkSvg('ok'); }
+              else if(c===chosen){ cls += ' wrong'; mark = penMarkSvg('no'); }
             }
-            return `<button class="${cls}" data-mq="${idx}" data-v="${escapeHtml(c)}" ${done?'disabled':''}>${escapeHtml(c)}</button>`;
+            return `<button class="${cls}" data-mq="${idx}" data-v="${escapeHtml(c)}" ${done?'disabled':''}><span class="ep-lbl">${ltr}${mark}</span><span>${escapeHtml(c)}</span></button>`;
           }).join('')}
         </div>
       `}
       ${done ? `<div class="ep-fb ${isRight?'ok':'no'}">${isRight ? '✓ Correct' : `✗ Correct answer: ${escapeHtml(q.ans)}`}</div>` : ''}
     `;
     stack.appendChild(row);
+    });
   });
 
+  bindExamWordTap(box);
   box.querySelectorAll('[data-mspk]').forEach(b=>{
     b.onclick = ()=> speakText(cleanForSpeech(state.mixedQuestions[parseInt(b.dataset.mspk,10)].s));
   });
@@ -2304,13 +3684,35 @@ function renderMixedExam(box){
       renderMixedExam(box);
     };
   });
+  box.querySelectorAll('[data-mwb]').forEach(ch=>{
+    ch.onclick = ()=>{
+      const qi = parseInt(ch.dataset.mwb,10);
+      if(state.mixedAnswers[qi]!==undefined) return;
+      const inp = box.querySelector(`[data-mt-in="${qi}"]`);
+      if(inp){ inp.value = ch.dataset.wbv; inp.focus(); }
+    };
+  });
+  const prM=box.querySelector('#printMixedBtn'); if(prM) prM.onclick=()=>window.print();
   box.querySelector('#subMixed').onclick = ()=>{
+    const unansObj = state.mixedQuestions.filter((_,i)=>state.mixedAnswers[i]===undefined).length;
+    const unansMatch = Math.max(0, state.mixedMatchLeft.length - state.mixedMatchDoneIds.length);
+    if((unansObj + unansMatch) > 0 && !confirm(`You have ${unansObj} unanswered question(s) and ${unansMatch} unmatched pair(s). Submit anyway?`)) return;
     state.mixedSubmitted = true;
     renderMixedExam(box);
     window.scrollTo({top:0, behavior:'smooth'});
   };
 }
 
+document.addEventListener('keydown', e=>{
+  if(e.target && (e.target.tagName==='INPUT' || e.target.tagName==='TEXTAREA')) return;
+  if(state.screen==='lesson' && state.mode==='learn'){
+    if(e.key==='ArrowLeft'){ const b=document.getElementById('prevC'); if(b && !b.disabled) b.click(); }
+    else if(e.key==='ArrowRight'){ const b=document.getElementById('nextC'); if(b && !b.disabled) b.click(); }
+    else if(e.key.toLowerCase()==='r'){ const b=document.getElementById('sayBtn'); if(b) b.click(); }
+  } else if(state.screen==='lesson' && state.mode==='practice'){
+    if(e.key.toLowerCase()==='r'){ const b=document.getElementById('listenQ'); if(b) b.click(); }
+  }
+});
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', render);
 else render();
 </script>
