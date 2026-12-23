@@ -1,0 +1,1488 @@
+
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Census 2027 — PE Mobile App Simulator (Complete Q1–Q40)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap">
+  <style>
+    body { font-family: 'Noto Sans Tamil', 'Inter', sans-serif; }
+    .tab-active { background-color: #0f172a; color: #ffffff; border-color: #0f172a; }
+    .tab-idle { background-color: #ffffff; color: #334155; border-color: #cbd5e1; }
+    .field-ok { border-color: #16a34a !important; background-color: #f0fdf4 !important; }
+    .field-err { border-color: #dc2626 !important; background-color: #fef2f2 !important; }
+    .field-disabled { opacity: 0.45; pointer-events: none; background-color: #f1f5f9; }
+    .fb-msg { font-size: 11px; margin-top: 4px; line-height: 1.35; font-weight: 600; }
+    .fb-ok { color: #15803d; }
+    .fb-err { color: #b91c1c; }
+    /* Single-language visibility toggle */
+    body.mode-ta .only-en { display: none !important; }
+    body.mode-en .only-ta { display: none !important; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen pb-20 mode-ta">
+
+  <!-- Sticky App Header -->
+  <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <p class="text-[11px] font-bold text-amber-400 tracking-wide uppercase">
+          <span class="only-ta">இந்திய மக்கள் தொகை கணக்கெடுப்பு 2027 • PE பயிற்சிச் செயலி</span>
+          <span class="only-en">Census of India 2027 • Offline PE Training App</span>
+        </p>
+        <h1 class="text-base sm:text-lg font-extrabold leading-tight">
+          <span class="only-ta">PE செயலிப் பயிற்சி — முழுமையான Q1–Q40</span>
+          <span class="only-en">PE Mobile App Simulator — Complete Q1–Q40</span>
+        </h1>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <!-- Language Toggle Pill -->
+        <div class="inline-flex rounded-lg bg-slate-800 p-1 border border-slate-700" role="group" aria-label="Language toggle">
+          <button type="button" id="btnLangTa" onclick="setLang('ta')" class="px-2.5 py-1 text-xs font-bold rounded-md bg-amber-500 text-slate-950 transition">தமிழ்</button>
+          <button type="button" id="btnLangEn" onclick="setLang('en')" class="px-2.5 py-1 text-xs font-bold rounded-md text-slate-300 hover:text-white transition">English</button>
+        </div>
+        <div class="text-right text-xs text-slate-300">
+          <p class="font-bold text-white">
+            <span class="only-ta">களப்பணிப் பயிற்சி</span>
+            <span class="only-en">Field Case Study</span>
+          </p>
+          <p id="progressBadge" class="text-emerald-400 font-semibold">0 / 4 சரிபார்க்கப்பட்டது</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-3 sm:px-4 pt-4 space-y-4">
+
+    <!-- Narrative Field Story for Step 1 (Household Context) -->
+    <section class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+      <div class="bg-indigo-950 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-bold text-amber-400 uppercase tracking-wide">
+            <span class="only-ta">படி 1 • கள நேர்காணல் குறிப்பு</span>
+            <span class="only-en">Step 1 • Field Visit Story</span>
+          </span>
+          <h2 class="text-sm font-bold">
+            <span class="only-ta">குடும்ப AHL சரிபார்ப்பு (பத்தியைப் படித்து நிரப்பவும்)</span>
+            <span class="only-en">Household AHL Verification (Read the Paragraph &amp; Fill)</span>
+          </h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="hhStatusBadge" class="text-xs font-bold bg-indigo-800 text-indigo-100 px-2.5 py-1 rounded-full">0 / 5 சரி</span>
+          <button type="button" onclick="autoFillHousehold()" class="text-xs bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-2.5 py-1 rounded-lg transition">
+            <span class="only-ta">⚡ நிரப்பு</span>
+            <span class="only-en">⚡ Auto-Fill</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Household Paragraph (Single language shown via toggle) -->
+      <div class="bg-indigo-50/70 border-b border-indigo-100 px-4 py-3">
+        <p class="only-ta text-sm text-slate-900 leading-relaxed">
+          பொன்னேரியில் உள்ள உங்கள் கணக்கெடுப்புப் பகுதியில், கட்டிட எண் <strong>CN 18</strong>-இல் அமைந்துள்ள சென்சஸ் வீடு <strong>0024</strong>-க்கு நீங்கள் நேரில் செல்கிறீர்கள். அது முழுமையாகக் குடியிருப்பிற்காக மட்டுமே பயன்படுத்தப்படும் வீடு. அங்கே சுப்ரமணியன், அவரது மனைவி லட்சுமி, மகள் பிரியா மற்றும் மகன் அருண் ஆகிய நால்வரும் ஒன்றாக வசித்து, ஒரே சமையலறையில் சமைத்த உணவைப் பகிர்ந்து உண்கின்றனர். குடும்பத்தினர் அனைவரும் இந்து மதத்தைச் சேர்ந்தவர்கள்; SC/ST பிரிவைச் சேர்ந்தவர்கள் அல்ல; யாருக்கும் எந்தவொரு மாற்றுத்திறன் குறைபாடும் இல்லை.
+        </p>
+        <p class="only-en text-sm text-slate-900 leading-relaxed">
+          During your field visit in Ponneri, you arrive at building number <strong>CN 18</strong>, census house <strong>0024</strong>, which is used purely as a residence. Four people—Subramanian, his wife Lakshmi, daughter Priya, and son Arun—live together here and share meals cooked in a common kitchen. All members belong to the Hindu religion, do not belong to SC or ST, and none of them have any disability.
+        </p>
+      </div>
+
+      <div class="p-3 sm:p-4 grid grid-cols-2 sm:grid-cols-5 gap-3" id="hhForm">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">கட்டிட எண் / Building</label>
+          <input type="text" id="hh_bldg" placeholder="பத்தியிலிருந்து எழுதுக" oninput="validateHouseholdField(this)" class="w-full rounded-lg border border-slate-300 p-2 text-xs sm:text-sm">
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">சென்சஸ் வீடு / House</label>
+          <input type="text" id="hh_house" placeholder="பத்தியிலிருந்து எழுதுக" oninput="validateHouseholdField(this)" class="w-full rounded-lg border border-slate-300 p-2 text-xs sm:text-sm">
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">பயன்பாடு / Present Use</label>
+          <select id="hh_use" onchange="validateHouseholdField(this)" class="w-full rounded-lg border border-slate-300 p-2 text-xs sm:text-sm bg-white">
+            <option value="">-- Select --</option>
+            <option value="Residence">Residence (குடியிருப்பு)</option>
+            <option value="Residence-cum-other">Residence-cum-other</option>
+            <option value="Vacant">Vacant (காலி)</option>
+            <option value="Demolished">Demolished (இடிக்கப்பட்டது)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">குடும்ப வகை / HH Type</label>
+          <select id="hh_type" onchange="validateHouseholdField(this)" class="w-full rounded-lg border border-slate-300 p-2 text-xs sm:text-sm bg-white">
+            <option value="">-- Select --</option>
+            <option value="Normal Household">Normal Household</option>
+            <option value="Institutional Household">Institutional Household</option>
+            <option value="Houseless Household">Houseless Household</option>
+          </select>
+        </div>
+        <div class="col-span-2 sm:col-span-1">
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">உறுப்பினர்கள் / Members</label>
+          <input type="number" id="hh_count" min="1" max="20" placeholder="எண்ணிக்கை" oninput="validateHouseholdField(this)" class="w-full rounded-lg border border-slate-300 p-2 text-xs sm:text-sm">
+        </div>
+      </div>
+    </section>
+
+    <!-- Member Selector Tabs -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="memberTabs"></div>
+
+    <!-- Active Member Narrative Paragraph Card (No Giveaway Answers) -->
+    <section class="bg-amber-50 border border-amber-200 border-l-4 border-l-amber-500 rounded-xl p-4 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <h2 class="text-base font-extrabold text-amber-950" id="scName"></h2>
+        <span class="text-xs font-bold bg-amber-200 text-amber-950 px-2.5 py-1 rounded-full" id="scBadge"></span>
+      </div>
+      <p class="only-ta text-sm text-amber-950 leading-relaxed" id="scTa"></p>
+      <p class="only-en text-sm text-amber-950 leading-relaxed" id="scEn"></p>
+    </section>
+
+    <!-- Feedback Banner -->
+    <div id="feedbackBanner" class="hidden rounded-xl p-4 border shadow-sm"></div>
+
+    <!-- E2E Verification Report Container -->
+    <div id="e2eReport" class="hidden rounded-xl border shadow-md overflow-hidden bg-white"></div>
+
+    <!-- Action Toolbar -->
+    <div class="flex flex-wrap items-center gap-2 bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+      <label class="flex items-center gap-2 text-xs font-bold text-slate-800 bg-slate-100 px-3 py-2 rounded-lg cursor-pointer select-none">
+        <input type="checkbox" id="instantToggle" checked onchange="toggleInstantMode()" class="w-4 h-4 accent-emerald-600 rounded">
+        <span class="only-ta">⚡ உடனடிப் பதில்</span>
+        <span class="only-en">⚡ Instant Feedback</span>
+      </label>
+      <span id="liveScorePill" class="text-xs font-extrabold bg-slate-900 text-amber-400 px-3 py-2 rounded-lg">மதிப்பெண்: 0 / 0</span>
+      <div class="flex flex-wrap gap-2 ml-auto w-full sm:w-auto">
+        <button type="button" onclick="validateMember()" class="flex-1 sm:flex-none bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow transition">
+          <span class="only-ta">✓ சரிபார்</span>
+          <span class="only-en">✓ Check</span>
+        </button>
+        <button type="button" onclick="autoFillMember()" class="flex-1 sm:flex-none bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow transition">
+          <span class="only-ta">⚡ மாதிரி நிரப்பு</span>
+          <span class="only-en">⚡ Auto-Fill</span>
+        </button>
+        <button type="button" onclick="resetMember()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm px-3 py-2 rounded-xl transition">
+          <span class="only-ta">↺ அழி</span>
+          <span class="only-en">↺ Reset</span>
+        </button>
+        <button type="button" onclick="runE2EVerify()" class="w-full sm:w-auto bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl shadow transition">
+          <span class="only-ta">🏁 E2E சரிபார்ப்பு</span>
+          <span class="only-en">🏁 E2E Verify All</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Complete Q1–Q40 Form -->
+    <form id="peForm" class="space-y-5" onsubmit="event.preventDefault(); validateMember();">
+
+      <!-- ==================== PART 1: Q1 - Q13 ==================== -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-800 text-white px-4 py-2.5 flex justify-between items-center">
+          <h3 class="text-sm font-bold">
+            <span class="only-ta">பகுதி 1: அடிப்படை &amp; சமூக விவரங்கள் (Q1 – Q13)</span>
+            <span class="only-en">Part 1: Demographic &amp; Social Particulars (Q1 – Q13)</span>
+          </h3>
+          <span class="text-xs text-slate-300">Q1–Q13</span>
+        </div>
+        <div class="p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+          <!-- Q1 -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q1. நபரின் பெயர் / Name of Person</label>
+            <input type="text" id="q1" placeholder="Enter Name in English" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+
+          <!-- Q2 -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q2. குடும்பத் தலைவருடனான உறவு / Relationship to Head</label>
+            <select id="q2" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white focus:ring-2 focus:ring-blue-500">
+              <option value="">-- தேர்ந்தெடு / Select --</option>
+              <option value="Head">01 - தலைவர் (Head)</option>
+              <option value="Spouse">02 - மனைவி / கணவர் (Spouse)</option>
+              <option value="Son">03 - மகன் (Son)</option>
+              <option value="Daughter">04 - மகள் (Daughter)</option>
+              <option value="Father">05 - தந்தை (Father)</option>
+              <option value="Mother">06 - தாய் (Mother)</option>
+              <option value="Brother">07 - சகோதரர் (Brother)</option>
+              <option value="Sister">08 - சகோதரி (Sister)</option>
+              <option value="Daughter-in-law">09 - மருமகள் (Daughter-in-law)</option>
+              <option value="Son-in-law">10 - மருமகன் (Son-in-law)</option>
+              <option value="Grandchild">11 - பேரன் / பேத்தி (Grandchild)</option>
+              <option value="Other Relative">12 - பிற உறவினர் (Other Relative)</option>
+              <option value="Unrelated">13 - உறவற்றவர் / உதவியாளர் (Unrelated / Helper)</option>
+            </select>
+          </div>
+
+          <!-- Q3 -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q3. பாலினம் / Sex</label>
+            <select id="q3" onchange="applyAppRules()" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white focus:ring-2 focus:ring-blue-500">
+              <option value="">-- தேர்ந்தெடு / Select --</option>
+              <option value="Male">1 - ஆண் (Male)</option>
+              <option value="Female">2 - பெண் (Female)</option>
+              <option value="Transgender">3 - திருநங்கை / பிற (Transgender)</option>
+            </select>
+          </div>
+
+          <!-- Q4 -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q4. வயது (முழுமையான ஆண்டுகளில்) / Age (Completed Years)</label>
+            <input type="number" id="q4" min="0" max="120" placeholder="0–120" oninput="applyAppRules()" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+
+          <!-- Q5 -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q5. தற்போதைய திருமண நிலை / Current Marital Status</label>
+            <select id="q5" onchange="applyAppRules()" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white focus:ring-2 focus:ring-blue-500">
+              <option value="">-- தேர்ந்தெடு / Select --</option>
+              <option value="Never Married">1 - திருமணமாகாதவர் (Never Married)</option>
+              <option value="Currently Married">2 - தற்போது திருமணமானவர் (Currently Married)</option>
+              <option value="Widowed">3 - விதவை / மனைவியை இழந்தவர் (Widowed)</option>
+              <option value="Separated">4 - பிரிந்து வாழ்பவர் (Separated)</option>
+              <option value="Divorced">5 - விவாகரத்தானவர் (Divorced)</option>
+            </select>
+          </div>
+
+          <!-- Q6 -->
+          <div id="wrapQ6">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q6. திருமணமான வயது / Age at Marriage</label>
+            <input type="number" id="q6" min="10" max="99" placeholder="N/A if Never Married" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+
+          <!-- Q7 -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q7. மதம் / Religion</label>
+            <select id="q7" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white focus:ring-2 focus:ring-blue-500">
+              <option value="">-- தேர்ந்தெடு / Select --</option>
+              <option value="Hindu">1 - இந்து (Hindu)</option>
+              <option value="Muslim">2 - இஸ்லாம் (Muslim)</option>
+              <option value="Christian">3 - கிறிஸ்தவம் (Christian)</option>
+              <option value="Sikh">4 - சீக்கியம் (Sikh)</option>
+              <option value="Buddhist">5 - பௌத்தம் (Buddhist)</option>
+              <option value="Jain">6 - சமணம் (Jain)</option>
+              <option value="Other">7 - பிற மதங்கள் (Other Religions)</option>
+              <option value="Not Stated">8 - குறிப்பிடவில்லை (Not Stated)</option>
+            </select>
+          </div>
+
+          <!-- Q8 -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q8. SC / ST நிலை / Scheduled Caste or Tribe</label>
+            <select id="q8" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white focus:ring-2 focus:ring-blue-500">
+              <option value="">-- தேர்ந்தெடு / Select --</option>
+              <option value="No">0 - இல்லை / பிறர் (None / Others)</option>
+              <option value="SC">1 - பட்டியலினத்தவர் (Scheduled Caste - SC)</option>
+              <option value="ST">2 - பழங்குடியினர் (Scheduled Tribe - ST)</option>
+            </select>
+          </div>
+
+          <!-- Q9 -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q9. மாற்றுத்திறன் உள்ளதா? / Disability Status</label>
+            <select id="q9" onchange="applyAppRules()" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white focus:ring-2 focus:ring-blue-500">
+              <option value="">-- தேர்ந்தெடு / Select --</option>
+              <option value="No">0 - இல்லை (No Disability)</option>
+              <option value="Yes">1 - ஆம் (Yes - Person with Disability)</option>
+            </select>
+          </div>
+
+          <!-- Q10 -->
+          <div id="wrapQ10">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q10. மாற்றுத்திறன் வகை / Type of Disability</label>
+            <select id="q10" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white focus:ring-2 focus:ring-blue-500">
+              <option value="N/A">பொருந்தாது (N/A)</option>
+              <option value="In Seeing">1 - பார்வைக் குறைபாடு (In Seeing)</option>
+              <option value="In Hearing">2 - செவித்திறன் (In Hearing)</option>
+              <option value="In Speech">3 - பேச்சுத் திறன் (In Speech)</option>
+              <option value="In Movement">4 - இயக்கக் குறைபாடு (In Movement)</option>
+              <option value="Mental Retardation">5 - அறிவுசார் குறைபாடு (Intellectual)</option>
+              <option value="Mental Illness">6 - மனநலம் (Mental Illness)</option>
+              <option value="Any Other">7 - பிற (Any Other)</option>
+              <option value="Multiple Disability">8 - பன்முகக் குறைபாடு (Multiple)</option>
+            </select>
+          </div>
+
+          <!-- Q11 -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q11. கணக்கெடுப்பு நிலை / Enumeration Status</label>
+            <select id="q11" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white focus:ring-2 focus:ring-blue-500">
+              <option value="">-- தேர்ந்தெடு / Select --</option>
+              <option value="Usual Present">1 - இயல்பாக வசிப்பவர் - நேரில் உள்ளார் (Usual Present)</option>
+              <option value="Usual Temporarily Absent">2 - இயல்பாக வசிப்பவர் - தற்காலிகமாக வெளியே (Temp. Absent)</option>
+              <option value="Visitor">3 - விருந்தினர் / கணக்கெடுப்புக் காலம் முழுவதும் இங்கு உள்ளவர் (Visitor/Actual Stay)</option>
+            </select>
+          </div>
+
+          <!-- Q12 -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q12. வீட்டில் தங்கும் வகை / Stay Classification</label>
+            <select id="q12" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white focus:ring-2 focus:ring-blue-500">
+              <option value="">-- தேர்ந்தெடு / Select --</option>
+              <option value="Usual">இயல்பாக வசிப்பவர் (Usual Resident)</option>
+              <option value="Actual Stay">தற்போது இங்கு தங்கியிருப்பவர் (Actual Stay Rule)</option>
+              <option value="Institutional">நிலைய உறுப்பினர் (Institutional)</option>
+            </select>
+          </div>
+
+          <!-- Q13 -->
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q13. தாய்மொழி / Mother Tongue</label>
+            <select id="q13" onchange="syncMotherTongue()" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white focus:ring-2 focus:ring-blue-500">
+              <option value="">-- தேர்ந்தெடு / Select --</option>
+              <option value="Tamil">தமிழ் (Tamil)</option>
+              <option value="Telugu">தெலுங்கு (Telugu)</option>
+              <option value="Malayalam">மலையாளம் (Malayalam)</option>
+              <option value="Kannada">கன்னடம் (Kannada)</option>
+              <option value="Hindi">இந்தி (Hindi)</option>
+              <option value="Urdu">உருது (Urdu)</option>
+              <option value="Sadri">சாத்ரி (Sadri)</option>
+              <option value="Bengali">வங்காளம் (Bengali)</option>
+              <option value="Marathi">மராத்தி (Marathi)</option>
+              <option value="Gujarati">குஜராத்தி (Gujarati)</option>
+              <option value="Odia">ஒடியா (Odia)</option>
+              <option value="Punjabi">பஞ்சாபி (Punjabi)</option>
+              <option value="English">ஆங்கிலம் (English)</option>
+              <option value="Other">பிற மொழி (Other)</option>
+            </select>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ==================== PART 2: Q14 - Q25 ==================== -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-800 text-white px-4 py-2.5 flex justify-between items-center">
+          <h3 class="text-sm font-bold">
+            <span class="only-ta">பகுதி 2: மொழி, கல்வி &amp; பொருளாதார நடவடிக்கைகள் (Q14 – Q25)</span>
+            <span class="only-en">Part 2: Language, Education &amp; Economic Activity (Q14 – Q25)</span>
+          </h3>
+          <span class="text-xs text-slate-300">Q14–Q25</span>
+        </div>
+        <div class="p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+          <!-- Q14(a), (b), (c) -->
+          <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3 rounded-lg border border-slate-200">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Q14(a). தாய்மொழி (Mother Tongue)</label>
+              <select id="q14a" class="w-full rounded-lg border border-slate-300 p-2 text-sm bg-white">
+                <option value="">-- Select --</option>
+                <option value="Tamil">Tamil</option>
+                <option value="Telugu">Telugu</option>
+                <option value="Malayalam">Malayalam</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Sadri">Sadri</option>
+                <option value="English">English</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Q14(b). பிற மொழி 1 (Other Lang 1)</label>
+              <select id="q14b" class="w-full rounded-lg border border-slate-300 p-2 text-sm bg-white">
+                <option value="None">இல்லை / Blank</option>
+                <option value="English">English</option>
+                <option value="Tamil">Tamil</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Telugu">Telugu</option>
+                <option value="Malayalam">Malayalam</option>
+                <option value="Kannada">Kannada</option>
+                <option value="Urdu">Urdu</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Q14(c). பிற மொழி 2 (Other Lang 2)</label>
+              <select id="q14c" class="w-full rounded-lg border border-slate-300 p-2 text-sm bg-white">
+                <option value="None">இல்லை / Blank</option>
+                <option value="English">English</option>
+                <option value="Tamil">Tamil</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Telugu">Telugu</option>
+                <option value="Malayalam">Malayalam</option>
+                <option value="Kannada">Kannada</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Q15 -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q15. எழுத்தறிவு நிலை / Literacy Status</label>
+            <select id="q15" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white">
+              <option value="">-- தேர்ந்தெடு / Select --</option>
+              <option value="Literate">1 - எழுத்தறிவு பெற்றவர் (Literate)</option>
+              <option value="Illiterate">2 - எழுத்தறிவற்றவர் (Illiterate)</option>
+            </select>
+          </div>
+
+          <!-- Q16 -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q16. கல்வி நிறுவனம் / Status of Attendance</label>
+            <select id="q16" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white">
+              <option value="">-- தேர்ந்தெடு / Select --</option>
+              <option value="Attending School">1 - பள்ளியில் பயில்கிறார் (Attending School)</option>
+              <option value="Attending College">2 - கல்லூரி / பல்கலைக்கழகம் (Attending College)</option>
+              <option value="Attending Vocational">3 - தொழிற்கல்வி (Vocational / Technical)</option>
+              <option value="Attending Special">4 - சிறப்புப் பள்ளி (Special Institution)</option>
+              <option value="Attending Literacy Centre">5 - எழுத்தறிவு மையம் (Literacy Centre)</option>
+              <option value="Attended Before">6 - முன்பு பயின்றவர் (Attended Before)</option>
+              <option value="Never Attended">7 - பயின்றதில்லை (Never Attended)</option>
+            </select>
+          </div>
+
+          <!-- Q17 -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q17. அதிகபட்ச தேர்ச்சி கல்வி / Highest Level Attained</label>
+            <select id="q17" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white">
+              <option value="">-- தேர்ந்தெடு / Select --</option>
+              <option value="Below Primary">01 - தொடக்க நிலைக்குக் கீழ் (Below Primary)</option>
+              <option value="Primary">02 - தொடக்க நிலை / வகுப்பு 5 (Primary)</option>
+              <option value="Middle">03 - நடுநிலை / வகுப்பு 8 (Middle)</option>
+              <option value="Class 9">04 - வகுப்பு 9 (Class 9)</option>
+              <option value="Class 10">05 - வகுப்பு 10 / மெட்ரிக் (Class 10)</option>
+              <option value="Class 11">06 - வகுப்பு 11 தேர்ச்சி (Class 11 passed)</option>
+              <option value="Class 12">07 - வகுப்பு 12 / மேல்நிலை (Class 12)</option>
+              <option value="Diploma">08 - பட்டயப் படிப்பு (Diploma / ITI)</option>
+              <option value="Graduate">09 - இளங்கலைப் பட்டம் (Graduate)</option>
+              <option value="Graduate + B.Ed">10 - இளங்கலை + B.Ed / தொழில்முறை (Graduate + B.Ed)</option>
+              <option value="Post Graduate">11 - முதுகலை &amp; மேல் (Post Graduate &amp; Above)</option>
+              <option value="Illiterate">00 - பொருந்தாது (Illiterate)</option>
+            </select>
+          </div>
+
+          <!-- Q18 -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q18. கடந்த ஆண்டில் பணி நிலை / Worked Any Time Last Year</label>
+            <select id="q18" onchange="applyAppRules()" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white">
+              <option value="">-- தேர்ந்தெடு / Select --</option>
+              <option value="Main Worker">1 - முதன்மைப் பணியாளர் (Main Worker: 6+ months)</option>
+              <option value="Marginal Worker">2 - பகுதிநேரப் பணியாளர் (Marginal: 3–6 months)</option>
+              <option value="Semi-Marginal Worker">3 - குறைந்த காலப் பணியாளர் (Semi-Marginal: &lt;3 months)</option>
+              <option value="Non-Worker">4 - பணிபுரியாதவர் (Non-Worker)</option>
+            </select>
+          </div>
+
+          <!-- Q19 -->
+          <div id="wrapQ19">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q19. பணியாளர் வகை / Category of Economic Activity</label>
+            <select id="q19" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white">
+              <option value="N/A">பொருந்தாது (N/A)</option>
+              <option value="Cultivator">1 - விவசாயி (Cultivator - CL)</option>
+              <option value="Agricultural Labourer">2 - விவசாயத் தொழிலாளி (Agricultural Labourer - AL)</option>
+              <option value="Household Industry">3 - குடிசைத் தொழில் (Household Industry - HHI)</option>
+              <option value="Other Worker">4 - பிற பணியாளர் (Other Worker - OW)</option>
+            </select>
+          </div>
+
+          <!-- Q20 -->
+          <div id="wrapQ20">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q20. தொழில் (Occupation) — Exact Nature of Work</label>
+            <select id="q20" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white">
+              <option value="N/A">பொருந்தாது (N/A)</option>
+              <option value="Primary School Teacher">Primary School Teacher (ஆசிரியர்)</option>
+              <option value="Sales Helper">Sales Helper - Grocery Shop (கடை உதவியாளர்)</option>
+              <option value="Online Tutor">Online Tutor (ஆன்லைன் ஆசிரியர்)</option>
+              <option value="Accountant">Accountant (கணக்காளர்)</option>
+              <option value="Clerk">Clerk / Office Assistant</option>
+              <option value="Farmer">Farmer / Cultivator</option>
+              <option value="Driver">Driver</option>
+              <option value="Tailor">Tailor</option>
+              <option value="Other">Other Occupation</option>
+            </select>
+          </div>
+
+          <!-- Q21 -->
+          <div id="wrapQ21">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q21. துறை (Industry) — Nature of Establishment</label>
+            <select id="q21" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white">
+              <option value="N/A">பொருந்தாது (N/A)</option>
+              <option value="Education Services">Education Services (கல்வித் துறை / பள்ளி)</option>
+              <option value="Retail Grocery Trade">Retail Grocery Trade (மளிகை சில்லறை வணிகம்)</option>
+              <option value="Health Services">Health Services (மருத்துவமனை / சுகாதாரம்)</option>
+              <option value="Agriculture">Agriculture &amp; Allied Activities</option>
+              <option value="Manufacturing">Manufacturing / Factory</option>
+              <option value="Construction">Construction</option>
+              <option value="Public Administration">Public Administration / Govt Office</option>
+              <option value="IT Services">IT &amp; Software Services</option>
+              <option value="Transport">Transport &amp; Storage</option>
+              <option value="Other Services">Other Services</option>
+            </select>
+          </div>
+
+          <!-- Q22 -->
+          <div id="wrapQ22">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q22. தொழிலாளர் நிலை / Class of Worker</label>
+            <select id="q22" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white">
+              <option value="N/A">பொருந்தாது (N/A)</option>
+              <option value="Employer">1 - முதலாளி (Employer)</option>
+              <option value="Employee">2 - சம்பளப் பணியாளர் (Employee)</option>
+              <option value="Single Worker">3 - சுயதொழில் / தனிப் பணியாளர் (Single Worker)</option>
+              <option value="Family Worker">4 - குடும்பப் பணியாளர் - சம்பளமின்றி (Family Worker)</option>
+            </select>
+          </div>
+
+          <!-- Q23 -->
+          <div id="wrapQ23">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q23. பொருளாதாரமற்ற நிலை / Non-Economic Activity</label>
+            <select id="q23" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white">
+              <option value="N/A">பொருந்தாது (N/A - Main Worker)</option>
+              <option value="Student">1 - மாணவர் (Student)</option>
+              <option value="Household Duties">2 - வீட்டுப் பணிகள் (Household Duties)</option>
+              <option value="Dependent">3 - சார்ந்திருப்பவர் (Dependent)</option>
+              <option value="Pensioner">4 - ஓய்வூதியதாரர் (Pensioner / Retired)</option>
+              <option value="Rentier">5 - வாடகை வருமானம் (Rentier)</option>
+              <option value="Beggar">6 - யாசகர் (Beggar / Vagrant)</option>
+              <option value="Other">7 - பிற (Other)</option>
+            </select>
+          </div>
+
+          <!-- Q24 -->
+          <div id="wrapQ24">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q24. பணி தேடல் / Seeking or Available for Work</label>
+            <select id="q24" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white">
+              <option value="N/A">பொருந்தாது (N/A)</option>
+              <option value="No">0 - இல்லை (No)</option>
+              <option value="Full-time">1 - ஆம், முழுநேரம் (Yes - Full-time)</option>
+              <option value="Part-time">2 - ஆம், பகுதிநேரம் (Yes - Part-time)</option>
+            </select>
+          </div>
+
+          <!-- Q25 (a, b, c) -->
+          <div id="wrapQ25" class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3 rounded-lg border border-slate-200">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Q25(a). தூரம் (கி.மீ) / Distance (km)</label>
+              <input type="number" id="q25a" min="0" max="500" placeholder="0" class="w-full rounded-lg border border-slate-300 p-2 text-sm bg-white">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Q25(b). நேரம் (நிமிடம்) / Time (min)</label>
+              <input type="number" id="q25b" min="0" max="300" placeholder="0" class="w-full rounded-lg border border-slate-300 p-2 text-sm bg-white">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Q25(c). பயண முறை / Mode of Travel</label>
+              <select id="q25c" class="w-full rounded-lg border border-slate-300 p-2 text-sm bg-white">
+                <option value="N/A">பொருந்தாது (N/A)</option>
+                <option value="No Travel">0 - பயணமில்லை (No Travel / WFH)</option>
+                <option value="On Foot">1 - நடைப்பயணம் (On Foot)</option>
+                <option value="Bicycle">2 - மிதிவண்டி (Bicycle)</option>
+                <option value="Two-wheeler">3 - இருசக்கர வாகனம் (Two-wheeler)</option>
+                <option value="Car/Jeep">4 - கார் / ஜீப் (Car / Jeep / Van)</option>
+                <option value="Auto-rickshaw">5 - ஆட்டோ (Auto-rickshaw)</option>
+                <option value="Bus">6 - பேருந்து (Bus)</option>
+                <option value="Train/Metro">7 - ரயில் / மெட்ரோ (Train / Metro)</option>
+                <option value="Water Transport">8 - நீர்வழிப் பயணம் (Water Transport)</option>
+              </select>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ==================== PART 3: Q26 - Q40 ==================== -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-800 text-white px-4 py-2.5 flex justify-between items-center">
+          <h3 class="text-sm font-bold">
+            <span class="only-ta">பகுதி 3: இடப்பெயர்வு, இனவிருத்தி, வங்கி &amp; அடையாளம் (Q26 – Q40)</span>
+            <span class="only-en">Part 3: Migration, Fertility, Banking &amp; Identity (Q26 – Q40)</span>
+          </h3>
+          <span class="text-xs text-slate-300">Q26–Q40</span>
+        </div>
+        <div class="p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+          <!-- Q26 -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q26. பிறப்பிடம் / Place of Birth</label>
+            <select id="q26" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white">
+              <option value="">-- தேர்ந்தெடு / Select --</option>
+              <option value="Ponneri">பொன்னேரி (Ponneri, TN)</option>
+              <option value="Thiruvallur">திருவள்ளூர் (Thiruvallur, TN)</option>
+              <option value="Chennai">சென்னை (Chennai, TN)</option>
+              <option value="Coimbatore">கோயம்புத்தூர் (Coimbatore, TN)</option>
+              <option value="Bhopal">போபால் (Bhopal, MP)</option>
+              <option value="Jaipur">ஜெய்ப்பூர் (Jaipur, RJ)</option>
+              <option value="Other India">இந்தியாவின் பிற பகுதி (Other India)</option>
+              <option value="Outside India">வெளிநாடு (Outside India)</option>
+            </select>
+          </div>
+
+          <!-- Q27 -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q27. கடைசி வசிப்பிடம் / Place of Last Residence</label>
+            <select id="q27" onchange="applyAppRules()" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white">
+              <option value="">-- தேர்ந்தெடு / Select --</option>
+              <option value="Same Place">இடப்பெயர்வு இல்லை (Same as Place of Enumeration)</option>
+              <option value="Thiruvallur">திருவள்ளூர் (Thiruvallur, TN)</option>
+              <option value="Chennai">சென்னை (Chennai, TN)</option>
+              <option value="Coimbatore">கோயம்புத்தூர் (Coimbatore, TN)</option>
+              <option value="Kota">கோட்டா (Kota, RJ)</option>
+              <option value="Patna">பாட்னா (Patna, BR)</option>
+              <option value="Other India">பிற பகுதி (Other India)</option>
+              <option value="Outside India">வெளிநாடு (Outside India)</option>
+            </select>
+          </div>
+
+          <!-- Q28 -->
+          <div id="wrapQ28">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q28. இடப்பெயர்வு காரணம் / Reason for Migration</label>
+            <select id="q28" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white">
+              <option value="N/A">பொருந்தாது (N/A)</option>
+              <option value="Work">1 - வேலை / தொழில் (Work / Employment)</option>
+              <option value="Business">2 - வணிகம் (Business)</option>
+              <option value="Education">3 - கல்வி (Education)</option>
+              <option value="Marriage">4 - திருமணம் (Marriage)</option>
+              <option value="Moved after Birth">5 - பிறப்பிற்குப் பின் (Moved after Birth)</option>
+              <option value="Moved with Household">6 - குடும்பத்துடன் (Moved with Household)</option>
+              <option value="Natural Calamity">7 - இயற்கைப் பேரிடர் (Natural Calamity)</option>
+              <option value="Other">8 - பிற காரணங்கள் (Other)</option>
+            </select>
+          </div>
+
+          <!-- Q29 -->
+          <div id="wrapQ29">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q29. தங்கிய காலம் (முழு ஆண்டுகள்) / Duration of Residence</label>
+            <select id="q29" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white">
+              <option value="N/A">பொருந்தாது (N/A)</option>
+              <option value="00">00 ஆண்டுகள் (1 ஆண்டிற்குக் குறைவு / &lt;1 yr)</option>
+              <option value="01">01 ஆண்டு</option>
+              <option value="05">05 ஆண்டுகள்</option>
+              <option value="10">10 ஆண்டுகள்</option>
+              <option value="20">20 ஆண்டுகள்</option>
+              <option value="31">31 ஆண்டுகள்</option>
+            </select>
+          </div>
+
+          <!-- Q30 -->
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q30. நிரந்தர முகவரி / Permanent Address</label>
+            <select id="q30" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white">
+              <option value="">-- தேர்ந்தெடு / Select --</option>
+              <option value="Ponneri">பொன்னேரி, தமிழ்நாடு (Ponneri, TN)</option>
+              <option value="Chennai">சென்னை, தமிழ்நாடு (Chennai, TN)</option>
+              <option value="Thiruvallur">திருவள்ளூர், தமிழ்நாடு (Thiruvallur, TN)</option>
+              <option value="Coimbatore">கோயம்புத்தூர், தமிழ்நாடு (Coimbatore, TN)</option>
+              <option value="Patna">பாட்னா, பீகார் (Patna, BR)</option>
+              <option value="Other">பிற முகவரி (Other)</option>
+            </select>
+          </div>
+
+          <!-- Q31 - Q33 Fertility -->
+          <div id="wrapFertility" class="sm:col-span-2 bg-pink-50/60 p-3 rounded-lg border border-pink-200">
+            <p class="text-xs font-extrabold text-pink-900 mb-2">
+              <span class="only-ta">Q31 – Q33. இனவிருத்தி விவரங்கள் (திருமணமான பெண்களுக்கு மட்டும்)</span>
+              <span class="only-en">Q31 – Q33. Fertility Particulars (Ever-Married Females Only)</span>
+            </p>
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Q31. உயிருடன் (Surviving)</label>
+                <input type="number" id="q31" min="0" max="20" class="w-full rounded-lg border border-slate-300 p-2 text-sm bg-white">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Q32. பிறந்தவை (Ever Born)</label>
+                <input type="number" id="q32" min="0" max="20" class="w-full rounded-lg border border-slate-300 p-2 text-sm bg-white">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Q33. கடந்த 1 ஆண்டு (Last 1 Yr)</label>
+                <input type="number" id="q33" min="0" max="5" class="w-full rounded-lg border border-slate-300 p-2 text-sm bg-white">
+              </div>
+            </div>
+          </div>
+
+          <!-- Q34 -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q34. கோவிட்-19 தடுப்பூசி இடம் / COVID-19 Vaccination Place</label>
+            <select id="q34" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white">
+              <option value="">-- தேர்ந்தெடு / Select --</option>
+              <option value="Ponneri">பொன்னேரி, தமிழ்நாடு (Ponneri, TN)</option>
+              <option value="Chennai">சென்னை, தமிழ்நாடு (Chennai, TN)</option>
+              <option value="Thiruvallur">திருவள்ளூர், தமிழ்நாடு (Thiruvallur, TN)</option>
+              <option value="United Arab Emirates">ஐக்கிய அரபு அமீரகம் (UAE - Foreign)</option>
+              <option value="No Vaccination">தடுப்பூசி போடவில்லை (No Vaccination)</option>
+            </select>
+          </div>
+
+          <!-- Q35 -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q35. வங்கி / அஞ்சலகச் சேமிப்புக் கணக்குகள் / Bank &amp; PO Accounts</label>
+            <select id="q35" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white">
+              <option value="">-- தேர்ந்தெடு / Select --</option>
+              <option value="0">0 - கணக்கு இல்லை (None)</option>
+              <option value="1">1 - ஒரு கணக்கு (1 Account)</option>
+              <option value="2">2 - இரண்டு கணக்குகள் (2 Accounts: Bank + PO)</option>
+              <option value="3">3 - மூன்று கணக்குகள் (3 Accounts)</option>
+              <option value="4+">4+ கணக்குகள் (4 or more)</option>
+            </select>
+          </div>
+
+          <!-- Q36 -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q36. கைபேசி எண் / Mobile Number</label>
+            <select id="q36" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white">
+              <option value="">-- தேர்ந்தெடு / Select --</option>
+              <option value="Yes">1 - உள்ளது / பதிவு செய்யப்பட்டது (Yes - Recorded)</option>
+              <option value="No">2 - கைபேசி எண் இல்லை (No mobile number)</option>
+            </select>
+          </div>
+
+          <!-- Q37 -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q37. ஆதார் எண் / Aadhaar Availability</label>
+            <select id="q37" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white">
+              <option value="">-- தேர்ந்தெடு / Select --</option>
+              <option value="Yes">1 - ஆம் / பதிவு செய்யப்பட்டது (Yes - Recorded)</option>
+              <option value="No">2 - இல்லை (No)</option>
+            </select>
+          </div>
+
+          <!-- Q38 (Auto-hidden for Age < 18) -->
+          <div id="wrapQ38">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q38. வாக்காளர் அட்டை / Voter ID (18+ மட்டும்)</label>
+            <select id="q38" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white">
+              <option value="">-- தேர்ந்தெடு / Select --</option>
+              <option value="Yes">1 - ஆம் / பதிவு செய்யப்பட்டது (Yes - Recorded)</option>
+              <option value="No">2 - இல்லை (No)</option>
+            </select>
+          </div>
+          <div id="q38HiddenNote" class="hidden rounded-lg bg-violet-50 border border-violet-300 p-2.5 text-xs text-violet-950 font-semibold flex items-center">
+            <span class="only-ta">🔒 PE App விதி: வயது 18-க்குக் குறைவு என்பதால் Q38 (வாக்காளர் அட்டை) செயலியில் தானாக மறைக்கப்பட்டுள்ளது.</span>
+            <span class="only-en">🔒 PE App Rule: Age is below 18, so Q38 (Voter ID) is automatically hidden in the app.</span>
+          </div>
+
+          <!-- Q39 -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q39. இந்திய பாஸ்போர்ட் / Indian Passport</label>
+            <select id="q39" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white">
+              <option value="">-- தேர்ந்தெடு / Select --</option>
+              <option value="Yes">1 - ஆம் / பதிவு செய்யப்பட்டது (Yes - Recorded)</option>
+              <option value="No">2 - இல்லை (No)</option>
+            </select>
+          </div>
+
+          <!-- Q40 -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Q40. ஓட்டுநர் உரிமம் / Driving Licence</label>
+            <select id="q40" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white">
+              <option value="">-- தேர்ந்தெடு / Select --</option>
+              <option value="Yes">1 - ஆம் / செல்லுபடியாகும் உரிமம் உள்ளது (Yes)</option>
+              <option value="No">2 - இல்லை (No)</option>
+            </select>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="flex flex-col sm:flex-row gap-2 pt-1">
+        <button type="submit" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 px-6 rounded-xl shadow transition">
+          <span class="only-ta">✓ இந்த உறுப்பினரின் அனைத்து 40 கேள்விகளையும் சரிபார்</span>
+          <span class="only-en">✓ Validate All 40 Questions for This Member</span>
+        </button>
+        <button type="button" onclick="runE2EVerify()" class="flex-1 bg-indigo-700 hover:bg-indigo-800 text-white font-bold py-3.5 px-6 rounded-xl shadow transition">
+          <span class="only-ta">🏁 முழு குடும்ப E2E சரிபார்ப்பு &amp; சமர்ப்பிப்பு</span>
+          <span class="only-en">🏁 Run Full Household E2E Verification</span>
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    // E2E Household Header Answer Key (Step 1)
+    const HH_ANS = {
+      hh_bldg: { val: 'CN 18', ta: 'பத்தியில் உள்ள கட்டிட எண்: CN 18', en: 'Building number from the story: CN 18' },
+      hh_house: { val: '0024', ta: 'பத்தியில் உள்ள சென்சஸ் வீட்டு எண்: 0024', en: 'Census house number from the story: 0024' },
+      hh_use: { val: 'Residence', ta: 'குடியிருப்பிற்காக மட்டுமே பயன்படுத்தப்படும் வீடு = Residence', en: 'Used purely for living = Residence' },
+      hh_type: { val: 'Normal Household', ta: 'பொது சமையலறையுடன் வசிக்கும் குடும்பம் = Normal Household', en: 'Family sharing a common kitchen = Normal Household' },
+      hh_count: { val: '4', ta: 'சுப்ரமணியன், லட்சுமி, பிரியா, அருண் = 4 உறுப்பினர்கள்', en: 'Subramanian, Lakshmi, Priya, Arun = 4 members' }
+    };
+
+    // Case-study teaching hints shown ONLY when user enters a wrong answer
+    const FIELD_HINTS = {
+      q11: { ta: 'பிரியா கணக்கெடுப்புக் காலம் முழுவதும் இங்கு உள்ளதால் Visitor/Actual Stay; மற்றவர்கள் Usual Present.', en: 'Priya is staying here throughout PE (Visitor/Actual Stay); others are Usual Present.' },
+      q12: { ta: 'Actual Stay விதி: பிரியா தற்போது பெற்றோர் வீட்டில் தங்கியிருக்கிறார்.', en: 'Actual Stay Rule: Priya is staying at her parents’ house during PE.' },
+      q16: { ta: 'அருண் பள்ளியில் (வகுப்பு 12), பிரியா கல்லூரியில் பயில்கிறார்.', en: 'Arun is Attending School (Class 12); Priya is Attending College.' },
+      q17: { ta: 'ஏற்கெனவே தேர்ச்சி பெற்ற வகுப்பு மட்டுமே பதிவாகும் (அருண்: வகுப்பு 11).', en: 'Record only the highest level already passed (Arun: Class 11).' },
+      q18: { ta: 'ஆண்டு முழுவதும் = Main Worker; 2 மாதங்கள் (<3) = Semi-Marginal Worker; பணி இல்லை = Non-Worker.', en: 'Year-round = Main Worker; 2 months (<3 mo) = Semi-Marginal Worker; none = Non-Worker.' },
+      q19: { ta: 'பள்ளி, மளிகைக் கடை, ஆன்லைன் வகுப்பு ஆகியவை Other Worker (OW) பிரிவில் வரும்.', en: 'School, grocery shop, and online tutoring fall under Other Worker (OW).' },
+      q22: { ta: 'சம்பளம் = Employee; குடும்பக் கடையில் சம்பளமின்றி உதவி = Family Worker; சுய ஆன்லைன் = Single Worker.', en: 'Salaried = Employee; unpaid in family shop = Family Worker; self-employed tutor = Single Worker.' },
+      q23: { ta: 'Main Worker-க்கு N/A; லட்சுமி = Household Duties; பிரியா & அருண் = Student.', en: 'N/A for Main Worker; Lakshmi = Household Duties; Priya & Arun = Student.' },
+      q24: { ta: 'பிரியா தினமும் 3 கூடுதல் மணிநேரம் பணிக்குத் தயார் = Part-time.', en: 'Priya is available for 3 extra hours/day = Part-time.' },
+      q25c: { ta: 'வீட்டிலிருந்தே பணி / பக்கத்துக் கடையில் பயணமில்லை = No Travel (0 km, 0 min).', en: 'Work from home / shop next door = No Travel (0 km, 0 min).' },
+      q27: { ta: 'உடனடியாக முன் வசித்த இடம் (பிரியா: Chennai; லட்சுமி: Thiruvallur).', en: 'Place lived immediately before moving here (Priya: Chennai; Lakshmi: Thiruvallur).' },
+      q28: { ta: 'இடப்பெயர்வின் முதல் காரணமே பதிவாகும் (பிரியா: Education; லட்சுமி: Marriage).', en: 'Record the original reason for moving (Priya: Education; Lakshmi: Marriage).' },
+      q29: { ta: 'முழுமையான ஆண்டுகள் மட்டுமே: 8 மாதங்கள் = 00 completed years.', en: 'Completed years only: 8 months = 00 completed years.' },
+      q31: { ta: 'லட்சுமிக்கு தற்போது உயிருடன் உள்ள குழந்தைகள் = 2 (பிரியா, அருண்).', en: 'Lakshmi has 2 surviving children (Priya and Arun).' },
+      q32: { ta: 'லட்சுமிக்கு இதுவரை உயிருடன் பிறந்த குழந்தைகள் = 2.', en: 'Lakshmi has 2 children ever born alive.' },
+      q33: { ta: 'கடந்த ஓராண்டில் உயிருடன் பிறந்த குழந்தை இல்லை = 0.', en: 'No live birth during the last 1 year = 0.' },
+      q35: { ta: 'வங்கி + அஞ்சலகம் = 2 கணக்குகள் (சுப்ரமணியன்); அருண் = 0.', en: 'Bank + Post Office = 2 accounts (Subramanian); Arun = 0.' },
+      q36: { ta: 'அருணிடம் கைபேசி எண் இல்லை = No.', en: 'Arun has no personal mobile phone = No.' },
+      q38: { ta: '18 வயதிற்கு மேற்பட்டோருக்கு மட்டுமே வாக்காளர் அட்டை (அருணுக்கு தானாக மறைக்கப்படும்).', en: 'Voter ID applies only to age 18+ (auto-hidden for Arun).' },
+      q40: { ta: '17 வயதுடைய அருணிடம் செல்லுபடியாகும் ஓட்டுநர் உரிமம் (16+) உள்ளது = Yes.', en: '17-year-old Arun holds a valid gearless driving licence = Yes.' }
+    };
+
+    // Complete Q1-Q40 Answer Key with NATURAL NARRATIVE PARAGRAPHS (no answer labels pushed!)
+    const MEMBERS = [
+      {
+        id: 'm1',
+        tabTa: '1. சுப்ரமணியன்',
+        tabEn: '1. Subramanian',
+        nameTa: 'உறுப்பினர் 1: சுப்ரமணியன்',
+        nameEn: 'Member 1: Subramanian',
+        badgeTa: 'நேர்காணல் பத்தி 1',
+        badgeEn: 'Interview Note 1',
+        ta: '58 வயதாகும் சுப்ரமணியனைக் குடும்பத்தினர் அனைவரும் குடும்பத் தலைவராகக் கருதுகின்றனர். பொன்னேரியிலேயே பிறந்து வளர்ந்த அவர் வேறு எந்த ஊருக்கும் குடிபெயர்ந்ததில்லை; தனது 27-ஆவது வயதில் திருமணம் செய்துகொண்டார். தமிழ் தாய்மொழியாகக் கொண்ட இவருக்கு ஆங்கிலமும் நன்றாகப் படிக்கவும் எழுதவும் தெரியும். இளங்கலைப் பட்டமும் B.Ed. படிப்பும் முடித்துவிட்டு, தற்போது அரசு ஆரம்பப் பள்ளியில் ஆண்டு முழுவதும் மாதச் சம்பளத்திற்கு ஆசிரியராகப் பணிபுரிந்து வருகிறார். வீட்டிலிருந்து 4 கி.மீ தொலைவில் உள்ள பள்ளிக்குத் தினமும் இருசக்கர வாகனத்தில் 15 நிமிடங்களில் சென்று வருவார். பொன்னேரியில் கோவிட்-19 தடுப்பூசி போட்டுக்கொண்ட இவருக்கு ஒரு வங்கிச் சேமிப்புக் கணக்கும், ஒரு அஞ்சலகச் சேமிப்புக் கணக்கும் உள்ளன. கைபேசி, ஆதார் அட்டை, வாக்காளர் அடையாள அட்டை மற்றும் ஓட்டுநர் உரிமம் ஆகியவற்றை வைத்துள்ளார்; ஆனால் இதுவரை இந்திய பாஸ்போர்ட் எடுத்ததில்லை.',
+        en: 'Subramanian, aged 58, is recognized by everyone in the house as the head of the family. Born and raised right here in Ponneri, he has never lived anywhere else and got married when he was 27. His mother tongue is Tamil, and he can read and write English well too. Having completed his Graduation along with a B.Ed., he teaches throughout the year for a monthly salary at a government primary school located 4 km away, riding his two-wheeler for 15 minutes each way. He took his COVID-19 vaccine in Ponneri, holds one savings account at a bank and another at the post office, and uses a mobile phone. He possesses an Aadhaar card, Voter ID, and a driving licence, though he has never applied for an Indian passport.',
+        ans: {
+          q1: 'Subramanian', q2: 'Head', q3: 'Male', q4: '58', q5: 'Currently Married', q6: '27',
+          q7: 'Hindu', q8: 'No', q9: 'No', q10: 'N/A', q11: 'Usual Present', q12: 'Usual', q13: 'Tamil',
+          q14a: 'Tamil', q14b: 'English', q14c: 'None', q15: 'Literate', q16: 'Attended Before', q17: 'Graduate + B.Ed',
+          q18: 'Main Worker', q19: 'Other Worker', q20: 'Primary School Teacher', q21: 'Education Services', q22: 'Employee',
+          q23: 'N/A', q24: 'N/A', q25a: '4', q25b: '15', q25c: 'Two-wheeler',
+          q26: 'Ponneri', q27: 'Same Place', q28: 'N/A', q29: 'N/A', q30: 'Ponneri',
+          q34: 'Ponneri', q35: '2', q36: 'Yes', q37: 'Yes', q38: 'Yes', q39: 'No', q40: 'Yes'
+        }
+      },
+      {
+        id: 'm2',
+        tabTa: '2. லட்சுமி',
+        tabEn: '2. Lakshmi',
+        nameTa: 'உறுப்பினர் 2: லட்சுமி',
+        nameEn: 'Member 2: Lakshmi',
+        badgeTa: 'நேர்காணல் பத்தி 2',
+        badgeEn: 'Interview Note 2',
+        ta: 'சுப்ரமணியனின் மனைவியான லட்சுமிக்கு 52 வயதாகிறது. திருவள்ளூரில் பிறந்து வளர்ந்த அவர், தனது 21-ஆவது வயதில் திருமணமானதால் 31 ஆண்டுகளுக்கு முன் பொன்னேரிக்குக் குடிவந்து இங்கேயே நிரந்தரமாக வசிக்கிறார். 10-ஆம் வகுப்பு வரை படித்துள்ள இவருக்குத் தமிழ் மட்டுமே படிக்கவும் எழுதவும் தெரியும். பெரும்பாலும் வீட்டுப் பணிகளைக் கவனித்து வரும் இவர், கடந்த ஆண்டில் மட்டும் வீட்டிற்கு அருகிலேயே உள்ள தங்கள் குடும்ப மளிகைக் கடையில் இரண்டு மாதங்கள் சம்பளம் எதுவும் வாங்காமல் விற்பனைக்கு உதவினார் (பயணத் தூரமோ நேரமோ இல்லை); வேறு வேலை எதுவும் தேடவில்லை. இவருக்குப் பிரியா, அருண் என இரண்டு குழந்தைகள் பிறந்து இருவரும் நலமுடன் உள்ளனர்; கடந்த ஓராண்டில் வேறு குழந்தை பிறக்கவில்லை. பொன்னேரியில் தடுப்பூசி போட்டுக்கொண்ட இவரிடம் ஒரு வங்கிச் சேமிப்புக் கணக்கு, கைபேசி, ஆதார் மற்றும் வாக்காளர் அட்டை உள்ளன; பாஸ்போர்ட்டோ ஓட்டுநர் உரிமமோ இல்லை.',
+        en: 'Subramanian’s wife, Lakshmi, is 52 years old. Born in Thiruvallur, she moved to Ponneri 31 years ago after getting married at age 21 and has lived here permanently ever since. She studied up to Class 10 and reads and writes only Tamil. She mostly looks after the household, though last year she helped with sales at their family’s grocery shop next door for two months without taking any wages (no travel distance or time), and she is not looking for other work. She has given birth to two children—Priya and Arun—both of whom are alive and well, with no births in the past year. Vaccinated in Ponneri, she has one bank savings account, a mobile phone, an Aadhaar card, and a Voter ID, but no passport or driving licence.',
+        ans: {
+          q1: 'Lakshmi', q2: 'Spouse', q3: 'Female', q4: '52', q5: 'Currently Married', q6: '21',
+          q7: 'Hindu', q8: 'No', q9: 'No', q10: 'N/A', q11: 'Usual Present', q12: 'Usual', q13: 'Tamil',
+          q14a: 'Tamil', q14b: 'None', q14c: 'None', q15: 'Literate', q16: 'Attended Before', q17: 'Class 10',
+          q18: 'Semi-Marginal Worker', q19: 'Other Worker', q20: 'Sales Helper', q21: 'Retail Grocery Trade', q22: 'Family Worker',
+          q23: 'Household Duties', q24: 'No', q25a: '0', q25b: '0', q25c: 'No Travel',
+          q26: 'Thiruvallur', q27: 'Thiruvallur', q28: 'Marriage', q29: '31', q30: 'Ponneri',
+          q31: '2', q32: '2', q33: '0',
+          q34: 'Ponneri', q35: '1', q36: 'Yes', q37: 'Yes', q38: 'Yes', q39: 'No', q40: 'No'
+        }
+      },
+      {
+        id: 'm3',
+        tabTa: '3. பிரியா',
+        tabEn: '3. Priya',
+        nameTa: 'உறுப்பினர் 3: பிரியா',
+        nameEn: 'Member 3: Priya',
+        badgeTa: 'நேர்காணல் பத்தி 3',
+        badgeEn: 'Interview Note 3',
+        ta: 'அவர்களின் 24 வயது மகள் பிரியாவுக்கு இன்னும் திருமணம் ஆகவில்லை. பொன்னேரியில் பிறந்த இவர், இளங்கலைப் பட்டம் முடித்த பின் சென்னையில் வசித்து வந்தார்; எட்டு மாதங்களுக்கு முன்புதான் மேற்படிப்பிற்காகக் கல்லூரியில் சேர்ந்து தற்போது கல்லூரி மாணவியாகப் படித்து வருகிறார். படிப்பிற்கு இடையே கடந்த ஆண்டில் இரண்டு மாதங்கள் வீட்டிலிருந்தபடியே சுயமாக ஆன்லைன் வகுப்புகள் எடுத்து வருமானம் ஈட்டினார் (எந்தப் பயணமும் இல்லை). இப்போதும் தினமும் மூன்று மணிநேரம் கூடுதலாகப் பணிபுரியத் தயாராக உள்ளதாகக் கூறுகிறார். கணக்கெடுப்புக் காலம் முழுவதும் பெற்றோர் வீட்டிலேயே தங்கியிருப்பதால் இவரை இங்கேயே பதிவு செய்கிறீர்கள்; இவரது நிரந்தர முகவரியும் பொன்னேரிதான். தமிழ் மற்றும் ஆங்கிலம் அறிந்த இவர் சென்னையில் தடுப்பூசி போட்டுக்கொண்டார். இவரிடம் ஒரு வங்கிக் கணக்கு, கைபேசி, ஆதார், வாக்காளர் அட்டை மற்றும் இந்திய பாஸ்போர்ட் உள்ளன; ஆனால் ஓட்டுநர் உரிமம் இல்லை.',
+        en: 'Their 24-year-old daughter, Priya, is unmarried. Born in Ponneri, she completed her graduation and was living in Chennai before moving 8 months ago for higher studies, and she is currently attending college. Alongside her studies, she earned on her own last year by taking online tuition classes from home for two months (no commute), and she says she is available to work 3 additional hours a day if needed. Since she is staying here at her parents’ house for the entire enumeration period, you are recording her here; Ponneri remains her permanent address. She knows Tamil and English, took her COVID-19 vaccine in Chennai, and has one bank account, a mobile phone, Aadhaar, Voter ID, and an Indian passport, though she does not hold a driving licence.',
+        ans: {
+          q1: 'Priya', q2: 'Daughter', q3: 'Female', q4: '24', q5: 'Never Married',
+          q7: 'Hindu', q8: 'No', q9: 'No', q10: 'N/A', q11: 'Visitor', q12: 'Actual Stay', q13: 'Tamil',
+          q14a: 'Tamil', q14b: 'English', q14c: 'None', q15: 'Literate', q16: 'Attending College', q17: 'Graduate',
+          q18: 'Semi-Marginal Worker', q19: 'Other Worker', q20: 'Online Tutor', q21: 'Education Services', q22: 'Single Worker',
+          q23: 'Student', q24: 'Part-time', q25a: '0', q25b: '0', q25c: 'No Travel',
+          q26: 'Ponneri', q27: 'Chennai', q28: 'Education', q29: '00', q30: 'Ponneri',
+          q34: 'Chennai', q35: '1', q36: 'Yes', q37: 'Yes', q38: 'Yes', q39: 'Yes', q40: 'No'
+        }
+      },
+      {
+        id: 'm4',
+        tabTa: '4. அருண்',
+        tabEn: '4. Arun',
+        nameTa: 'உறுப்பினர் 4: அருண்',
+        nameEn: 'Member 4: Arun',
+        badgeTa: 'நேர்காணல் பத்தி 4',
+        badgeEn: 'Interview Note 4',
+        ta: 'இவர்களின் இளைய மகனான 17 வயது அருண் திருமணமாகாதவர். பொன்னேரியிலேயே பிறந்து இதுவரை வேறு எங்கும் வசிக்காமல் பெற்றோருடன் வசித்து வருகிறார். தமிழ் மற்றும் ஆங்கிலம் நன்றாகப் படிக்கவும் எழுதவும் தெரிந்த இவர், கடந்த ஆண்டு 11-ஆம் வகுப்பு தேர்ச்சி பெற்று தற்போது உள்ளூர் பள்ளியில் 12-ஆம் வகுப்பு படித்து வருகிறார். இவர் எந்த வேலையும் செய்யவில்லை, வேலை தேடவும் இல்லை. பொன்னேரியில் தடுப்பூசி போட்டுக்கொண்ட இவருக்கு வங்கிக் கணக்கு, சொந்தக் கைபேசி அல்லது பாஸ்போர்ட் எதுவும் இல்லை. வாக்காளர் அட்டைக்கான வயது இன்னும் ஆகவில்லை என்றாலும், ஆதார் அட்டையும் கியர் இல்லாத இருசக்கர வாகனத்திற்கான செல்லுபடியாகும் ஓட்டுநர் உரிமமும் வைத்துள்ளார்.',
+        en: 'Their youngest child, 17-year-old Arun, is unmarried. Born in Ponneri, he has lived here with his parents all his life. Able to read and write Tamil and English, he passed Class 11 last year and is currently studying in Class 12 at a local school. He did not do any economic work during the last year and is not looking for a job. Vaccinated in Ponneri, he has no bank account, no personal mobile phone, and no passport. Although he is not yet old enough for a Voter ID, he does have an Aadhaar card and holds a valid driving licence for gearless two-wheelers.',
+        ans: {
+          q1: 'Arun', q2: 'Son', q3: 'Male', q4: '17', q5: 'Never Married',
+          q7: 'Hindu', q8: 'No', q9: 'No', q10: 'N/A', q11: 'Usual Present', q12: 'Usual', q13: 'Tamil',
+          q14a: 'Tamil', q14b: 'English', q14c: 'None', q15: 'Literate', q16: 'Attending School', q17: 'Class 11',
+          q18: 'Non-Worker', q19: 'N/A', q20: 'N/A', q21: 'N/A', q22: 'N/A',
+          q23: 'Student', q24: 'No', q25a: '0', q25b: '0', q25c: 'N/A',
+          q26: 'Ponneri', q27: 'Same Place', q28: 'N/A', q29: 'N/A', q30: 'Ponneri',
+          q34: 'Ponneri', q35: '0', q36: 'No', q37: 'Yes', q39: 'No', q40: 'Yes'
+        }
+      }
+    ];
+
+    let activeIdx = 0;
+    let currentLang = 'ta';
+    let instantFeedback = true;
+    const savedState = {};     // Preserve user inputs per member
+    const passedMembers = {};  // Track validated members
+
+    // Helper: split bilingual label/option text cleanly into Tamil-only or English-only
+    function localizeBilingualText(orig, lang) {
+      const hasTamil = /[\u0B80-\u0BFF]/.test(orig);
+      const hasLatin = /[A-Za-z]/.test(orig);
+      if (!hasTamil || !hasLatin) return orig;
+
+      // Preserve leading question code (e.g. "Q14(a). " or "Q2. ")
+      let prefix = '';
+      let body = orig.trim();
+      const qMatch = body.match(/^(Q\d+(?:\([a-c]\))?\.\s*)/);
+      if (qMatch) {
+        prefix = qMatch[1];
+        body = body.slice(prefix.length);
+      }
+
+      // Handle "-- தேர்ந்தெடு / Select --"
+      if (body.includes('--') && body.includes('/')) {
+        return lang === 'ta' ? '-- தேர்ந்தெடு --' : '-- Select --';
+      }
+
+      // Handle "Tamil / English"
+      if (body.includes(' / ')) {
+        const parts = body.split(' / ');
+        const taPart = parts.find(p => /[\u0B80-\u0BFF]/.test(p)) || parts[0];
+        const enPart = parts.find(p => !/[\u0B80-\u0BFF]/.test(p)) || parts[parts.length - 1];
+        return prefix + (lang === 'ta' ? taPart.trim() : enPart.trim());
+      }
+
+      // Handle "Code - Tamil (English)" or "Tamil (English)" or "English (Tamil)"
+      const parenMatch = body.match(/^(.+?)\s*\(([^()]+)\)(.*)$/);
+      if (parenMatch) {
+        const before = parenMatch[1].trim();
+        const inside = parenMatch[2].trim();
+        const after = parenMatch[3].trim();
+        const beforeHasTa = /[\u0B80-\u0BFF]/.test(before);
+        const insideHasTa = /[\u0B80-\u0BFF]/.test(inside);
+
+        // Preserve leading numeric code like "01 - " or "1 - "
+        const codeMatch = before.match(/^(\d+\+?\s*-\s*)/);
+        const code = codeMatch ? codeMatch[1] : '';
+        const cleanBefore = code ? before.slice(code.length).trim() : before;
+
+        if (beforeHasTa && !insideHasTa) {
+          return prefix + code + (lang === 'ta' ? cleanBefore : (inside + (after ? ' ' + after : '')));
+        }
+        if (!beforeHasTa && insideHasTa) {
+          return prefix + code + (lang === 'ta' ? inside : (cleanBefore + (after ? ' ' + after : '')));
+        }
+      }
+      return orig;
+    }
+
+    function applyLanguageToForm(lang) {
+      document.querySelectorAll('#hhForm label, #peForm label, #hhForm option, #peForm option').forEach(el => {
+        if (!el.dataset.orig) el.dataset.orig = el.textContent;
+        el.textContent = localizeBilingualText(el.dataset.orig, lang);
+      });
+
+      // Localize placeholders
+      const placeholders = {
+        hh_bldg: { ta: 'பத்தியிலிருந்து எழுதுக', en: 'Enter from story' },
+        hh_house: { ta: 'பத்தியிலிருந்து எழுதுக', en: 'Enter from story' },
+        hh_count: { ta: 'எண்ணிக்கை', en: 'Count' },
+        q1: { ta: 'ஆங்கிலத்தில் பெயர் எழுதுக', en: 'Enter Name in English' },
+        q6: { ta: 'திருமணமாகாவிட்டால் காலி', en: 'N/A if Never Married' }
+      };
+      Object.entries(placeholders).forEach(([id, txt]) => {
+        const el = document.getElementById(id);
+        if (el) el.placeholder = txt[lang];
+      });
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.body.classList.remove('mode-ta', 'mode-en');
+      document.body.classList.add('mode-' + lang);
+      document.documentElement.lang = lang;
+
+      const btnTa = document.getElementById('btnLangTa');
+      const btnEn = document.getElementById('btnLangEn');
+      if (lang === 'ta') {
+        btnTa.className = 'px-2.5 py-1 text-xs font-bold rounded-md bg-amber-500 text-slate-950 transition';
+        btnEn.className = 'px-2.5 py-1 text-xs font-bold rounded-md text-slate-300 hover:text-white transition';
+      } else {
+        btnEn.className = 'px-2.5 py-1 text-xs font-bold rounded-md bg-amber-500 text-slate-950 transition';
+        btnTa.className = 'px-2.5 py-1 text-xs font-bold rounded-md text-slate-300 hover:text-white transition';
+      }
+
+      applyLanguageToForm(lang);
+      const m = MEMBERS[activeIdx];
+      document.getElementById('scName').textContent = lang === 'ta' ? m.nameTa : m.nameEn;
+      document.getElementById('scBadge').textContent = lang === 'ta' ? m.badgeTa : m.badgeEn;
+      renderTabs();
+      updateProgressBadge();
+      updateHouseholdBadge();
+      if (instantFeedback) {
+        Object.keys(HH_ANS).forEach(id => {
+          const el = document.getElementById(id);
+          if (el && el.value !== '') validateHouseholdField(el);
+        });
+        refreshAllInstantFeedback();
+      } else {
+        updateLiveScore();
+      }
+      const report = document.getElementById('e2eReport');
+      if (report && !report.classList.contains('hidden')) {
+        runE2EVerify();
+      }
+    }
+
+    function toggleInstantMode() {
+      instantFeedback = document.getElementById('instantToggle').checked;
+      if (instantFeedback) {
+        refreshAllInstantFeedback();
+      } else {
+        clearFieldHighlights();
+      }
+    }
+
+    function setInlineFeedback(el, isOk, text) {
+      let msg = el.parentElement.querySelector('.fb-msg[data-for="' + el.id + '"]');
+      if (!msg) {
+        msg = document.createElement('p');
+        msg.className = 'fb-msg';
+        msg.setAttribute('data-for', el.id);
+        el.insertAdjacentElement('afterend', msg);
+      }
+      if (!text) {
+        msg.remove();
+        return;
+      }
+      msg.className = 'fb-msg ' + (isOk ? 'fb-ok' : 'fb-err');
+      msg.textContent = text;
+    }
+
+    function validateHouseholdField(el) {
+      const rule = HH_ANS[el.id];
+      if (!rule) return false;
+      const val = (el.value || '').trim().toLowerCase();
+      const exp = rule.val.toLowerCase();
+      el.classList.remove('field-ok', 'field-err');
+      if (!val) {
+        setInlineFeedback(el, false, '');
+        updateHouseholdBadge();
+        return false;
+      }
+      if (val === exp) {
+        el.classList.add('field-ok');
+        if (instantFeedback) setInlineFeedback(el, true, currentLang === 'ta' ? '✓ சரி' : '✓ Correct');
+        updateHouseholdBadge();
+        return true;
+      } else {
+        el.classList.add('field-err');
+        if (instantFeedback) setInlineFeedback(el, false, '✗ ' + rule[currentLang]);
+        updateHouseholdBadge();
+        return false;
+      }
+    }
+
+    function updateHouseholdBadge() {
+      let ok = 0;
+      const keys = Object.keys(HH_ANS);
+      keys.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && (el.value || '').trim().toLowerCase() === HH_ANS[id].val.toLowerCase()) ok++;
+      });
+      const badge = document.getElementById('hhStatusBadge');
+      badge.textContent = currentLang === 'ta' ? `${ok} / ${keys.length} சரி` : `${ok} / ${keys.length} OK`;
+      badge.className = ok === keys.length
+        ? 'text-xs font-bold bg-emerald-500 text-white px-2.5 py-1 rounded-full'
+        : 'text-xs font-bold bg-indigo-800 text-indigo-100 px-2.5 py-1 rounded-full';
+      return ok === keys.length;
+    }
+
+    function autoFillHousehold() {
+      Object.entries(HH_ANS).forEach(([id, rule]) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.value = rule.val;
+          validateHouseholdField(el);
+        }
+      });
+    }
+
+    function validateSingleField(el) {
+      const m = MEMBERS[activeIdx];
+      const key = el.id;
+      if (!(key in m.ans)) {
+        el.classList.remove('field-ok', 'field-err');
+        setInlineFeedback(el, false, '');
+        return;
+      }
+      const wrapper = el.closest('.field-disabled');
+      if (wrapper) {
+        el.classList.remove('field-ok', 'field-err');
+        setInlineFeedback(el, false, '');
+        return;
+      }
+      const actual = (el.value || '').trim().toLowerCase();
+      const expected = String(m.ans[key]).trim();
+      el.classList.remove('field-ok', 'field-err');
+
+      if (!actual) {
+        setInlineFeedback(el, false, '');
+        updateLiveScore();
+        return;
+      }
+      if (actual === expected.toLowerCase()) {
+        el.classList.add('field-ok');
+        if (instantFeedback) setInlineFeedback(el, true, currentLang === 'ta' ? '✓ சரி' : '✓ Correct');
+      } else {
+        el.classList.add('field-err');
+        if (instantFeedback) {
+          const hintObj = FIELD_HINTS[key];
+          const hint = hintObj
+            ? (currentLang === 'ta' ? `${hintObj.ta} (சரியானது: ${expected})` : `${hintObj.en} (Expected: ${expected})`)
+            : (currentLang === 'ta' ? `சரியான பதிவு: ${expected}` : `Expected: ${expected}`);
+          setInlineFeedback(el, false, '✗ ' + hint);
+        }
+      }
+      updateLiveScore();
+    }
+
+    function updateLiveScore() {
+      const m = MEMBERS[activeIdx];
+      let total = 0;
+      let correct = 0;
+      Object.entries(m.ans).forEach(([key, expected]) => {
+        const el = document.getElementById(key);
+        if (!el) return;
+        total++;
+        if ((el.value || '').trim().toLowerCase() === String(expected).trim().toLowerCase()) {
+          correct++;
+        }
+      });
+      const pill = document.getElementById('liveScorePill');
+      if (pill) {
+        pill.textContent = currentLang === 'ta' ? `மதிப்பெண்: ${correct} / ${total}` : `Score: ${correct} / ${total}`;
+        pill.className = correct === total
+          ? 'text-xs font-extrabold bg-emerald-600 text-white px-3 py-2 rounded-lg'
+          : 'text-xs font-extrabold bg-slate-900 text-amber-400 px-3 py-2 rounded-lg';
+      }
+      passedMembers[m.id] = (correct === total && total > 0);
+      renderTabs();
+      updateProgressBadge();
+    }
+
+    function refreshAllInstantFeedback() {
+      const m = MEMBERS[activeIdx];
+      Object.keys(m.ans).forEach(key => {
+        const el = document.getElementById(key);
+        if (el && el.value !== '') validateSingleField(el);
+      });
+      updateLiveScore();
+    }
+
+    function getAllFieldIds() {
+      return Array.from(document.querySelectorAll('#peForm input, #peForm select')).map(el => el.id);
+    }
+
+    function saveCurrentInputs() {
+      const mId = MEMBERS[activeIdx].id;
+      const data = {};
+      getAllFieldIds().forEach(id => {
+        const el = document.getElementById(id);
+        if (el) data[id] = el.value;
+      });
+      savedState[mId] = data;
+    }
+
+    function loadInputsForMember(mId) {
+      document.getElementById('peForm').reset();
+      const data = savedState[mId];
+      if (data) {
+        Object.entries(data).forEach(([id, val]) => {
+          const el = document.getElementById(id);
+          if (el) el.value = val;
+        });
+      }
+    }
+
+    function syncMotherTongue() {
+      const mt = document.getElementById('q13').value;
+      if (mt) {
+        const q14a = document.getElementById('q14a');
+        if ([...q14a.options].some(o => o.value === mt)) {
+          q14a.value = mt;
+          if (instantFeedback) validateSingleField(q14a);
+        }
+      }
+    }
+
+    function updateProgressBadge() {
+      const count = Object.values(passedMembers).filter(Boolean).length;
+      document.getElementById('progressBadge').textContent = currentLang === 'ta'
+        ? `${count} / ${MEMBERS.length} சரிபார்க்கப்பட்டது`
+        : `${count} / ${MEMBERS.length} Verified`;
+    }
+
+    function renderTabs() {
+      const container = document.getElementById('memberTabs');
+      container.innerHTML = MEMBERS.map((m, i) => {
+        const done = passedMembers[m.id] ? ' ✓' : '';
+        const label = currentLang === 'ta' ? m.tabTa : m.tabEn;
+        return `
+          <button type="button" onclick="selectMember(${i})"
+            class="px-3 py-2.5 rounded-xl border text-xs sm:text-sm font-bold transition shadow-sm ${i === activeIdx ? 'tab-active' : 'tab-idle hover:bg-slate-50'}">
+            ${label}${done}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectMember(idx) {
+      if (savedState[MEMBERS[activeIdx].id] !== undefined) {
+        saveCurrentInputs();
+      }
+      activeIdx = idx;
+      const m = MEMBERS[idx];
+      document.getElementById('scName').textContent = currentLang === 'ta' ? m.nameTa : m.nameEn;
+      document.getElementById('scBadge').textContent = currentLang === 'ta' ? m.badgeTa : m.badgeEn;
+      document.getElementById('scTa').textContent = m.ta;
+      document.getElementById('scEn').textContent = m.en;
+      clearFieldHighlights();
+      document.getElementById('feedbackBanner').classList.add('hidden');
+      loadInputsForMember(m.id);
+      if (!savedState[m.id]) savedState[m.id] = {};
+      applyAppRules();
+      if (instantFeedback) refreshAllInstantFeedback();
+      else updateLiveScore();
+      renderTabs();
+    }
+
+    function setDisabled(wrapperId, isDisabled) {
+      const el = document.getElementById(wrapperId);
+      if (!el) return;
+      if (isDisabled) el.classList.add('field-disabled');
+      else el.classList.remove('field-disabled');
+    }
+
+    function applyAppRules() {
+      const age = parseInt(document.getElementById('q4').value, 10);
+      const sex = document.getElementById('q3').value;
+      const marital = document.getElementById('q5').value;
+      const disability = document.getElementById('q9').value;
+      const workStatus = document.getElementById('q18').value;
+      const lastRes = document.getElementById('q27').value;
+
+      setDisabled('wrapQ6', marital === 'Never Married');
+      setDisabled('wrapQ10', disability !== 'Yes');
+
+      const isNonWorker = (workStatus === 'Non-Worker');
+      ['wrapQ19', 'wrapQ20', 'wrapQ21', 'wrapQ22', 'wrapQ25'].forEach(id => setDisabled(id, isNonWorker));
+
+      const isMainWorker = (workStatus === 'Main Worker');
+      setDisabled('wrapQ23', isMainWorker);
+      setDisabled('wrapQ24', isMainWorker);
+
+      const noMigration = (lastRes === 'Same Place');
+      setDisabled('wrapQ28', noMigration);
+      setDisabled('wrapQ29', noMigration);
+
+      const isEverMarriedFemale = (sex === 'Female' && marital && marital !== 'Never Married');
+      setDisabled('wrapFertility', !isEverMarriedFemale);
+
+      const wrapQ38 = document.getElementById('wrapQ38');
+      const noteQ38 = document.getElementById('q38HiddenNote');
+      if (!isNaN(age) && age < 18) {
+        wrapQ38.classList.add('hidden');
+        noteQ38.classList.remove('hidden');
+      } else {
+        wrapQ38.classList.remove('hidden');
+        noteQ38.classList.add('hidden');
+      }
+    }
+
+    function clearFieldHighlights() {
+      document.querySelectorAll('#peForm input, #peForm select').forEach(el => {
+        el.classList.remove('field-ok', 'field-err');
+      });
+      document.querySelectorAll('#peForm .fb-msg').forEach(msg => msg.remove());
+    }
+
+    function resetMember() {
+      const mId = MEMBERS[activeIdx].id;
+      document.getElementById('peForm').reset();
+      savedState[mId] = {};
+      passedMembers[mId] = false;
+      clearFieldHighlights();
+      document.getElementById('feedbackBanner').classList.add('hidden');
+      applyAppRules();
+      renderTabs();
+      updateProgressBadge();
+      updateLiveScore();
+    }
+
+    function autoFillMember() {
+      const m = MEMBERS[activeIdx];
+      document.getElementById('peForm').reset();
+      clearFieldHighlights();
+      Object.entries(m.ans).forEach(([key, val]) => {
+        const el = document.getElementById(key);
+        if (el) el.value = val;
+      });
+      applyAppRules();
+      saveCurrentInputs();
+      if (instantFeedback) refreshAllInstantFeedback();
+      else updateLiveScore();
+      const banner = document.getElementById('feedbackBanner');
+      banner.className = 'rounded-xl p-4 border shadow-sm bg-blue-50 border-blue-200 text-blue-900 text-sm';
+      banner.innerHTML = currentLang === 'ta'
+        ? '<strong>மாதிரிப் பதில் (Q1–Q40) நிரப்பப்பட்டது!</strong> இப்போது "சரிபார்" பொத்தானை அழுத்திச் சரிபார்க்கலாம்.'
+        : '<strong>Sample answers (Q1–Q40) filled!</strong> Click "Check" or "E2E Verify All" to validate.';
+    }
+
+    function validateMember() {
+      const m = MEMBERS[activeIdx];
+      saveCurrentInputs();
+      clearFieldHighlights();
+      let total = 0;
+      let correct = 0;
+      const wrongKeys = [];
+
+      Object.entries(m.ans).forEach(([key, expected]) => {
+        const el = document.getElementById(key);
+        if (!el) return;
+        total++;
+        const actual = (el.value || '').trim().toLowerCase();
+        const exp = String(expected).trim().toLowerCase();
+        if (actual === exp) {
+          correct++;
+          el.classList.add('field-ok');
+          setInlineFeedback(el, true, currentLang === 'ta' ? '✓ சரி' : '✓ Correct');
+        } else {
+          el.classList.add('field-err');
+          const hintObj = FIELD_HINTS[key];
+          const hint = hintObj
+            ? (currentLang === 'ta' ? `${hintObj.ta} (சரியானது: ${expected})` : `${hintObj.en} (Expected: ${expected})`)
+            : (currentLang === 'ta' ? `சரியான பதிவு: ${expected}` : `Expected: ${expected}`);
+          setInlineFeedback(el, false, '✗ ' + hint);
+          wrongKeys.push(`${key.toUpperCase()} (${expected})`);
+        }
+      });
+
+      const mName = currentLang === 'ta' ? m.nameTa : m.nameEn;
+      const banner = document.getElementById('feedbackBanner');
+      if (wrongKeys.length === 0) {
+        passedMembers[m.id] = true;
+        banner.className = 'rounded-xl p-4 border shadow-sm bg-emerald-50 border-emerald-300 text-emerald-950 text-sm';
+        banner.innerHTML = currentLang === 'ta'
+          ? `<strong>அருமை! ${correct}/${total} சரியான பதிவுகள் ✓</strong><br>${mName} — அனைத்து 40 கேள்விகளும் PE விதிகளின்படி சரியாக உள்ளிடப்பட்டுள்ளன.`
+          : `<strong>Excellent! ${correct}/${total} Correct ✓</strong><br>${mName} — All 40 questions match official PE rules.`;
+      } else {
+        passedMembers[m.id] = false;
+        banner.className = 'rounded-xl p-4 border shadow-sm bg-red-50 border-red-200 text-red-950 text-sm';
+        banner.innerHTML = currentLang === 'ta'
+          ? `<strong>மதிப்பெண்: ${correct}/${total}</strong> — சிவப்பு நிறப் பெட்டிகளைச் சரிசெய்யவும்:<br><span class="text-xs leading-relaxed">${wrongKeys.join(' • ')}</span>`
+          : `<strong>Score: ${correct}/${total}</strong> — Please fix the red fields:<br><span class="text-xs leading-relaxed">${wrongKeys.join(' • ')}</span>`;
+      }
+      renderTabs();
+      updateProgressBadge();
+      updateLiveScore();
+      banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function runE2EVerify() {
+      saveCurrentInputs();
+
+      let hhOk = 0;
+      const hhKeys = Object.keys(HH_ANS);
+      hhKeys.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && validateHouseholdField(el)) hhOk++;
+      });
+      const hhPassed = (hhOk === hhKeys.length);
+
+      let totalFields = hhKeys.length;
+      let totalCorrect = hhOk;
+
+      const memberRows = MEMBERS.map((m, idx) => {
+        const state = savedState[m.id] || {};
+        const entries = Object.entries(m.ans);
+        let mCorrect = 0;
+        const missingOrWrong = [];
+
+        entries.forEach(([key, expected]) => {
+          const actual = (state[key] || '').trim().toLowerCase();
+          if (actual === String(expected).trim().toLowerCase()) {
+            mCorrect++;
+          } else {
+            missingOrWrong.push(key.toUpperCase());
+          }
+        });
+
+        totalFields += entries.length;
+        totalCorrect += mCorrect;
+        const passed = (mCorrect === entries.length);
+        passedMembers[m.id] = passed;
+
+        return { idx, name: currentLang === 'ta' ? m.nameTa : m.nameEn, correct: mCorrect, total: entries.length, passed, missingOrWrong };
+      });
+
+      const pct = Math.round((totalCorrect / totalFields) * 100);
+      const allPassed = hhPassed && memberRows.every(r => r.passed);
+      const isTa = currentLang === 'ta';
+
+      const report = document.getElementById('e2eReport');
+      report.classList.remove('hidden');
+      report.innerHTML = `
+        <div class="${allPassed ? 'bg-emerald-700' : 'bg-indigo-950'} text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wide ${allPassed ? 'text-emerald-200' : 'text-amber-400'}">
+              ${isTa ? 'முழுமையான E2E சரிபார்ப்பு' : 'End-to-End (E2E) PE App Verification'}
+            </p>
+            <h3 class="text-base font-extrabold">
+              ${allPassed
+                ? (isTa ? '✓ முழு குடும்பமும் 100% சரிபார்க்கப்பட்டது — Sync Ready!' : '✓ Full Household 100% Verified — Sync Ready!')
+                : (isTa ? 'E2E சரிபார்ப்பு அறிக்கை' : 'E2E Verification Audit Report')}
+            </h3>
+          </div>
+          <span class="text-sm font-extrabold bg-white/15 px-3 py-1 rounded-full">${totalCorrect} / ${totalFields} (${pct}%)</span>
+        </div>
+        <div class="p-4 space-y-2.5 text-sm">
+          <div class="flex items-center justify-between p-2.5 rounded-lg border ${hhPassed ? 'bg-emerald-50 border-emerald-200' : 'bg-amber-50 border-amber-200'}">
+            <div>
+              <p class="font-bold text-slate-900">${isTa ? 'படி 1: குடும்ப AHL விவரம்' : 'Step 1: Household AHL Header'}</p>
+              <p class="text-xs text-slate-600">${hhPassed
+                ? (isTa ? 'அனைத்து 5 AHL விவரங்களும் சரியாக உள்ளன.' : 'All 5 AHL header fields are verified.')
+                : (isTa ? 'மேலே உள்ள படி 1 பெட்டிகளைச் சரிசெய்யவும்.' : 'Please complete/fix Step 1 fields above.')}</p>
+            </div>
+            <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${hhPassed ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-slate-950'}">${hhOk}/${hhKeys.length}</span>
+          </div>
+          ${memberRows.map(r => `
+            <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg border ${r.passed ? 'bg-emerald-50 border-emerald-200' : 'bg-red-50 border-red-200'}">
+              <div class="min-w-0 flex-1">
+                <p class="font-bold text-slate-900">${r.name}</p>
+                <p class="text-xs ${r.passed ? 'text-emerald-800' : 'text-red-700'}">
+                  ${r.passed
+                    ? (isTa ? '✓ அனைத்து கேள்விகளும் PE விதிகளின்படி சரி.' : '✓ All fields match official PE rules.')
+                    : (isTa ? 'சரிசெய்ய வேண்டியவை: ' : 'Needs attention: ') + r.missingOrWrong.slice(0, 8).join(', ') + (r.missingOrWrong.length > 8 ? ` (+${r.missingOrWrong.length - 8})` : '')}
+                </p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${r.passed ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white'}">${r.correct}/${r.total}</span>
+                ${!r.passed ? `<button type="button" onclick="selectMember(${r.idx})" class="text-xs bg-slate-900 hover:bg-slate-700 text-white font-bold px-2.5 py-1 rounded-lg">${isTa ? 'திற' : 'Fix'}</button>` : ''}
+              </div>
+            </div>
+          `).join('')}
+          ${allPassed ? `
+            <div class="mt-2 p-3 rounded-lg bg-emerald-100 border border-emerald-300 text-emerald-950 text-xs font-bold text-center">
+              ${isTa
+                ? '🎉 Census 2027 PE E2E பயிற்சி நிறைவடைந்தது! (அனைத்து 4 உறுப்பினர்கள் • Q1–Q40 சரிபார்க்கப்பட்டது)'
+                : '🎉 Census 2027 PE E2E Training Complete! (All 4 Members • Q1–Q40 & Age-17 Q38 Rule Verified)'}
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      renderTabs();
+      updateProgressBadge();
+      report.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    document.addEventListener('change', (e) => {
+      if (e.target.closest('#peForm')) {
+        saveCurrentInputs();
+        validateSingleField(e.target);
+      }
+    });
+    document.addEventListener('input', (e) => {
+      if (e.target.closest('#peForm') && e.target.tagName === 'INPUT') {
+        saveCurrentInputs();
+        validateSingleField(e.target);
+      }
+    });
+
+    window.addEventListener('load', () => {
+      selectMember(0);
+      setLang('ta');
+    });
+  </script>
+</body>
+</html>
