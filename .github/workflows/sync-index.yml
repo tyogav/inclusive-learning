@@ -1,0 +1,35 @@
+name: Sync Index HTML from Google Drive
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-index.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install gdown
+        run: pip install --quiet gdown
+
+      - name: Download index.html from Google Drive
+        run: |
+          gdown 1vK4ph2Fb3QCzXx0XdMlQ2eRg2mtpW6Tm -O index.html
+          ls -lh index.html
+
+      - name: Commit and push updated index.html
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet index.html; then
+            git add index.html
+            git commit -m "Update index.html with progressive Class-to-Subject Inclusive Learning Hub"
+            git push
+          fi
