@@ -164,7 +164,8 @@
       border: 1px solid var(--line); border-radius: 28px; background: var(--surface);
       box-shadow: var(--shadow);
     }
-    .explorer-top { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+    .explorer-top { display: flex; justify-content: space-between; align-items: start; gap: 16px; flex-wrap: wrap; }
+    .explorer-top > div:first-child { min-width: 0; flex: 1 1 16rem; }
     .explorer-top h2 { margin: 0; font: 700 clamp(1.5rem, 3vw, 2rem)/1.2 "DM Sans", "Noto Sans Tamil", sans-serif; }
     .explorer-top p { margin: 7px 0 0; color: var(--muted); }
     .step-indicator { display: flex; gap: 6px; flex: 0 0 auto; padding-top: 4px; }
@@ -172,26 +173,29 @@
     .step-dot.active { width: 24px; border-radius: 99px; background: var(--coral); }
     .step-dot.done { background: var(--mint); }
     .step-label { margin: 22px 0 10px; color: var(--muted); font-weight: 700; font-size: .9rem; }
-    .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 12px; }
     .choice-card {
       min-height: 120px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
       text-align: left; border: 1px solid var(--line); border-radius: 20px;
-      color: var(--ink); background: var(--paper); cursor: pointer; transition: transform .18s, box-shadow .18s;
+      min-width: 0; color: var(--ink); background: var(--paper); cursor: pointer;
+      overflow-wrap: anywhere; transition: transform .18s, box-shadow .18s;
     }
     .choice-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
     .choice-card .choice-icon { font-size: 1.5rem; }
-    .choice-card strong { display: block; margin-top: 12px; font: 700 1.1rem "DM Sans", "Noto Sans Tamil", sans-serif; }
-    .choice-card small { display: block; margin-top: 3px; color: var(--muted); font-size: .9rem; }
+    .choice-card > span:last-child { min-width: 0; }
+    .choice-card strong { display: block; margin-top: 12px; font: 700 1.1rem "DM Sans", "Noto Sans Tamil", sans-serif; overflow-wrap: anywhere; }
+    .choice-card small { display: block; margin-top: 3px; color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
     .choice-card.path-board { background: var(--blue); }
     .choice-card.path-skills { background: var(--mint); }
-    .resource-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+    .resource-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 10px; }
     .resource-option {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       min-height: 68px; padding: 12px 15px; border: 1px solid var(--line);
-      border-radius: 16px; background: var(--paper); color: var(--ink); text-decoration: none;
+      min-width: 0; border-radius: 16px; background: var(--paper); color: var(--ink); text-decoration: none;
     }
     .resource-option:hover { border-color: var(--ink); }
-    .resource-option strong { display: block; }
+    .resource-option > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+    .resource-option strong { display: block; overflow-wrap: anywhere; }
     .resource-option small { display: block; color: var(--muted); }
     .explorer-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; }
     .back-btn, .restart-btn {
@@ -292,7 +296,7 @@
       .class-grid, .support-grid { grid-template-columns: 1fr; }
       .class-card, .support-card { border-radius: 20px; }
       .explorer { border-radius: 22px; }
-      .choice-grid { grid-template-columns: 1fr 1fr; }
+      .choice-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
       .choice-card { min-height: 112px; padding: 14px; }
       .resource-options { grid-template-columns: 1fr; }
       .step-indicator { gap: 4px; }
@@ -305,7 +309,7 @@
     <a class="brand" href="#" aria-label="Inclusive Learning Hub home">
       <span class="brand-mark" aria-hidden="true">IL</span>
       <span class="brand-name en-text">Inclusive Learning Hub</span>
-      <span class="brand-name ta-text">சமத்துவ கற்றல் மையம்</span>
+      <span class="brand-name ta-text">உள்ளடக்கிய கல்வி வள மையம்</span>
     </a>
     <div class="top-actions">
       <button id="lang-btn" class="lang-btn" type="button" aria-label="Switch language">
@@ -332,7 +336,7 @@
         <div>
           <h1><span class="en-text">Every learner belongs here.</span><span class="ta-text">ஒவ்வொரு கற்பவரும் இங்கு முக்கியர்.</span></h1>
           <p class="hero-copy en-text">One calm place for Tamil Nadu State Board practice and everyday foundational learning tools.</p>
-          <p class="hero-copy ta-text">தமிழ்நாடு பாடத்திட்டப் பயிற்சியும் அடிப்படை கற்றல் உதவிகளும் ஒரே இடத்தில்.</p>
+          <p class="hero-copy ta-text">தமிழ்நாடு சமச்சீர் கல்வி வளங்களும் அடிப்படைத் திறன்களுக்கான உதவிகளும் ஒரே இடத்தில்.</p>
         </div>
       </div>
       <aside class="hero-side">
@@ -393,7 +397,7 @@
 
     <section class="section resource-catalog" data-category="board" id="state-board">
       <div class="section-heading">
-        <div><h2><span class="en-text">Tamil Nadu State Board</span><span class="ta-text">தமிழ்நாடு பாடத்திட்டம்</span></h2><p class="en-text">Choose a class, subject, and practice mode.</p><p class="ta-text">வகுப்பு, பாடம் மற்றும் பயிற்சி முறையைத் தேர்வு செய்யுங்கள்.</p></div>
+        <div><h2><span class="en-text">Tamil Nadu State Board</span><span class="ta-text">தமிழ்நாடு சமச்சீர் கல்வி</span></h2><p class="en-text">Choose a class, subject, and practice mode.</p><p class="ta-text">வகுப்பு, பாடம் மற்றும் பயிற்சி முறையைத் தேர்வு செய்யுங்கள்.</p></div>
         <span class="count">Classes 8–12</span>
       </div>
 
@@ -542,7 +546,7 @@
     const boardCatalog = [...document.querySelectorAll('.class-card')];
     const featureTools = [...document.querySelectorAll('.featured-card, .support-card')];
     const labels = {
-      board: { en: 'Tamil Nadu State Board', ta: 'தமிழ்நாடு பாடத்திட்டம்', icon: '📘' },
+      board: { en: 'Tamil Nadu State Board', ta: 'தமிழ்நாடு சமச்சீர் கல்வி', icon: '📘' },
       skills: { en: 'Foundational skills', ta: 'அடிப்படைத் திறன்கள்', icon: '🌱' },
       reading: { en: 'Reading', ta: 'வாசிப்பு', icon: 'Aa' },
       math: { en: 'Numbers & maths', ta: 'எண்கள் & கணிதம்', icon: '＋' },
