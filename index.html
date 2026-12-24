@@ -824,8 +824,9 @@
       media:   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>`
     };
 
-    // STEP 1: 6 Clean Home Tiles
+    // STEP 1: Class tiles
     const GROUPS = [
+      { id: "c6",    tone: "c10",   badge: "6",  en: "Class 6",        ta: "வகுப்பு 6" },
       { id: "c8",    tone: "c8",    badge: "8",  en: "Class 8",        ta: "வகுப்பு 8" },
       { id: "c9",    tone: "c9",    badge: "9",  en: "Class 9",        ta: "வகுப்பு 9" },
       { id: "c10",   tone: "c10",   badge: "10", en: "Class 10",       ta: "வகுப்பு 10" },
@@ -850,6 +851,9 @@
 
     // All resources organized by Class -> Subject -> Type (video / audio / apps / basic)
     const RESOURCES = [
+      // CLASS 6
+      { group: "c6", subj: "science", type: "apps", href: "6-sci-tm-1m.html", enTitle: "Science 1-Mark", taTitle: "அறிவியல் 1-மதிப்பெண்", enDesc: "Tamil Medium • 20 units • Bookback quiz with read-aloud", taDesc: "தமிழ் வழி • 20 பாடங்கள் • புத்தகப் பின்பக்க வினாக்கள்" },
+
       // CLASS 8
       { group: "c8", subj: "english", type: "apps", href: "8-eng.html", enTitle: "English Practice", taTitle: "ஆங்கிலப் பயிற்சி", enDesc: "Gentle English practice activities", taDesc: "எளிய ஆங்கிலப் பயிற்சிகள்" },
 
