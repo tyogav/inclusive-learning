@@ -1,0 +1,1319 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inclusive Learning Hub — Tamil Nadu State Board</title>
+  <meta name="description" content="A calm, progressive, keyboard and screen-reader accessible learning hub for Tamil Nadu State Board students (Classes 6, 8–12) and Basic Learning tools." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --bg-grad: radial-gradient(circle at 14% 0%, #e4ecff 0%, transparent 48%),
+                 radial-gradient(circle at 88% 12%, #dff4f1 0%, transparent 45%),
+                 #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafd;
+      --surface-hover: #f2f6ff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --shadow-sm: 0 3px 10px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.11);
+
+      /* Class & Subject tones */
+      --t8-bg: #f0fdfa; --t8-fg: #0f766e; --t8-ring: #14b8a6;
+      --t9-bg: #ecfeff; --t9-fg: #0e7490; --t9-ring: #06b6d4;
+      --t10-bg: #eef2ff; --t10-fg: #3730a3; --t10-ring: #6366f1;
+      --t11-bg: #ecfdf5; --t11-fg: #047857; --t11-ring: #10b981;
+      --t12-bg: #fffbeb; --t12-fg: #b45309; --t12-ring: #f59e0b;
+      --tb-bg: #fdf2f8; --tb-fg: #be185d; --tb-ring: #ec4899;
+
+      /* Resource type tones */
+      --vid-bg: #dbeafe; --vid-fg: #1d4ed8; --vid-ring: #2563eb;
+      --aud-bg: #dcfce7; --aud-fg: #15803d; --aud-ring: #16a34a;
+      --app-bg: #ede9fe; --app-fg: #6d28d9; --app-ring: #7c3aed;
+
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --base-size: 16px;
+      --max-w: 1080px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1018;
+      --bg-grad: radial-gradient(circle at 14% 0%, #15233b 0%, transparent 48%),
+                 radial-gradient(circle at 88% 12%, #0f2c2d 0%, transparent 45%),
+                 #0b1018;
+      --surface: #131b27;
+      --surface-soft: #182231;
+      --surface-hover: #1c2a3e;
+      --text: #f3f6fb;
+      --text-muted: #b8c4d6;
+      --text-subtle: #8fa0b8;
+      --border: #253346;
+      --border-strong: #374b66;
+      --accent: #60a5fa;
+      --accent-soft: #17253a;
+      --shadow-sm: 0 3px 12px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.5);
+
+      --t8-bg: rgba(20, 184, 166, 0.2); --t8-fg: #5eead4; --t8-ring: #2dd4bf;
+      --t9-bg: rgba(6, 182, 212, 0.2);  --t9-fg: #67e8f9; --t9-ring: #22d3ee;
+      --t10-bg: rgba(99, 102, 241, 0.22); --t10-fg: #a5b4fc; --t10-ring: #818cf8;
+      --t11-bg: rgba(16, 185, 129, 0.22); --t11-fg: #6ee7b7; --t11-ring: #34d399;
+      --t12-bg: rgba(245, 158, 11, 0.22); --t12-fg: #fcd34d; --t12-ring: #fbbf24;
+      --tb-bg: rgba(236, 72, 153, 0.22);  --tb-fg: #f9a8d4; --tb-ring: #f472b6;
+
+      --vid-bg: rgba(59, 130, 246, 0.24); --vid-fg: #93c5fd; --vid-ring: #60a5fa;
+      --aud-bg: rgba(34, 197, 94, 0.24);  --aud-fg: #86efac; --aud-ring: #4ade80;
+      --app-bg: rgba(139, 92, 246, 0.24); --app-fg: #c4b5fd; --app-ring: #a78bfa;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      font-size: var(--base-size);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 10px;
+      z-index: 100;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 12px; }
+
+    :focus-visible {
+      outline: 3.5px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 3px;
+      border-radius: 11px;
+      cursor: pointer;
+      text-align: left;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #2563eb, #0d9488);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-subtle);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .ctrl-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      min-height: 36px;
+      min-width: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+    .ctrl-btn:active { transform: scale(0.95); }
+
+    /* Main Stage */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 20px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    main.align-top { justify-content: flex-start; }
+
+    /* Stage Header */
+    .stage-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .stage-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+    .back-btn:active { transform: scale(0.97); }
+
+    .stage-title {
+      margin: 0;
+      font-size: clamp(1.25rem, 2.8vw, 1.7rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 0 1 290px;
+      min-width: 190px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-subtle);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 38px;
+      padding: 7px 32px 7px 36px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 7px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: none;
+      place-items: center;
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+    .search-clear.visible { display: grid; }
+
+    /* Optional Icon Filter Chips inside a Subject (only when a subject has 2+ types) */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-chip svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+    .filter-chip:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .filter-chip[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 28%, transparent);
+    }
+
+    /* Animated Stage Container */
+    .stage {
+      transition: opacity 0.22s var(--ease), transform 0.22s var(--ease);
+    }
+
+    .stage.exiting-forward {
+      opacity: 0;
+      transform: scale(0.95) translateY(-10px);
+    }
+
+    .stage.exiting-back {
+      opacity: 0;
+      transform: scale(0.97) translateY(10px);
+    }
+
+    @keyframes tileIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .tile-anim {
+      opacity: 0;
+      animation: tileIn 0.32s var(--ease) forwards;
+      animation-delay: var(--d, 0ms);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stage, .tile-anim {
+        transition: none !important;
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    /* STEP 1 & STEP 2: Clean Tile Grid */
+    .tile-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .tile-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      min-height: 136px;
+      padding: 20px 16px;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), border-color 0.18s var(--ease);
+    }
+
+    .tile-btn:hover,
+    .tile-btn:focus-visible {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--ring, var(--accent));
+    }
+
+    .tile-btn:active { transform: scale(0.97); }
+
+    .tile-btn[data-tone="c8"]    { --icon-bg: var(--t8-bg);  --icon-fg: var(--t8-fg);  --ring: var(--t8-ring); }
+    .tile-btn[data-tone="c9"]    { --icon-bg: var(--t9-bg);  --icon-fg: var(--t9-fg);  --ring: var(--t9-ring); }
+    .tile-btn[data-tone="c10"]   { --icon-bg: var(--t10-bg); --icon-fg: var(--t10-fg); --ring: var(--t10-ring); }
+    .tile-btn[data-tone="c11"]   { --icon-bg: var(--t11-bg); --icon-fg: var(--t11-fg); --ring: var(--t11-ring); }
+    .tile-btn[data-tone="c12"]   { --icon-bg: var(--t12-bg); --icon-fg: var(--t12-fg); --ring: var(--t12-ring); }
+    .tile-btn[data-tone="basic"] { --icon-bg: var(--tb-bg);  --icon-fg: var(--tb-fg);  --ring: var(--tb-ring); }
+    .tile-btn[data-tone="video"] { --icon-bg: var(--vid-bg); --icon-fg: var(--vid-fg); --ring: var(--vid-ring); }
+    .tile-btn[data-tone="audio"] { --icon-bg: var(--aud-bg); --icon-fg: var(--aud-fg); --ring: var(--aud-ring); }
+    .tile-btn[data-tone="apps"]  { --icon-bg: var(--app-bg); --icon-fg: var(--app-fg); --ring: var(--app-ring); }
+
+    .tile-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--icon-bg);
+      color: var(--icon-fg);
+      display: grid;
+      place-items: center;
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      transition: transform 0.2s var(--ease);
+    }
+
+    .tile-badge svg { width: 28px; height: 28px; }
+
+    .tile-btn:hover .tile-badge { transform: scale(1.07); }
+
+    .tile-label {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    /* STEP 3: Resource Cards with Big Unmistakable Type Icons */
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 13px;
+    }
+
+    .res-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: inherit;
+      text-decoration: none;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s var(--ease), border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .res-card:hover,
+    .res-card:focus-visible {
+      transform: translateY(-3px);
+      border-color: var(--ring, var(--accent));
+      box-shadow: var(--shadow-md);
+    }
+
+    .res-card[data-type="video"] { --icon-bg: var(--vid-bg); --icon-fg: var(--vid-fg); --ring: var(--vid-ring); }
+    .res-card[data-type="audio"] { --icon-bg: var(--aud-bg); --icon-fg: var(--aud-fg); --ring: var(--aud-ring); }
+    .res-card[data-type="apps"]  { --icon-bg: var(--app-bg); --icon-fg: var(--app-fg); --ring: var(--app-ring); }
+    .res-card[data-type="basic"] { --icon-bg: var(--tb-bg);  --icon-fg: var(--tb-fg);  --ring: var(--tb-ring); }
+
+    .res-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      background: var(--icon-bg);
+      color: var(--icon-fg);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .res-icon svg { width: 29px; height: 29px; }
+
+    .res-body {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .res-type-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--icon-fg);
+      margin-bottom: 2px;
+    }
+
+    .res-card h3 {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .res-card p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .res-arrow {
+      font-size: 1rem;
+      color: var(--text-subtle);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 30px 18px;
+      border-radius: var(--radius-lg);
+      border: 1.5px dashed var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+    }
+
+    .kbd-hint {
+      margin-top: 16px;
+      font-size: 0.74rem;
+      color: var(--text-subtle);
+      text-align: center;
+    }
+
+    .kbd-hint kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Compact Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 76%, transparent);
+      padding: 14px 18px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .credit-line {
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 2px;
+    }
+
+    .initiative-line {
+      margin: 0;
+      font-size: 0.74rem;
+      color: var(--text-subtle);
+    }
+
+    .feedback-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    .feedback-link:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Mobile: 2-column compact tiles — all 6 fit above the fold */
+    @media (max-width: 680px) {
+      .topbar-inner { padding: 9px 14px; }
+      main { padding: 14px 14px 22px; }
+      .brand-text span { display: none; }
+      .search-wrap { flex: 1 1 100%; max-width: none; }
+      .tile-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .tile-btn {
+        min-height: 104px;
+        padding: 14px 10px;
+        gap: 8px;
+      }
+      .tile-badge {
+        width: 44px;
+        height: 44px;
+        border-radius: 13px;
+        font-size: 1.1rem;
+      }
+      .tile-label { font-size: 0.95rem; }
+      .res-grid { grid-template-columns: 1fr; gap: 10px; }
+      .res-card { padding: 13px 14px; gap: 12px; }
+      .res-icon { width: 46px; height: 46px; border-radius: 13px; }
+      .res-icon svg { width: 24px; height: 24px; }
+      .kbd-hint { display: none; }
+      .footer-inner { justify-content: center; text-align: center; }
+    }
+
+    /* Smart TV / Large Desktop */
+    @media (min-width: 1500px) {
+      :root {
+        --max-w: 1360px;
+        --base-size: 19px;
+      }
+      .tile-grid { gap: 22px; }
+      .tile-btn { min-height: 180px; padding: 26px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div id="srAnnouncer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand" id="homeBrandBtn" aria-label="Inclusive Learning Hub Home">
+        <span class="brand-mark" aria-hidden="true">IL</span>
+        <span class="brand-text">
+          <strong data-i18n="brandTitle">Inclusive Learning Hub</strong>
+          <span data-i18n="brandSub">Tamil Nadu State Board</span>
+        </span>
+      </button>
+
+      <div class="controls" role="group" aria-label="Display and accessibility controls">
+        <button type="button" class="ctrl-btn" id="langBtn" aria-label="Switch language to Tamil">தமிழ்</button>
+        <button type="button" class="ctrl-btn" id="fontDownBtn" aria-label="Decrease text size">A−</button>
+        <button type="button" class="ctrl-btn" id="fontUpBtn" aria-label="Increase text size">A+</button>
+        <button type="button" class="ctrl-btn" id="themeBtn" aria-label="Toggle dark and light theme" aria-pressed="false">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <nav class="stage-bar" aria-label="Navigation and search">
+      <div class="stage-left">
+        <button type="button" class="back-btn hidden" id="backBtn">
+          <span aria-hidden="true">←</span>
+          <span id="backLabel">Back</span>
+        </button>
+        <h1 class="stage-title" id="stageTitle" tabindex="-1">Choose a Class</h1>
+      </div>
+
+      <div class="search-wrap" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          autocomplete="off"
+          aria-label="Search learning resources"
+          data-i18n-placeholder="searchPh"
+          placeholder="Search subject or tool…"
+        />
+        <button type="button" class="search-clear" id="searchClear" aria-label="Clear search">×</button>
+      </div>
+    </nav>
+
+    <div class="stage" id="stage" role="region" aria-labelledby="stageTitle"></div>
+
+    <p class="kbd-hint" aria-hidden="true">
+      Use <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> or <kbd>Tab</kbd> to move • <kbd>Enter</kbd> to open • <kbd>Esc</kbd> to go back
+    </p>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <p class="credit-line">கற்றல் வடிவமைப்பு: யோகாவதி முத்து • சிறப்புக் கல்வியியல் பட்டதாரி ஆசிரியர் (IEDSS)</p>
+        <p class="initiative-line">தமிழ்நாடு மாநிலப் பாடத்திட்டம் • மாணவர்களின் கற்றலுக்காக உருவாக்கப்பட்ட தனிப்பட்ட, இலவச கல்வி முயற்சி.</p>
+      </div>
+      <a class="feedback-link" href="https://forms.gle/Wq7U324EbodrhU3B6" target="_blank" rel="noopener noreferrer" aria-label="Share Feedback (opens in a new tab)">
+        <span data-i18n="feedback">Share Feedback / கருத்து பகிரவும்</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    const I18N = {
+      en: {
+        brandTitle: "Inclusive Learning Hub",
+        brandSub: "Tamil Nadu State Board",
+        chooseClass: "Choose a Class",
+        searchPh: "Search subject or tool…",
+        backHome: "All Classes",
+        feedback: "Share Feedback / கருத்து பகிரவும்",
+        switchLang: "தமிழ்",
+        switchLangAria: "Switch language to Tamil",
+        filterAll: "All",
+        typeVideo: "Video",
+        typeAudio: "Audio",
+        typeApps: "Practice",
+        typeBasic: "Learning Tool",
+        opensNewTab: "opens in a new tab",
+        searchResults: (n) => `Search Results (${n})`,
+        noResults: "No matching resources found. Try another keyword.",
+        announceHome: "Showing all classes and Basic Learning. 7 options.",
+        announceSubjects: (cls, n) => `Opened ${cls}. ${n} subjects available.`,
+        announceItems: (title, n) => `Showing ${title}. ${n} resources available.`
+      },
+      ta: {
+        brandTitle: "அனைவருக்கும் கல்வி மையம்",
+        brandSub: "தமிழ்நாடு மாநிலப் பாடத்திட்டம்",
+        chooseClass: "வகுப்பைத் தேர்ந்தெடுக்கவும்",
+        searchPh: "பாடம் அல்லது கருவியைத் தேடுங்கள்…",
+        backHome: "அனைத்து வகுப்புகள்",
+        feedback: "கருத்து பகிரவும் / Share Feedback",
+        switchLang: "EN",
+        switchLangAria: "Switch language to English",
+        filterAll: "அனைத்தும்",
+        typeVideo: "காணொளி",
+        typeAudio: "ஒலி",
+        typeApps: "பயிற்சி",
+        typeBasic: "கற்றல் கருவி",
+        opensNewTab: "புதிய தாவலில் திறக்கும்",
+        searchResults: (n) => `தேடல் முடிவுகள் (${n})`,
+        noResults: "பொருந்தும் பாடங்கள் எதுவும் கிடைக்கவில்லை.",
+        announceHome: "அனைத்து வகுப்புகள் மற்றும் அடிப்படைக் கற்றல். 7 விருப்பங்கள்.",
+        announceSubjects: (cls, n) => `${cls} திறக்கப்பட்டது. ${n} பாடங்கள் உள்ளன.`,
+        announceItems: (title, n) => `${title}. ${n} வளங்கள் உள்ளன.`
+      }
+    };
+
+    // High-clarity, unmistakable icons for non-readers & early readers
+    const SVG = {
+      // Resource types
+      video: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="3"/><polygon points="10,8.5 16,11 10,13.5" fill="currentColor" stroke="none"/><path d="M8 21h8"/></svg>`,
+      audio: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="13" width="4.5" height="7" rx="2" fill="currentColor"/><rect x="17.5" y="13" width="4.5" height="7" rx="2" fill="currentColor"/></svg>`,
+      apps:  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9l1.5 1.5L12 8"/><line x1="14" y1="9.5" x2="17" y2="9.5"/><path d="M8 14.5l1.5 1.5L12 13.5"/><line x1="14" y1="15" x2="17" y2="15"/></svg>`,
+      basic: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 5.2L20 8l-4 3.9.9 5.6L12 14.9 7.1 17.5 8 11.9 4 8l5.6-.8L12 2z"/></svg>`,
+      // Subjects
+      tamil:   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>`,
+      english: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>`,
+      maths:   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="16" y2="16"/></svg>`,
+      science: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/></svg>`,
+      social:  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+      acc:     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>`,
+      comm:    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>`,
+      eco:     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M9.5 10.5c0-1.1 1.1-2 2.5-2s2.5.9 2.5 2-1.1 1.8-2.5 2-2.5.9-2.5 2 1.1 2 2.5 2 2.5-.9 2.5-2"/></svg>`,
+      es:      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+      media:   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>`
+    };
+
+    // STEP 1: 6 Clean Home Tiles
+    const GROUPS = [
+      { id: "c6",    tone: "c10",   badge: "6",  en: "Class 6",        ta: "வகுப்பு 6" },
+      { id: "c8",    tone: "c8",    badge: "8",  en: "Class 8",        ta: "வகுப்பு 8" },
+      { id: "c9",    tone: "c9",    badge: "9",  en: "Class 9",        ta: "வகுப்பு 9" },
+      { id: "c10",   tone: "c10",   badge: "10", en: "Class 10",       ta: "வகுப்பு 10" },
+      { id: "c11",   tone: "c11",   badge: "11", en: "Class 11",       ta: "வகுப்பு 11" },
+      { id: "c12",   tone: "c12",   badge: "12", en: "Class 12",       ta: "வகுப்பு 12" },
+      { id: "basic", tone: "basic", icon: "basic", en: "Basic Learning", ta: "அடிப்படைக் கற்றல்" }
+    ];
+
+    // Subject metadata for Step 2
+    const SUBJECTS = {
+      tamil:   { en: "Tamil",                ta: "தமிழ்",                icon: "tamil",   tone: "c10" },
+      english: { en: "English",              ta: "ஆங்கிலம்",             icon: "english", tone: "c9" },
+      maths:   { en: "Mathematics",          ta: "கணிதம்",               icon: "maths",   tone: "c11" },
+      science: { en: "Science",              ta: "அறிவியல்",             icon: "science", tone: "c8" },
+      social:  { en: "Social Science",       ta: "சமூக அறிவியல்",        icon: "social",  tone: "c12" },
+      acc:     { en: "Accountancy",          ta: "கணக்குப்பதிவியல்",      icon: "acc",     tone: "c12" },
+      comm:    { en: "Commerce",             ta: "வணிகவியல்",            icon: "comm",    tone: "c10" },
+      eco:     { en: "Economics",            ta: "பொருளியல்",            icon: "eco",     tone: "c8" },
+      es:      { en: "Employability Skills", ta: "வேலைவாய்ப்புத் திறன்கள்", icon: "es",    tone: "basic" },
+      allmedia:{ en: "All Videos & Audio",   ta: "அனைத்து காணொளி & ஒலி",  icon: "media",   tone: "video" }
+    };
+
+    // All resources organized by Class -> Subject -> Type (video / audio / apps / basic)
+    const RESOURCES = [
+      // CLASS 6
+      { group: "c6", subj: "science", type: "apps", href: "6-sci-tm-1m.html", enTitle: "Science 1-Mark", taTitle: "அறிவியல் 1-மதிப்பெண்", enDesc: "Tamil Medium • 20 units • Bookback quiz with read-aloud", taDesc: "தமிழ் வழி • 20 பாடங்கள் • புத்தகப் பின்பக்க வினாக்கள்" },
+
+      // CLASS 8
+      { group: "c8", subj: "english", type: "apps", href: "8-eng.html", enTitle: "English Practice", taTitle: "ஆங்கிலப் பயிற்சி", enDesc: "Gentle English practice activities", taDesc: "எளிய ஆங்கிலப் பயிற்சிகள்" },
+
+      // CLASS 9
+      { group: "c9", subj: "science", type: "apps", href: "9-sci-tm-1m.html", enTitle: "Science 1-Mark", taTitle: "அறிவியல் 1-மதிப்பெண்", enDesc: "Tamil Medium • Quick revision", taDesc: "தமிழ் வழி • விரைவு திருப்புதல்" },
+      { group: "c9", subj: "social",  type: "apps", href: "9-soc-tm-1m.html", enTitle: "Social Science 1-Mark", taTitle: "சமூக அறிவியல் 1-மதிப்பெண்", enDesc: "Tamil Medium • Quick revision", taDesc: "தமிழ் வழி • விரைவு திருப்புதல்" },
+
+      // CLASS 10 — TAMIL
+      { group: "c10", subj: "tamil", type: "audio", external: true, href: "https://drive.google.com/drive/folders/1Jk_3RnDPS8sly21awhUbhyPh02xEr3FP", enTitle: "Tamil Audio Lessons", taTitle: "தமிழ் ஒலிப் பாடங்கள்", enDesc: "Google Drive folder", taDesc: "Google Drive தொகுப்பு" },
+      { group: "c10", subj: "tamil", type: "apps",  href: "10-tam-mana.html", enTitle: "Tamil Practice", taTitle: "தமிழ் பயிற்சி", enDesc: "Memory verse & Tamil", taDesc: "மனப்பாடச் செய்யுள்" },
+
+      // CLASS 10 — ENGLISH
+      { group: "c10", subj: "english", type: "audio", external: true, href: "https://drive.google.com/drive/folders/1tGqoUMzbwkWacdVxMLFsd1sZo94vDYkx", enTitle: "English Audio Lessons", taTitle: "ஆங்கிலம் ஒலிப் பாடங்கள்", enDesc: "Google Drive folder", taDesc: "Google Drive தொகுப்பு" },
+      { group: "c10", subj: "english", type: "apps",  href: "10-eng-vocab.html", enTitle: "English Vocabulary", taTitle: "ஆங்கிலச் சொற்கள்", enDesc: "Word meanings & usage", taDesc: "சொற்பொருள் பயிற்சி" },
+
+      // CLASS 10 — MATHEMATICS
+      { group: "c10", subj: "maths", type: "video", external: true, href: "https://tyogav.github.io/tn10-videos/maths/", enTitle: "Mathematics Video Player (26)", taTitle: "கணிதம் காணொளிகள் (26)", enDesc: "Tamil Medium • 8 units (125 Qs)", taDesc: "தமிழ் வழி • 8 அலகுகள் (125 வினாக்கள்)" },
+      { group: "c10", subj: "maths", type: "apps",  href: "10-mat-tm-mcq.html", enTitle: "Mathematics MCQ", taTitle: "கணிதம் MCQ", enDesc: "Tamil Medium • 1-mark", taDesc: "தமிழ் வழி • 1-மதிப்பெண்" },
+
+      // CLASS 10 — SCIENCE
+      { group: "c10", subj: "science", type: "audio", external: true, href: "https://drive.google.com/drive/folders/142Z6wX8kg-vLYk7jWgRwmGkRYG36wSLK", enTitle: "Science Audio Lessons", taTitle: "அறிவியல் ஒலிப் பாடங்கள்", enDesc: "Google Drive folder", taDesc: "Google Drive தொகுப்பு" },
+      { group: "c10", subj: "science", type: "apps",  href: "10-sci-tm-mcq.html", enTitle: "Science MCQ", taTitle: "அறிவியல் MCQ", enDesc: "Tamil Medium • 1-mark", taDesc: "தமிழ் வழி • 1-மதிப்பெண்" },
+      { group: "c10", subj: "science", type: "apps",  href: "10-sci-imp.html", enTitle: "Important Science", taTitle: "முக்கிய அறிவியல்", enDesc: "Key revision questions", taDesc: "முக்கிய வினாக்கள்" },
+
+      // CLASS 10 — SOCIAL SCIENCE
+      { group: "c10", subj: "social", type: "video", external: true, href: "https://tyogav.github.io/tn10-videos/social-science/", enTitle: "Social Science Video Player (28)", taTitle: "சமூக அறிவியல் காணொளிகள் (28)", enDesc: "Tamil Medium • 27 units + intro", taDesc: "தமிழ் வழி • 27 அலகுகள் + அறிமுகம்" },
+      { group: "c10", subj: "social", type: "audio", external: true, href: "https://drive.google.com/drive/folders/16muurEnEkZsbX58R8_8YFTPU7z5xYyPG", enTitle: "Social Science Audio", taTitle: "சமூக அறிவியல் ஒலி", enDesc: "Google Drive folder", taDesc: "Google Drive தொகுப்பு" },
+      { group: "c10", subj: "social", type: "apps",  href: "10-soc-tm-1m.html", enTitle: "Social Science 1-Mark", taTitle: "சமூக அறிவியல் 1-மதிப்பெண்", enDesc: "Quick revision", taDesc: "விரைவு திருப்புதல்" },
+      { group: "c10", subj: "social", type: "apps",  href: "10-soc-tm-mcq.html", enTitle: "Social Science MCQ (TM)", taTitle: "சமூக அறிவியல் MCQ (TM)", enDesc: "Tamil Medium • Objective", taDesc: "தமிழ் வழி • பயிற்சி" },
+      { group: "c10", subj: "social", type: "apps",  href: "10-soc-em-mcq.html", enTitle: "Social Science MCQ (EM)", taTitle: "Social Science MCQ (EM)", enDesc: "English Medium • Objective", taDesc: "ஆங்கில வழி • பயிற்சி" },
+      { group: "c10", subj: "social", type: "apps",  href: "10-india-map-quiz.html", enTitle: "India History Map Quiz", taTitle: "இந்திய வரலாற்று வரைபடம்", enDesc: "Interactive map quiz", taDesc: "வரைபடப் பயிற்சி" },
+      { group: "c10", subj: "social", type: "apps",  href: "10_world_map_quiz.html", enTitle: "World History Map Quiz", taTitle: "உலக வரலாற்று வரைபடம்", enDesc: "Interactive world map", taDesc: "உலக வரைபடப் பயிற்சி" },
+
+      // CLASS 10 — ALL MEDIA PORTALS
+      { group: "c10", subj: "allmedia", type: "video", external: true, href: "https://tyogav.github.io/tn10-videos/", enTitle: "Class 10 Video Portal", taTitle: "வகுப்பு 10 காணொளிப் போர்ட்டல்", enDesc: "All subjects • Phone, Laptop & Smart TV", taDesc: "அனைத்து பாடங்கள் • கைபேசி & ஸ்மார்ட் டிவி" },
+      { group: "c10", subj: "allmedia", type: "audio", external: true, href: "https://drive.google.com/drive/folders/14SXWnShJKEBka8Y-kI_JPKsdio3S-b6G", enTitle: "All Class 10 Audio (Drive)", taTitle: "வகுப்பு 10 அனைத்து ஒலிப் பாடங்கள்", enDesc: "Master Google Drive folder", taDesc: "அனைத்து பாடங்களின் ஒலித் தொகுப்பு" },
+
+      // CLASS 11 — TAMIL
+      { group: "c11", subj: "tamil", type: "audio", external: true, href: "https://drive.google.com/drive/folders/1yfx10rnl29RXzHyaxOrmL15ywfQPCch6", enTitle: "Tamil Audio Lessons", taTitle: "தமிழ் ஒலிப் பாடங்கள்", enDesc: "Google Drive folder", taDesc: "Google Drive தொகுப்பு" },
+      { group: "c11", subj: "tamil", type: "apps",  href: "11-tam-mcq.html", enTitle: "Tamil MCQ", taTitle: "தமிழ் MCQ", enDesc: "1-mark practice", taDesc: "1-மதிப்பெண் பயிற்சி" },
+      { group: "c11", subj: "tamil", type: "apps",  href: "11-tam-2m.html", enTitle: "Tamil 2-Mark", taTitle: "தமிழ் 2-மதிப்பெண்", enDesc: "Short answers", taDesc: "குறுவினாக்கள்" },
+      { group: "c11", subj: "tamil", type: "apps",  href: "11-tam-2m-prac.html", enTitle: "Tamil 2-Mark Practice", taTitle: "தமிழ் 2-மதிப்பெண் பயிற்சி", enDesc: "Guided practice", taDesc: "வழிகாட்டும் பயிற்சி" },
+      { group: "c11", subj: "tamil", type: "apps",  href: "11-manapadam.html", enTitle: "Tamil Verse Memorisation", taTitle: "மனப்பாடச் செய்யுள்", enDesc: "Step-by-step memory", taDesc: "மனப்பாடப் பயிற்சி" },
+
+      // CLASS 11 — ENGLISH
+      { group: "c11", subj: "english", type: "apps", href: "11-eng-vocab.html", enTitle: "English Vocabulary", taTitle: "ஆங்கிலச் சொற்கள்", enDesc: "Word meanings", taDesc: "சொற்பொருள் பயிற்சி" },
+      { group: "c11", subj: "english", type: "apps", href: "11-eng-para.html", enTitle: "English Prose & Poetry", taTitle: "ஆங்கில உரைநடை & கவிதை", enDesc: "Paragraph revision", taDesc: "பத்தி வினாத் திருப்புதல்" },
+
+      // CLASS 11 — ACCOUNTANCY
+      { group: "c11", subj: "acc", type: "audio", external: true, href: "https://drive.google.com/drive/folders/1-6fndR5dZPNEgXQ-HwWm9qcd4Ixz6q_b", enTitle: "Accountancy Audio Lessons", taTitle: "கணக்குப்பதிவியல் ஒலி", enDesc: "Google Drive folder", taDesc: "Google Drive தொகுப்பு" },
+      { group: "c11", subj: "acc", type: "apps",  href: "11-ac-tm-mcq.html", enTitle: "Accountancy MCQ", taTitle: "கணக்குப்பதிவியல் MCQ", enDesc: "Tamil Medium • 1-mark", taDesc: "தமிழ் வழி • 1-மதிப்பெண்" },
+      { group: "c11", subj: "acc", type: "apps",  href: "11-acc-2m.html", enTitle: "Accountancy 2-Mark", taTitle: "கணக்குப்பதிவியல் 2-மதிப்பெண்", enDesc: "Short answers", taDesc: "குறுவினாக்கள்" },
+
+      // CLASS 11 — COMMERCE
+      { group: "c11", subj: "comm", type: "apps", href: "11-com-tm-mcq.html", enTitle: "Commerce MCQ", taTitle: "வணிகவியல் MCQ", enDesc: "Tamil Medium • 1-mark", taDesc: "தமிழ் வழி • 1-மதிப்பெண்" },
+      { group: "c11", subj: "comm", type: "apps", href: "11-com-2m.html", enTitle: "Commerce 2-Mark", taTitle: "வணிகவியல் 2-மதிப்பெண்", enDesc: "Short answers", taDesc: "குறுவினாக்கள்" },
+
+      // CLASS 11 — EMPLOYABILITY SKILLS
+      { group: "c11", subj: "es", type: "apps", href: "11-es-tm-mcq.html", enTitle: "Employability Skills MCQ", taTitle: "வேலைவாய்ப்புத் திறன்கள் MCQ", enDesc: "Tamil Medium • 1-mark", taDesc: "தமிழ் வழி • 1-மதிப்பெண்" },
+      { group: "c11", subj: "es", type: "apps", href: "11-es-2m.html", enTitle: "Employability Skills 2-Mark", taTitle: "வேலைவாய்ப்புத் திறன்கள் 2-மதிப்பெண்", enDesc: "Short answers", taDesc: "குறுவினாக்கள்" },
+      { group: "c11", subj: "es", type: "apps", href: "11-es-prac1.html", enTitle: "Employability Skills Practice", taTitle: "வேலைவாய்ப்புத் திறன்கள் பயிற்சி", enDesc: "Practice set 1", taDesc: "பயிற்சித் தொகுப்பு 1" },
+
+      // CLASS 12
+      { group: "c12", subj: "tamil", type: "apps", href: "12-tam-mcq.html", enTitle: "Tamil MCQ", taTitle: "தமிழ் MCQ", enDesc: "1-mark practice", taDesc: "1-மதிப்பெண் பயிற்சி" },
+      { group: "c12", subj: "acc",   type: "apps", href: "12-acc-imp-2m.html", enTitle: "Accountancy 2-Mark", taTitle: "கணக்குப்பதிவியல் 2-மதிப்பெண்", enDesc: "Important short answers", taDesc: "முக்கிய குறுவினாக்கள்" },
+      { group: "c12", subj: "comm",  type: "apps", href: "12-com-em-mcq.html", enTitle: "Commerce MCQ (EM)", taTitle: "Commerce MCQ (EM)", enDesc: "English Medium • 1-mark", taDesc: "ஆங்கில வழி • 1-மதிப்பெண்" },
+      { group: "c12", subj: "eco",   type: "apps", href: "12-eco-em-2m.html", enTitle: "Economics 2-Mark (EM)", taTitle: "Economics 2-Mark (EM)", enDesc: "English Medium • 2-mark", taDesc: "ஆங்கில வழி • குறுவினாக்கள்" },
+
+      // BASIC LEARNING
+      { group: "basic", subj: "basic", type: "basic", external: true, href: "https://readease.edgeone.app/", enTitle: "ReadEase", taTitle: "ReadEase • வாசிப்பு", enDesc: "Calmer, clearer reading support", taDesc: "தெளிவான வாசிப்புத் துணை" },
+      { group: "basic", subj: "basic", type: "basic", external: true, href: "https://additionmaster.edgeone.app/", enTitle: "Addition Master", taTitle: "Addition Master • கூட்டல்", enDesc: "Low-stress addition practice", taDesc: "எளிய கூட்டல் பயிற்சி" },
+      { group: "basic", subj: "basic", type: "basic", external: true, href: "https://pronouncebetter.edgeone.app/", enTitle: "Pronounce Better", taTitle: "Pronounce Better • உச்சரிப்பு", enDesc: "Articulation practice at your pace", taDesc: "தெளிவான உச்சரிப்புப் பயிற்சி" }
+    ];
+
+    let lang = localStorage.getItem("il_lang") || "en";
+    let theme = localStorage.getItem("il_theme") || "light";
+    let fontSize = Number(localStorage.getItem("il_font")) || 16;
+
+    // nav: { view: 'home' | 'subjects' | 'items' | 'search', groupId, subjId, typeFilter }
+    let nav = { view: "home", groupId: null, subjId: null, typeFilter: "all" };
+    let transitionTimer = null;
+
+    const htmlEl = document.documentElement;
+    const mainEl = document.getElementById("main");
+    const stageEl = document.getElementById("stage");
+    const stageTitle = document.getElementById("stageTitle");
+    const backBtn = document.getElementById("backBtn");
+    const backLabel = document.getElementById("backLabel");
+    const searchInput = document.getElementById("searchInput");
+    const searchClear = document.getElementById("searchClear");
+    const srAnnouncer = document.getElementById("srAnnouncer");
+
+    function announce(msg) {
+      srAnnouncer.textContent = "";
+      requestAnimationFrame(() => { srAnnouncer.textContent = msg; });
+    }
+
+    function applyPrefs() {
+      htmlEl.setAttribute("data-theme", theme);
+      htmlEl.setAttribute("lang", lang);
+      htmlEl.style.setProperty("--base-size", `${fontSize}px`);
+
+      const t = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (typeof t[key] === "string") el.textContent = t[key];
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (t[key]) el.placeholder = t[key];
+      });
+      const langBtn = document.getElementById("langBtn");
+      langBtn.textContent = t.switchLang;
+      langBtn.setAttribute("aria-label", t.switchLangAria);
+      document.getElementById("themeBtn").setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+    }
+
+    function getGroup(id) { return GROUPS.find((g) => g.id === id); }
+
+    function getSubjectsInGroup(groupId) {
+      const seen = [];
+      RESOURCES.filter((r) => r.group === groupId).forEach((r) => {
+        if (!seen.includes(r.subj)) seen.push(r.subj);
+      });
+      return seen;
+    }
+
+    function typeLabel(type) {
+      const t = I18N[lang];
+      if (type === "video") return t.typeVideo;
+      if (type === "audio") return t.typeAudio;
+      if (type === "basic") return t.typeBasic;
+      return t.typeApps;
+    }
+
+    function cardHTML(item, idx) {
+      const t = I18N[lang];
+      const title = lang === "ta" ? item.taTitle : item.enTitle;
+      const desc = lang === "ta" ? item.taDesc : item.enDesc;
+      const extAttrs = item.external ? ' target="_blank" rel="noopener noreferrer"' : "";
+      const arrow = item.external ? "↗" : "→";
+      const icon = SVG[item.type] || SVG.apps;
+      const aria = `${title}, ${typeLabel(item.type)}, ${desc}${item.external ? `, ${t.opensNewTab}` : ""}`;
+      return `
+        <a class="res-card tile-anim" data-nav-item="1" data-type="${item.type}" style="--d:${Math.min(idx * 30, 240)}ms" href="${item.href}"${extAttrs} aria-label="${aria}">
+          <span class="res-icon" aria-hidden="true">${icon}</span>
+          <span class="res-body">
+            <span class="res-type-tag">${typeLabel(item.type)}</span>
+            <h3>${title}</h3>
+            <p>${desc}</p>
+          </span>
+          <span class="res-arrow" aria-hidden="true">${arrow}</span>
+        </a>
+      `;
+    }
+
+    function transitionTo(nextNav, direction = "forward", shouldFocus = true) {
+      clearTimeout(transitionTimer);
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const exitClass = direction === "back" ? "exiting-back" : "exiting-forward";
+
+      if (reduced || !stageEl.innerHTML) {
+        nav = nextNav;
+        renderStage(shouldFocus);
+        return;
+      }
+
+      stageEl.classList.add(exitClass);
+      transitionTimer = setTimeout(() => {
+        nav = nextNav;
+        renderStage(shouldFocus);
+        stageEl.classList.remove("exiting-forward", "exiting-back");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 180);
+    }
+
+    function renderStage(shouldFocus = false) {
+      const t = I18N[lang];
+
+      // STEP 1: HOME (6 clean class/basic tiles)
+      if (nav.view === "home") {
+        mainEl.classList.remove("align-top");
+        backBtn.classList.add("hidden");
+        stageTitle.textContent = t.chooseClass;
+
+        stageEl.innerHTML = `
+          <div class="tile-grid" role="list">
+            ${GROUPS.map((g, i) => `
+              <button type="button" role="listitem" class="tile-btn tile-anim" data-nav-item="1" data-tone="${g.tone}" data-group="${g.id}" style="--d:${i * 35}ms" aria-label="${g[lang]}">
+                <span class="tile-badge" aria-hidden="true">${g.icon ? SVG[g.icon] : g.badge}</span>
+                <span class="tile-label">${g[lang]}</span>
+              </button>
+            `).join("")}
+          </div>
+        `;
+
+        stageEl.querySelectorAll("[data-group]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const gid = btn.dataset.group;
+            if (gid === "basic") {
+              transitionTo({ view: "items", groupId: "basic", subjId: "basic", typeFilter: "all" }, "forward", true);
+              return;
+            }
+            const subjs = getSubjectsInGroup(gid);
+            if (subjs.length === 1) {
+              transitionTo({ view: "items", groupId: gid, subjId: subjs[0], typeFilter: "all" }, "forward", true);
+            } else {
+              transitionTo({ view: "subjects", groupId: gid, subjId: null, typeFilter: "all" }, "forward", true);
+            }
+          });
+        });
+
+        if (shouldFocus) {
+          announce(t.announceHome);
+          const first = stageEl.querySelector("[data-nav-item]");
+          if (first) first.focus({ preventScroll: true });
+        }
+        return;
+      }
+
+      // STEP 2: SUBJECTS INSIDE A CLASS
+      if (nav.view === "subjects") {
+        const g = getGroup(nav.groupId);
+        const subjs = getSubjectsInGroup(nav.groupId);
+
+        mainEl.classList.remove("align-top");
+        backBtn.classList.remove("hidden");
+        backLabel.textContent = t.backHome;
+        stageTitle.textContent = g[lang];
+
+        stageEl.innerHTML = `
+          <div class="tile-grid" role="list">
+            ${subjs.map((sid, i) => {
+              const s = SUBJECTS[sid];
+              const items = RESOURCES.filter((r) => r.group === nav.groupId && r.subj === sid);
+              // If subject has only 1 resource, link directly so there is no extra click!
+              if (items.length === 1) {
+                const only = items[0];
+                const extAttrs = only.external ? ' target="_blank" rel="noopener noreferrer"' : "";
+                return `
+                  <a role="listitem" class="tile-btn tile-anim" data-nav-item="1" data-tone="${s.tone}" href="${only.href}"${extAttrs} style="--d:${i * 35}ms" aria-label="${s[lang]} — ${lang === 'ta' ? only.taTitle : only.enTitle}">
+                    <span class="tile-badge" aria-hidden="true">${SVG[s.icon]}</span>
+                    <span class="tile-label">${s[lang]}</span>
+                  </a>
+                `;
+              }
+              return `
+                <button type="button" role="listitem" class="tile-btn tile-anim" data-nav-item="1" data-tone="${s.tone}" data-subj="${sid}" style="--d:${i * 35}ms" aria-label="${s[lang]}">
+                  <span class="tile-badge" aria-hidden="true">${SVG[s.icon]}</span>
+                  <span class="tile-label">${s[lang]}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+
+        stageEl.querySelectorAll("[data-subj]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            transitionTo({ view: "items", groupId: nav.groupId, subjId: btn.dataset.subj, typeFilter: "all" }, "forward", true);
+          });
+        });
+
+        if (shouldFocus) {
+          announce(t.announceSubjects(g[lang], subjs.length));
+          const first = stageEl.querySelector("[data-nav-item]");
+          if (first) first.focus({ preventScroll: true });
+        }
+        return;
+      }
+
+      // STEP 3: RESOURCES INSIDE A SUBJECT (OR BASIC LEARNING)
+      if (nav.view === "items") {
+        const g = getGroup(nav.groupId);
+        const subjs = getSubjectsInGroup(nav.groupId);
+        const hasMultipleSubjs = nav.groupId !== "basic" && subjs.length > 1;
+        const allItems = RESOURCES.filter((r) => r.group === nav.groupId && r.subj === nav.subjId);
+        const types = ["video", "audio", "apps"].filter((tp) => allItems.some((i) => i.type === tp));
+        const filtered = nav.typeFilter === "all" ? allItems : allItems.filter((i) => i.type === nav.typeFilter);
+
+        const s = SUBJECTS[nav.subjId];
+        const heading = hasMultipleSubjs ? `${g[lang]} • ${s[lang]}` : g[lang];
+
+        mainEl.classList.add("align-top");
+        backBtn.classList.remove("hidden");
+        backLabel.textContent = hasMultipleSubjs ? g[lang] : t.backHome;
+        stageTitle.textContent = heading;
+
+        let filterHTML = "";
+        if (types.length > 1) {
+          filterHTML = `
+            <div class="filter-row" role="group" aria-label="Filter by lesson type">
+              <button type="button" class="filter-chip" data-filter="all" aria-pressed="${nav.typeFilter === 'all'}">${t.filterAll}</button>
+              ${types.map((tp) => `
+                <button type="button" class="filter-chip" data-filter="${tp}" aria-pressed="${nav.typeFilter === tp}">
+                  <span aria-hidden="true">${SVG[tp]}</span>
+                  <span>${typeLabel(tp)}</span>
+                </button>
+              `).join("")}
+            </div>
+          `;
+        }
+
+        stageEl.innerHTML = `
+          ${filterHTML}
+          <div class="res-grid" role="list">${filtered.map(cardHTML).join("")}</div>
+        `;
+
+        stageEl.querySelectorAll("[data-filter]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            nav.typeFilter = btn.dataset.filter;
+            renderStage(false);
+          });
+        });
+
+        if (shouldFocus) {
+          announce(t.announceItems(heading, filtered.length));
+          const first = stageEl.querySelector("[data-nav-item]");
+          if (first) first.focus({ preventScroll: true });
+        }
+        return;
+      }
+
+      // SEARCH VIEW
+      if (nav.view === "search") {
+        const q = searchInput.value.trim().toLowerCase();
+        const matches = RESOURCES.filter((item) => {
+          const g = getGroup(item.group);
+          const s = SUBJECTS[item.subj];
+          const blob = `${item.enTitle} ${item.taTitle} ${item.enDesc} ${item.taDesc} ${g.en} ${g.ta} ${s ? s.en + ' ' + s.ta : ''} ${item.type} ${item.href}`.toLowerCase();
+          return blob.includes(q);
+        });
+
+        mainEl.classList.add("align-top");
+        backBtn.classList.remove("hidden");
+        backLabel.textContent = t.backHome;
+        stageTitle.textContent = t.searchResults(matches.length);
+
+        stageEl.innerHTML = matches.length
+          ? `<div class="res-grid" role="list">${matches.map(cardHTML).join("")}</div>`
+          : `<div class="empty-state">${t.noResults}</div>`;
+
+        announce(t.searchResults(matches.length));
+      }
+    }
+
+    function goBack() {
+      if (nav.view === "search") {
+        searchInput.value = "";
+        searchClear.classList.remove("visible");
+        transitionTo({ view: "home", groupId: null, subjId: null, typeFilter: "all" }, "back", true);
+      } else if (nav.view === "items" && nav.groupId !== "basic" && getSubjectsInGroup(nav.groupId).length > 1) {
+        transitionTo({ view: "subjects", groupId: nav.groupId, subjId: null, typeFilter: "all" }, "back", true);
+      } else if (nav.view !== "home") {
+        transitionTo({ view: "home", groupId: null, subjId: null, typeFilter: "all" }, "back", true);
+      }
+    }
+
+    // Keyboard & Smart TV Remote Arrow-Key Navigation
+    document.addEventListener("keydown", (e) => {
+      const active = document.activeElement;
+      const inInput = active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA");
+
+      if (e.key === "Escape" && nav.view !== "home") {
+        e.preventDefault();
+        goBack();
+        return;
+      }
+      if (e.key === "Backspace" && !inInput && nav.view !== "home") {
+        e.preventDefault();
+        goBack();
+        return;
+      }
+      if (inInput) return;
+
+      const items = Array.from(stageEl.querySelectorAll("[data-nav-item]"));
+      if (!items.length) return;
+      const idx = items.indexOf(active);
+
+      if (["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) {
+        if (idx === -1) {
+          if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+            e.preventDefault();
+            items[0].focus();
+          }
+          return;
+        }
+        e.preventDefault();
+        if (e.key === "Home") { items[0].focus(); return; }
+        if (e.key === "End")  { items[items.length - 1].focus(); return; }
+        if (e.key === "ArrowRight") { items[(idx + 1) % items.length].focus(); return; }
+        if (e.key === "ArrowLeft")  { items[(idx - 1 + items.length) % items.length].focus(); return; }
+
+        const firstTop = items[0].getBoundingClientRect().top;
+        let cols = items.filter((el) => Math.abs(el.getBoundingClientRect().top - firstTop) < 12).length;
+        cols = Math.max(1, cols);
+
+        if (e.key === "ArrowDown") {
+          items[Math.min(items.length - 1, idx + cols)].focus();
+        } else if (e.key === "ArrowUp") {
+          const prev = idx - cols;
+          if (prev >= 0) items[prev].focus();
+          else if (!backBtn.classList.contains("hidden")) backBtn.focus();
+        }
+      }
+    });
+
+    document.getElementById("homeBrandBtn").addEventListener("click", () => {
+      searchInput.value = "";
+      searchClear.classList.remove("visible");
+      if (nav.view !== "home") transitionTo({ view: "home", groupId: null, subjId: null, typeFilter: "all" }, "back", true);
+    });
+
+    backBtn.addEventListener("click", goBack);
+
+    document.getElementById("langBtn").addEventListener("click", () => {
+      lang = lang === "en" ? "ta" : "en";
+      localStorage.setItem("il_lang", lang);
+      applyPrefs();
+      renderStage(false);
+    });
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      theme = theme === "light" ? "dark" : "light";
+      localStorage.setItem("il_theme", theme);
+      applyPrefs();
+    });
+
+    document.getElementById("fontUpBtn").addEventListener("click", () => {
+      fontSize = Math.min(22, fontSize + 1);
+      localStorage.setItem("il_font", fontSize);
+      applyPrefs();
+    });
+
+    document.getElementById("fontDownBtn").addEventListener("click", () => {
+      fontSize = Math.max(13, fontSize - 1);
+      localStorage.setItem("il_font", fontSize);
+      applyPrefs();
+    });
+
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim();
+      searchClear.classList.toggle("visible", q.length > 0);
+      if (q) {
+        nav = { view: "search", groupId: null, subjId: null, typeFilter: "all" };
+        renderStage(false);
+      } else {
+        transitionTo({ view: "home", groupId: null, subjId: null, typeFilter: "all" }, "back", false);
+      }
+    });
+
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      searchClear.classList.remove("visible");
+      transitionTo({ view: "home", groupId: null, subjId: null, typeFilter: "all" }, "back", false);
+      searchInput.focus();
+    });
+
+    applyPrefs();
+    renderStage(false);
+  </script>
+</body>
+</html>
